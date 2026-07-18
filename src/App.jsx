@@ -24,36 +24,38 @@ const InstagramIcon = (props) => (
 );
 
 // ============================================================================
-// DYNAMIC BEAUTIFUL FOOD IMAGES MAPPER (HIGH QUALITY & COPYRIGHT FREE)
+// DYNAMIC BEAUTIFUL FOOD IMAGES MAPPER (HIGH QUALITY & STABLE)
 // ============================================================================
 const FOOD_IMAGES = {
   pizzas: "https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=600&q=80",
   burgers: "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=600&q=80",
-  bbq: "https://images.unsplash.com/photo-1603360946369-dc9bb6258143?auto=format&fit=crop&w=600&q=80",
+  bbq: "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=600&q=80",
   shawarma: "https://images.unsplash.com/photo-1626132647523-66f5bf380027?auto=format&fit=crop&w=600&q=80",
   pasta: "https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?auto=format&fit=crop&w=600&q=80",
   fish: "https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?auto=format&fit=crop&w=600&q=80",
   sandwiches: "https://images.unsplash.com/photo-1528735602780-2552fd46c7af?auto=format&fit=crop&w=600&q=80",
   fried: "https://images.unsplash.com/photo-1573080496219-bb080dd4f877?auto=format&fit=crop&w=600&q=80",
-  karahi: "https://images.unsplash.com/photo-1601050690597-df056fb49785?auto=format&fit=crop&w=600&q=80",
+  karahi: "https://images.unsplash.com/photo-1626777552726-4a6b54c97e46?auto=format&fit=crop&w=600&q=80", // Highly stable Chicken Karahi Pakistani food
   platters: "https://images.unsplash.com/photo-1541518763669-27fef04b14ea?auto=format&fit=crop&w=600&q=80",
-  deals: "https://images.unsplash.com/photo-1606787366850-de6330128bfc?auto=format&fit=crop&w=600&q=80"
+  deals: "https://images.unsplash.com/photo-1606787366850-de6330128bfc?auto=format&fit=crop&w=600&q=80",
+  fallback: "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=600&q=80" // standard delicious food fallback
 };
 
 const getFoodImageByCategory = (category) => {
   const cat = category.toLowerCase();
   if (cat.includes("pizza")) return FOOD_IMAGES.pizzas;
   if (cat.includes("burger")) return FOOD_IMAGES.burgers;
-  if (cat.includes("bar-b-q") || cat.includes("kabab") || cat.includes("chicken piece")) return FOOD_IMAGES.bbq;
-  if (cat.includes("shawarma") || cat.includes("wrap") || cat.includes("paratha roll")) return FOOD_IMAGES.shawarma;
+  if (cat.includes("bar-b-q") || cat.includes("bbq") || cat.includes("kabab") || cat.includes("chicken piece")) return FOOD_IMAGES.bbq;
+  if (cat.includes("shawarma") || cat.includes("wrap") || cat.includes("paratha roll") || cat.includes("donner")) return FOOD_IMAGES.shawarma;
   if (cat.includes("pasta")) return FOOD_IMAGES.pasta;
   if (cat.includes("fish")) return FOOD_IMAGES.fish;
   if (cat.includes("sandwich") || cat.includes("grilled")) return FOOD_IMAGES.sandwiches;
   if (cat.includes("fried") || cat.includes("wings")) return FOOD_IMAGES.fried;
-  if (cat.includes("karahi") || cat.includes("handi") || cat.includes("tawa")) return FOOD_IMAGES.karahi;
+  // Included all Desi/Karahi/Sajji/Handi categories
+  if (cat.includes("karahi") || cat.includes("handi") || cat.includes("tawa") || cat.includes("sajji") || cat.includes("chargha")) return FOOD_IMAGES.karahi;
   if (cat.includes("platter")) return FOOD_IMAGES.platters;
   if (cat.includes("deal")) return FOOD_IMAGES.deals;
-  return "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=600&q=80"; // standard delicious food default
+  return FOOD_IMAGES.fallback;
 };
 
 // ============================================================================
@@ -292,7 +294,12 @@ export default function App() {
   const [menuItems, setMenuItems] = useState(INITIAL_MENU);
 
   useEffect(() => {
+    // Add SEO Meta tags
     document.title = `${BUSINESS_INFO.fullName} | ${BUSINESS_INFO.tagline}`;
+    const metaDescription = document.createElement('meta');
+    metaDescription.name = "description";
+    metaDescription.content = `Premium Fast Food, BBQ, Pizza and Desi Cuisine in Lahore. Order online from ${BUSINESS_INFO.fullName}.`;
+    document.head.appendChild(metaDescription);
   }, []);
 
   const addToCart = (item, variant = null) => {
@@ -519,10 +526,11 @@ function HomePage({ navigateTo }) {
     <div className="animate-in fade-in duration-500">
       {/* HERO SECTION */}
       <section className="relative bg-zinc-900 text-white overflow-hidden">
-        {/* Background Graphic elements */}
+        {/* Background Graphic elements to simulate premium food feel without relying on external images */}
         <div className="absolute inset-0 opacity-20 pointer-events-none">
            <div className="absolute top-[-10%] right-[-5%] w-[40%] h-[60%] rounded-full bg-red-600 blur-[120px]"></div>
            <div className="absolute bottom-[-10%] left-[-5%] w-[40%] h-[60%] rounded-full bg-yellow-500 blur-[120px]"></div>
+           <div className="absolute inset-0" style={{ backgroundImage: 'radial-gradient(#ffffff 1px, transparent 1px)', backgroundSize: '30px 30px', opacity: 0.1 }}></div>
         </div>
 
         <div className="container mx-auto px-4 py-24 md:py-32 relative z-10 grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
@@ -658,15 +666,15 @@ function MenuPage({ menuItems, addToCart }) {
     setActiveCategory(cat);
     const el = categoryRefs.current[cat];
     if (el) {
-      const y = el.getBoundingClientRect().top + window.scrollY - 100;
+      const y = el.getBoundingClientRect().top + window.scrollY - 100; // Offset for fixed header
       window.scrollTo({ top: y, behavior: 'smooth' });
     }
   };
 
   return (
     <div className="flex flex-col md:flex-row min-h-screen animate-in fade-in">
-      {/* SIDEBAR CATEGORIES */}
-      <aside className="hidden md:block w-64 shrink-0 bg-white border-r border-zinc-200 sticky top-20 h-[calc(100vh-5rem)] overflow-y-auto">
+      {/* SIDEBAR CATEGORIES (Desktop) */}
+      <aside className="hidden md:block w-64 shrink-0 bg-white border-r border-zinc-200 sticky top-20 h-[calc(100vh-5rem)] overflow-y-auto custom-scrollbar">
         <div className="p-4">
           <input 
             type="text" 
@@ -689,7 +697,7 @@ function MenuPage({ menuItems, addToCart }) {
         </div>
       </aside>
 
-      {/* TOP CATEGORIES */}
+      {/* TOP CATEGORIES (Mobile) */}
       <div className="md:hidden bg-white sticky top-20 z-40 border-b border-zinc-200 shadow-sm">
         <div className="p-3">
           <input 
@@ -701,7 +709,7 @@ function MenuPage({ menuItems, addToCart }) {
           />
         </div>
         {!search && (
-          <div className="flex overflow-x-auto px-2 pb-2 gap-2">
+          <div className="flex overflow-x-auto hide-scrollbar px-2 pb-2 gap-2">
             {CATEGORIES.map(cat => (
               <button 
                 key={cat}
@@ -751,6 +759,12 @@ function MenuItemCard({ item, addToCart }) {
 
   const itemImage = getFoodImageByCategory(item.category);
 
+  // Fallback handler if Unsplash image fails to load (bulletproof design)
+  const handleImageError = (e) => {
+    e.target.onerror = null; // Prevent infinite loops
+    e.target.src = FOOD_IMAGES.fallback;
+  };
+
   return (
     <div className="bg-white rounded-2xl border border-zinc-100 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col h-full overflow-hidden group">
       {/* REAL FOOD IMAGE WITH HIGH FIDELITY COVER & TRANSITION EFFECT */}
@@ -758,6 +772,7 @@ function MenuItemCard({ item, addToCart }) {
         <img 
           src={itemImage} 
           alt={item.name} 
+          onError={handleImageError}
           className="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-500"
           loading="lazy"
         />
@@ -778,6 +793,7 @@ function MenuItemCard({ item, addToCart }) {
                 className="w-full bg-zinc-50 border border-zinc-200 text-zinc-700 text-sm rounded-lg px-3 py-2 outline-none focus:border-red-500 font-bold appearance-none cursor-pointer"
                 value={selectedVariant.name}
                 onChange={(e) => setSelectedVariant(item.variants.find(v => v.name === e.target.value))}
+                style={{ backgroundImage: `url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e")`, backgroundRepeat: 'no-repeat', backgroundPosition: 'right 0.5rem center', backgroundSize: '1em' }}
               >
                 {item.variants.map((v, i) => (
                   <option key={i} value={v.name}>{v.name} - Rs. {v.price}</option>
@@ -1027,16 +1043,11 @@ function AboutPage() {
             </div>
             
             <div className="relative">
-              <div className="aspect-square rounded-3xl overflow-hidden flex items-center justify-center relative shadow-2xl">
-                 <img 
-                   src="https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=600&q=80" 
-                   alt="Little Chef Kitchen" 
-                   className="absolute inset-0 w-full h-full object-cover"
-                 />
-                 <div className="absolute inset-0 bg-black/40"></div>
+              <div className="aspect-square bg-zinc-900 rounded-3xl overflow-hidden flex items-center justify-center relative shadow-2xl">
+                 <Utensils size={100} className="text-zinc-700 absolute" />
                  <div className="text-center relative z-10">
-                   <div className="text-yellow-400 font-black text-2xl tracking-widest uppercase mb-2">Since</div>
-                   <div className="text-white text-6xl font-black">EST.</div>
+                   <div className="text-yellow-500 font-black text-2xl tracking-widest uppercase mb-2">Since</div>
+                   <div className="text-white text-6xl font-black opacity-50">EST.</div>
                  </div>
               </div>
             </div>
@@ -1052,10 +1063,15 @@ function GalleryPage() {
     { cat: 'Pizza', img: FOOD_IMAGES.pizzas },
     { cat: 'Burgers', img: FOOD_IMAGES.burgers },
     { cat: 'BBQ Grill', img: FOOD_IMAGES.bbq },
-    { cat: 'Desi Food', img: FOOD_IMAGES.karahi },
+    { cat: 'Desi Food', img: FOOD_IMAGES.karahi }, // Fixed Desi Food using beautiful chicken karahi image
     { cat: 'Family Dining', img: "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=600&q=80" },
     { cat: 'Fast Food', img: FOOD_IMAGES.fried },
   ];
+
+  const handleImageError = (e) => {
+    e.target.onerror = null;
+    e.target.src = FOOD_IMAGES.fallback;
+  };
 
   return (
     <div className="py-20 animate-in fade-in">
@@ -1068,7 +1084,12 @@ function GalleryPage() {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {galleryItems.map((item, i) => (
             <div key={i} className="group relative rounded-3xl overflow-hidden aspect-[4/3] bg-zinc-100 shadow-sm border border-zinc-200">
-               <img src={item.img} alt={item.cat} className="w-full h-full object-cover group-hover:scale-110 transition duration-500" />
+               <img 
+                 src={item.img} 
+                 alt={item.cat} 
+                 onError={handleImageError}
+                 className="w-full h-full object-cover group-hover:scale-110 transition duration-500" 
+               />
                <div className="absolute inset-0 bg-black/40 opacity-70 group-hover:opacity-30 transition-opacity"></div>
                <div className="absolute inset-0 flex flex-col items-center justify-center text-white">
                  <span className="font-bold tracking-widest uppercase text-lg shadow-sm">{item.cat}</span>
