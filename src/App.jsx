@@ -24,42 +24,70 @@ const InstagramIcon = (props) => (
 );
 
 // ============================================================================
-// BUSINESS DATA, CONTACTS & EASYPAISA / JAZZCASH GATEWAYS
+// LOGO & MULTI-BRANCH LOCATIONS DATA
 // ============================================================================
+const APP_LOGO = "/image_a61d87.png"; // Set as absolute public path for Vite root serving
 
 const BUSINESS_INFO = {
   name: "Little Chef",
   fullName: "Al Sheikh Little Chef",
-  tagline: "Grill Master",
+  tagline: "Your Always Favorite",
   address: "Near Lala Dahi Bhallay, Karim Park, Lahore, Pakistan",
-  whatsapp: "+923004506277", 
-  
-  // Official Contacts for Sim Calls
-  localCalls: [
-    { name: "Wahab Saeed", phone: "0302-4506777", raw: "03024506777" },
-    { name: "M. Salman", phone: "0300-4506277", raw: "03004506277" }
-  ],
-  
-  // WhatsApp Call and Chat Number
+  whatsapp: "0300-4506277",
   whatsappCall: { name: "WhatsApp Chat & Call", phone: "0300-4506277", raw: "03004506277" },
-  
-  // EasyPaisa / JazzCash on the same number 0300-4506277
-  payments: [
-    { provider: "EasyPaisa", accountName: "Wahab Saeed", accountNo: "0300-4506277" },
-    { provider: "JazzCash", accountName: "M. Salman", accountNo: "0300-4506277" }
-  ],
-
-  facebook: "https://www.facebook.com/share/1J8iY8cscz/",
-  instagram: "https://www.instagram.com/littlechefpk",
-  mapsLink: "https://maps.app.goo.gl/BpzDBVs7fYNZBGzc8",
   timing: "11:00 AM to 4:00 AM",
-  discount: "10% Discount For Schools, Colleges & Universities"
+  discount: "10% Discount For Schools, Colleges & Universities",
+  facebook: "https://www.facebook.com/share/1J8iY8cscz/",
+  instagram: "https://www.instagram.com/littlechefpk"
 };
+
+const BRANCHES = [
+  {
+    id: "karim_park",
+    name: "Karim Park (Main Branch)",
+    address: "Near Lala Dahi Bhallay, Karim Park, Lahore",
+    mapsLink: "https://maps.app.goo.gl/sHecj3re5wd2Zqso7?g_st=awb",
+    whatsapp: "0300-4506277",
+    rawWhatsapp: "03004506277",
+    contacts: [
+      { name: "Wahab Saeed", phone: "0302-4506777", raw: "03024506777" },
+      { name: "M. Salman", phone: "0300-4506277", raw: "03004506277" }
+    ],
+    payments: [
+      { provider: "EasyPaisa", name: "Wahab Saeed", number: "0300-4506277" },
+      { provider: "JazzCash", name: "M. Salman", number: "0300-4506277" }
+    ]
+  },
+  {
+    id: "islampura",
+    name: "Islampura Branch",
+    address: "Abdali Road, Islampura, Lahore",
+    mapsLink: "https://maps.app.goo.gl/QRC2AxiwvEbJWA1bA",
+    contacts: [
+      { name: "Local Sim Helpline", phone: "0307-4082396", raw: "03074082396" }
+    ]
+  },
+  {
+    id: "shad_bagh",
+    name: "Shad Bagh Branch",
+    address: "Shad Bagh, Lahore",
+    mapsLink: "https://maps.app.goo.gl/ygNUepNST8ZxWAuZ7",
+    contacts: [
+      { name: "Local Sim Helpline", phone: "0304-4072498", raw: "03044072498" }
+    ]
+  },
+  {
+    id: "dha_phase_1",
+    name: "DHA Phase 1 Branch",
+    address: "78 H Block Commercial Area, Sector H, DHA Phase 1, Lahore",
+    mapsLink: "https://maps.app.goo.gl/8QyV6oVho7LEw6d29?g_st=ac",
+    contacts: [] 
+  }
+];
 
 // ============================================================================
 // COMPLETE MENU DATA - EXCLUSIVELY DESI & BAR-B-Q WITH UNIQUE STABLE IMAGES
 // ============================================================================
-
 const INITIAL_MENU = [
   // --- BAR-B-Q ---
   { 
@@ -349,7 +377,7 @@ export default function App() {
   const [menuItems] = useState(INITIAL_MENU);
 
   useEffect(() => {
-    document.title = `${BUSINESS_INFO.fullName} | ${BUSINESS_INFO.tagline}`;
+    document.title = `${BRANCHES[0].name} | ${BRANCHES[0].name}`;
   }, []);
 
   const addToCart = (item, variant = null) => {
@@ -397,12 +425,19 @@ export default function App() {
       <header className="sticky top-0 z-50 bg-white/95 backdrop-blur-md shadow-sm border-b border-zinc-100">
         <div className="container mx-auto px-4 h-20 flex items-center justify-between">
           <div className="flex items-center gap-2 cursor-pointer" onClick={() => navigateTo('home')}>
-            <div className="w-10 h-10 bg-red-600 rounded-full flex items-center justify-center text-white shadow-lg shadow-red-200">
-              <Utensils size={20} />
-            </div>
+            <img 
+              src={APP_LOGO} 
+              alt="Little Chef Logo" 
+              className="w-12 h-12 rounded-full shadow-md object-cover border border-zinc-200"
+              onError={(e) => {
+                e.target.onerror = null;
+                // Elegant vector fallback if the logo file isn't found
+                e.target.src = "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=600&q=80";
+              }}
+            />
             <div>
-              <h1 className="text-xl font-black tracking-tight text-red-600 uppercase leading-none">{BUSINESS_INFO.name}</h1>
-              <p className="text-[10px] font-semibold text-zinc-500 uppercase tracking-widest">{BUSINESS_INFO.tagline}</p>
+              <h1 className="text-xl font-black tracking-tight text-red-600 uppercase leading-none">Little Chef</h1>
+              <p className="text-[10px] font-semibold text-zinc-500 uppercase tracking-widest">Your Always Favorite</p>
             </div>
           </div>
 
@@ -410,6 +445,7 @@ export default function App() {
             <button onClick={() => navigateTo('home')} className={`hover:text-red-600 transition-colors ${currentPage === 'home' ? 'text-red-600' : 'text-zinc-600'}`}>Home</button>
             <button onClick={() => navigateTo('menu')} className={`hover:text-red-600 transition-colors ${currentPage === 'menu' ? 'text-red-600' : 'text-zinc-600'}`}>Menu</button>
             <button onClick={() => navigateTo('gallery')} className={`hover:text-red-600 transition-colors ${currentPage === 'gallery' ? 'text-red-600' : 'text-zinc-600'}`}>Interactive Gallery</button>
+            <button onClick={() => navigateTo('branches')} className={`hover:text-red-600 transition-colors ${currentPage === 'branches' ? 'text-red-600' : 'text-zinc-600'}`}>Our Branches</button>
             <button onClick={() => navigateTo('about')} className={`hover:text-red-600 transition-colors ${currentPage === 'about' ? 'text-red-600' : 'text-zinc-600'}`}>About</button>
           </nav>
 
@@ -420,7 +456,7 @@ export default function App() {
             >
               <Phone size={16} /> Call Local Sim
             </button>
-            <a href={`https://wa.me/${BUSINESS_INFO.whatsappCall.raw}`} target="_blank" rel="noreferrer" 
+            <a href={`https://wa.me/${BRANCHES[0].rawWhatsapp}`} target="_blank" rel="noreferrer" 
                className="hidden lg:flex items-center gap-2 bg-green-50 text-green-700 px-4 py-2 rounded-full font-bold text-sm hover:bg-green-100 transition">
               <MessageSquare size={16} /> WhatsApp Us
             </a>
@@ -456,12 +492,13 @@ export default function App() {
               <button onClick={() => navigateTo('home')} className="flex items-center gap-3 p-3 rounded-xl hover:bg-red-50 hover:text-red-600 transition text-left"><Home size={20}/> Home</button>
               <button onClick={() => navigateTo('menu')} className="flex items-center gap-3 p-3 rounded-xl hover:bg-red-50 hover:text-red-600 transition text-left"><Utensils size={20}/> Full Menu</button>
               <button onClick={() => navigateTo('gallery')} className="flex items-center gap-3 p-3 rounded-xl hover:bg-red-50 hover:text-red-600 transition text-left"><ImageIcon size={20}/> Interactive Gallery</button>
+              <button onClick={() => navigateTo('branches')} className="flex items-center gap-3 p-3 rounded-xl hover:bg-red-50 hover:text-red-600 transition text-left"><MapPin size={20}/> Our Branches</button>
               <button onClick={() => navigateTo('about')} className="flex items-center gap-3 p-3 rounded-xl hover:bg-red-50 hover:text-red-600 transition text-left"><Info size={20}/> About Us</button>
               <button onClick={() => { setIsMobileMenuOpen(false); setIsCallModalOpen(true); }} className="flex items-center gap-3 p-3 rounded-xl hover:bg-red-50 hover:text-red-600 transition text-left text-red-600"><Phone size={20}/> Call Local Sim</button>
             </div>
             <div className="mt-auto p-6 bg-zinc-50 border-t border-zinc-100">
               <p className="text-sm text-zinc-500 font-semibold mb-3 text-center">Need help? Contact us</p>
-              <a href={`https://wa.me/${BUSINESS_INFO.whatsappCall.raw}`} className="flex items-center justify-center gap-2 bg-green-500 text-white p-3 rounded-xl font-bold shadow-md shadow-green-200">
+              <a href={`https://wa.me/${BRANCHES[0].rawWhatsapp}`} className="flex items-center justify-center gap-2 bg-green-500 text-white p-3 rounded-xl font-bold shadow-md shadow-green-200">
                 <MessageSquare size={20} /> WhatsApp Us
               </a>
             </div>
@@ -474,6 +511,7 @@ export default function App() {
         {currentPage === 'home' && <HomePage navigateTo={navigateTo} openCallModal={() => setIsCallModalOpen(true)} />}
         {currentPage === 'menu' && <MenuPage menuItems={menuItems} addToCart={addToCart} onZoomImage={setZoomedImage} />}
         {currentPage === 'gallery' && <GalleryPage menuItems={menuItems} addToCart={addToCart} onZoomImage={setZoomedImage} />}
+        {currentPage === 'branches' && <BranchesPage />}
         {currentPage === 'about' && <AboutPage />}
         {currentPage === 'admin' && <AdminPage menuItems={menuItems} />}
       </main>
@@ -483,12 +521,18 @@ export default function App() {
         <div className="container mx-auto px-4 grid grid-cols-1 md:grid-cols-4 gap-10">
           <div>
             <div className="flex items-center gap-2 mb-6">
-              <div className="w-10 h-10 bg-red-600 rounded-full flex items-center justify-center text-white">
-                <Utensils size={20} />
-              </div>
+              <img 
+                src={APP_LOGO} 
+                alt="Little Chef Footer Logo" 
+                className="w-10 h-10 rounded-full shadow-md object-cover border border-zinc-700"
+                onError={(e) => {
+                  e.target.onerror = null;
+                  e.target.src = "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=600&q=80";
+                }}
+              />
               <div>
-                <h2 className="text-xl font-black text-white uppercase leading-none">{BUSINESS_INFO.name}</h2>
-                <p className="text-[10px] font-bold text-red-500 uppercase tracking-widest">{BUSINESS_INFO.tagline}</p>
+                <h2 className="text-xl font-black text-white uppercase leading-none">Little Chef</h2>
+                <p className="text-[10px] font-bold text-red-500 uppercase tracking-widest">Your Always Favorite</p>
               </div>
             </div>
             <p className="text-sm text-zinc-400 mb-6 leading-relaxed">
@@ -510,20 +554,21 @@ export default function App() {
               <li><button onClick={() => navigateTo('home')} className="hover:text-red-500 transition">Home</button></li>
               <li><button onClick={() => navigateTo('menu')} className="hover:text-red-500 transition">Order Online</button></li>
               <li><button onClick={() => navigateTo('gallery')} className="hover:text-red-500 transition">Interactive Gallery</button></li>
+              <li><button onClick={() => navigateTo('branches')} className="hover:text-red-500 transition">Our Branches</button></li>
               <li><button onClick={() => navigateTo('about')} className="hover:text-red-500 transition">About Us</button></li>
             </ul>
           </div>
 
           <div>
-            <h3 className="text-white font-bold text-lg mb-6 flex items-center gap-2"><MapPin size={18} className="text-red-500"/> Contact Us</h3>
+            <h3 className="text-white font-bold text-lg mb-6 flex items-center gap-2"><MapPin size={18} className="text-red-500"/> Karim Park (Main)</h3>
             <ul className="space-y-4 text-sm">
               <li className="flex items-start gap-3">
                 <MapPin size={18} className="text-red-500 shrink-0 mt-0.5" />
-                <span className="leading-tight">{BUSINESS_INFO.address}</span>
+                <span className="leading-tight">{BRANCHES[0].address}</span>
               </li>
               <li className="flex flex-col gap-2 pl-7">
                 <span className="text-xs text-zinc-400 font-bold block mb-1">Local Sim Calls:</span>
-                {BUSINESS_INFO.localCalls.map((contact, i) => (
+                {BRANCHES[0].contacts.map((contact, i) => (
                   <a key={i} href={`tel:${contact.raw}`} className="flex items-center gap-2 text-zinc-300 hover:text-red-500 transition">
                     <Smartphone size={14} className="text-red-500 shrink-0" />
                     <span><strong>{contact.name}:</strong> {contact.phone}</span>
@@ -532,8 +577,8 @@ export default function App() {
               </li>
               <li className="flex items-center gap-3">
                 <MessageSquare size={18} className="text-green-500 shrink-0" />
-                <a href={`https://wa.me/${BUSINESS_INFO.whatsappCall.raw}`} target="_blank" rel="noreferrer" className="font-semibold hover:underline">
-                  WhatsApp: {BUSINESS_INFO.whatsappCall.phone}
+                <a href={`https://wa.me/${BRANCHES[0].rawWhatsapp}`} target="_blank" rel="noreferrer" className="font-semibold hover:underline">
+                  WhatsApp: {BRANCHES[0].whatsapp}
                 </a>
               </li>
               <li className="flex items-start gap-3">
@@ -550,13 +595,13 @@ export default function App() {
             <h3 className="text-white font-bold text-lg mb-6"><Wallet size={18} className="inline text-red-500 mr-2" /> Bank Transfers</h3>
             <div className="bg-zinc-900 border border-zinc-800 p-4 rounded-xl space-y-3">
               <div className="text-xs text-zinc-400 font-semibold mb-1">EasyPaisa & JazzCash Accounts:</div>
-              {BUSINESS_INFO.payments.map((p, i) => (
+              {BRANCHES[0].payments.map((p, i) => (
                 <div key={i} className="flex justify-between items-center text-xs border-b border-zinc-800 pb-2 last:border-0 last:pb-0">
                   <div>
                     <span className="font-bold text-white block">{p.provider}</span>
                     <span className="text-[10px] text-zinc-400">{p.accountName}</span>
                   </div>
-                  <span className="font-black text-red-500 select-all">{p.accountNo}</span>
+                  <span className="font-black text-red-500 select-all">{p.number}</span>
                 </div>
               ))}
             </div>
@@ -571,7 +616,7 @@ export default function App() {
 
       {/* CALL MODAL */}
       {isCallModalOpen && (
-        <div className="fixed inset-0 z-[110] flex items-center justify-center p-4">
+        <div className="fixed inset-0 z-[110] flex items-center justify-center p-4 animate-fade-in">
           <div className="absolute inset-0 bg-zinc-900/60 backdrop-blur-sm" onClick={() => setIsCallModalOpen(false)}></div>
           <div className="bg-white rounded-3xl p-6 max-w-sm w-full relative z-10 shadow-2xl text-center">
             <button onClick={() => setIsCallModalOpen(false)} className="absolute top-4 right-4 text-zinc-400 hover:text-red-500 p-1 rounded-full hover:bg-zinc-100 transition">
@@ -583,7 +628,7 @@ export default function App() {
             <h3 className="font-black text-xl text-zinc-800 mb-2">Call Local Sim</h3>
             <p className="text-xs text-zinc-500 mb-6 font-medium">Click on any number below to call directly via your mobile sim.</p>
             <div className="space-y-3">
-              {BUSINESS_INFO.localCalls.map((contact, i) => (
+              {BRANCHES[0].contacts.map((contact, i) => (
                 <a 
                   key={i} 
                   href={`tel:${contact.raw}`}
@@ -595,7 +640,7 @@ export default function App() {
               ))}
             </div>
             <div className="mt-6 pt-4 border-t border-zinc-100">
-              <a href={`https://wa.me/${BUSINESS_INFO.whatsappCall.raw}`} target="_blank" rel="noreferrer" className="flex items-center justify-center gap-2 text-green-600 hover:text-green-700 font-bold text-xs">
+              <a href={`https://wa.me/${BRANCHES[0].rawWhatsapp}`} target="_blank" rel="noreferrer" className="flex items-center justify-center gap-2 text-green-600 hover:text-green-700 font-bold text-xs">
                 <MessageSquare size={16}/> Or Chat on WhatsApp
               </a>
             </div>
@@ -611,11 +656,18 @@ export default function App() {
             <button onClick={() => setZoomedImage(null)} className="absolute top-4 right-4 bg-zinc-950/60 text-white hover:bg-red-600 p-2 rounded-full transition z-20">
               <X size={20}/>
             </button>
-            <div className="relative aspect-video w-full">
-              <img src={zoomedImage.imgUrl} alt={zoomedImage.title} className="w-full h-full object-cover" />
+            <div className="relative aspect-video w-full bg-zinc-900 flex items-center justify-center">
+              <img 
+                src={zoomedImage} 
+                alt="Zoomed view" 
+                className="max-w-full max-h-[85vh] object-contain"
+                onError={(e) => {
+                  e.target.onerror = null;
+                  e.target.src = "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=600&q=80";
+                }} 
+              />
             </div>
-            <div className="p-6 bg-white border-t border-zinc-100 flex items-center justify-between">
-              <h3 className="font-black text-xl text-zinc-800">{zoomedImage.title}</h3>
+            <div className="p-4 bg-white border-t border-zinc-100 flex items-center justify-between">
               <span className="text-xs font-black text-red-600 uppercase tracking-widest bg-red-50 px-3 py-1.5 rounded-full">Fresh & Hot</span>
             </div>
           </div>
@@ -634,7 +686,7 @@ export default function App() {
 // PAGES
 // ============================================================================
 
-function HomePage({ navigateTo, openCallModal }) {
+function HomePage({ navigateTo, openCallModal, logoError, setLogoError }) {
   return (
     <div className="animate-in fade-in duration-500">
       <section className="relative bg-zinc-900 text-white overflow-hidden">
@@ -646,7 +698,7 @@ function HomePage({ navigateTo, openCallModal }) {
         <div className="container mx-auto px-4 py-24 relative z-10 grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
           <div className="space-y-8 text-center md:text-left">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-zinc-800/80 border border-zinc-700 text-yellow-500 text-xs font-bold uppercase tracking-wider">
-              <Star size={12} fill="currentColor" /> {BUSINESS_INFO.tagline}
+              <Star size={12} fill="currentColor" /> Grill Master
             </div>
             <h1 className="text-5xl md:text-7xl font-black leading-[1.1] tracking-tight">
               Fresh, Delicious & <span className="text-transparent bg-clip-text bg-gradient-to-r from-red-500 to-red-600">Authentic</span> Desi Grill
@@ -658,7 +710,7 @@ function HomePage({ navigateTo, openCallModal }) {
             <div className="bg-zinc-800/60 backdrop-blur border border-zinc-700 p-5 rounded-3xl max-w-lg mx-auto md:mx-0">
               <span className="text-xs font-black text-red-500 uppercase block mb-3 text-center md:text-left">Click to make a direct Sim Call:</span>
               <div className="flex flex-col sm:flex-row gap-3">
-                {BUSINESS_INFO.localCalls.map((contact, idx) => (
+                {BRANCHES[0].contacts.map((contact, idx) => (
                   <a key={idx} href={`tel:${contact.raw}`} className="flex-1 bg-zinc-900 hover:bg-red-600 text-white p-3 rounded-2xl flex items-center justify-between transition border border-zinc-700 hover:border-red-500 shadow-md group">
                     <div className="text-left">
                       <span className="block text-[9px] text-zinc-400 font-bold uppercase group-hover:text-red-200">{contact.name}</span>
@@ -670,8 +722,8 @@ function HomePage({ navigateTo, openCallModal }) {
               </div>
               <div className="mt-4 pt-3 border-t border-zinc-700 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs">
                 <span className="text-zinc-400 font-medium">WhatsApp Call & Chat:</span>
-                <a href={`https://wa.me/${BUSINESS_INFO.whatsappCall.raw}`} target="_blank" rel="noreferrer" className="flex items-center gap-1.5 text-green-500 hover:text-green-400 font-bold">
-                  <MessageSquare size={14}/> {BUSINESS_INFO.whatsappCall.phone}
+                <a href={`https://wa.me/${BRANCHES[0].rawWhatsapp}`} target="_blank" rel="noreferrer" className="flex items-center gap-1.5 text-green-500 hover:text-green-400 font-bold">
+                  <MessageSquare size={14}/> {BRANCHES[0].whatsapp}
                 </a>
               </div>
             </div>
@@ -687,13 +739,17 @@ function HomePage({ navigateTo, openCallModal }) {
           </div>
           
           <div className="hidden md:flex justify-center relative">
-            <div className="w-[400px] h-[400px] relative rounded-full border-[8px] border-zinc-800 bg-zinc-900 shadow-2xl overflow-hidden flex items-center justify-center">
-              <img src="https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=600&q=80" alt="Delicious BBQ Grill" className="absolute inset-0 w-full h-full object-cover opacity-60" />
-              <div className="absolute inset-0 bg-gradient-to-tr from-red-950/80 to-transparent"></div>
-              <div className="relative z-10 text-center">
-                 <div className="text-3xl font-black text-white">{BUSINESS_INFO.fullName.toUpperCase()}</div>
-                 <div className="text-yellow-400 font-bold tracking-widest mt-2 uppercase text-sm">{BUSINESS_INFO.tagline}</div>
-              </div>
+            <div className="w-[400px] h-[400px] relative rounded-full border-[8px] border-zinc-800 bg-white shadow-2xl overflow-hidden flex items-center justify-center">
+              <img 
+                src={APP_LOGO} 
+                alt="Logo Signboard" 
+                className="absolute inset-0 w-full h-full object-cover"
+                onError={(e) => {
+                  e.target.onerror = null;
+                  e.target.src = "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=600&q=80";
+                }}
+              />
+              <div className="absolute inset-0 bg-gradient-to-tr from-red-950/20 to-transparent pointer-events-none"></div>
             </div>
           </div>
         </div>
@@ -720,16 +776,16 @@ function HomePage({ navigateTo, openCallModal }) {
           <h2 className="text-3xl md:text-4xl font-black text-zinc-900 leading-tight">Online Payment Transfers Accepted!</h2>
           <p className="text-zinc-600 max-w-xl mx-auto font-medium">After placing your order, you can easily transfer payments to the following EasyPaisa or JazzCash accounts. Both accounts are hosted on the same number.</p>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 max-w-2xl mx-auto pt-4">
-            {BUSINESS_INFO.payments.map((p, i) => (
+            {BRANCHES[0].payments.map((p, i) => (
               <div key={i} className="bg-white p-6 rounded-2xl shadow-sm border border-red-100/60 flex items-center justify-between text-left">
                 <div>
                   <span className="text-xs font-black text-red-600 uppercase tracking-widest">{p.provider}</span>
                   <span className="block text-zinc-500 text-[11px] font-semibold mt-1">Account Holder:</span>
-                  <span className="block font-bold text-zinc-800 text-sm">{p.accountName}</span>
+                  <span className="block font-bold text-zinc-800 text-sm">{p.name}</span>
                 </div>
                 <div className="text-right">
                   <span className="block text-zinc-400 text-[10px] font-bold uppercase mb-1">Account No:</span>
-                  <span className="block bg-red-50 text-red-700 font-black text-sm px-3 py-1.5 rounded-xl select-all border border-red-100">{p.accountNo}</span>
+                  <span className="block bg-red-50 text-red-700 font-black text-sm px-3 py-1.5 rounded-xl select-all border border-red-100">{p.number}</span>
                 </div>
               </div>
             ))}
@@ -811,8 +867,18 @@ function MenuItemCard({ item, addToCart, onZoomImage }) {
   return (
     <div className="bg-white rounded-2xl border border-zinc-100 shadow-sm hover:shadow-xl transition-all flex flex-col h-full overflow-hidden group">
       <div className="h-44 bg-zinc-100 w-full relative overflow-hidden">
-        <img src={item.image} alt={item.name} className="w-full h-full object-cover transform group-hover:scale-105 transition duration-500 cursor-zoom-in" onClick={() => onZoomImage(item.image, item.name)} loading="lazy" />
-        <button onClick={() => onZoomImage(item.image, item.name)} className="absolute bottom-3 right-3 bg-zinc-950/70 hover:bg-red-600 text-white p-2 rounded-xl transition shadow flex items-center gap-1 text-[10px] font-bold"><ZoomIn size={12}/> View Large</button>
+        <img 
+          src={item.image} 
+          alt={item.name} 
+          className="w-full h-full object-cover transform group-hover:scale-105 transition duration-500 cursor-zoom-in" 
+          onClick={() => onZoomImage(item.image)} 
+          loading="lazy" 
+          onError={(e) => {
+            e.target.onerror = null;
+            e.target.src = "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=600&q=80";
+          }}
+        />
+        <button onClick={() => onZoomImage(item.image)} className="absolute bottom-3 right-3 bg-zinc-950/70 hover:bg-red-600 text-white p-2 rounded-xl transition shadow flex items-center gap-1 text-[10px] font-bold"><ZoomIn size={12}/> View Large</button>
         <span className="absolute top-3 left-3 bg-red-600 text-white font-bold text-[10px] uppercase px-2 py-1 rounded shadow">{item.category}</span>
       </div>
       
@@ -864,8 +930,17 @@ function GalleryPage({ menuItems, addToCart, onZoomImage }) {
           {filteredItems.map(item => (
             <div key={item.id} className="bg-white rounded-3xl overflow-hidden border border-zinc-100 shadow-sm hover:shadow-xl hover:-translate-y-1 transition duration-300 group flex flex-col h-full">
               <div className="h-48 bg-zinc-100 relative overflow-hidden">
-                <img src={item.image} alt={item.name} className="w-full h-full object-cover transform group-hover:scale-105 transition duration-500 cursor-zoom-in" onClick={() => onZoomImage(item.image, item.name)} />
-                <button onClick={() => onZoomImage(item.image, item.name)} className="absolute bottom-4 right-4 bg-zinc-950/70 hover:bg-red-600 text-white p-2 rounded-xl transition shadow flex items-center gap-1 text-[10px] font-bold"><ZoomIn size={12}/> View Large</button>
+                <img 
+                  src={item.image} 
+                  alt={item.name} 
+                  className="w-full h-full object-cover transform group-hover:scale-105 transition duration-500 cursor-zoom-in" 
+                  onClick={() => onZoomImage(item.image)} 
+                  onError={(e) => {
+                    e.target.onerror = null;
+                    e.target.src = "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=600&q=80";
+                  }}
+                />
+                <button onClick={() => onZoomImage(item.image)} className="absolute bottom-4 right-4 bg-zinc-950/70 hover:bg-red-600 text-white p-2 rounded-xl transition shadow flex items-center gap-1 text-[10px] font-bold"><ZoomIn size={12}/> View Large</button>
                 <span className="absolute bottom-4 left-4 bg-red-600 text-white font-bold text-[10px] uppercase px-2 py-1 rounded shadow">{item.category}</span>
               </div>
               <div className="p-5 flex-1 flex flex-col justify-between">
@@ -877,6 +952,78 @@ function GalleryPage({ menuItems, addToCart, onZoomImage }) {
                   <span className="font-black text-red-600 text-lg">{item.variants ? `Rs. ${item.variants[0].price}+` : `Rs. ${item.price}`}</span>
                   <button onClick={() => addToCart(item, item.variants ? item.variants[0] : null)} className="bg-zinc-900 hover:bg-red-600 text-white font-bold px-4 py-2 rounded-xl text-xs transition flex items-center gap-1"><Plus size={14}/> Add To Cart</button>
                 </div>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function BranchesPage() {
+  return (
+    <div className="py-16 bg-zinc-50 animate-in fade-in">
+      <div className="container mx-auto px-4 max-w-6xl text-center">
+        <h1 className="text-4xl md:text-5xl font-black text-zinc-900 mb-4 uppercase tracking-tight">Our Outlets</h1>
+        <div className="w-20 h-1 bg-red-600 mx-auto rounded-full mb-10"></div>
+        
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+          {BRANCHES.map((b) => (
+            <div key={b.id} className="bg-white p-8 rounded-3xl border border-zinc-100 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between text-left">
+              <div>
+                <div className="flex items-center gap-3 mb-4">
+                  <div className="w-10 h-10 bg-red-50 text-red-600 rounded-full flex items-center justify-center">
+                    <MapPin size={22}/>
+                  </div>
+                  <h3 className="font-black text-xl text-zinc-800">{b.name}</h3>
+                </div>
+                <p className="text-zinc-500 text-sm font-semibold pl-13 mb-6">{b.address}</p>
+                
+                {b.contacts.length > 0 && (
+                  <div className="pl-13 space-y-3 mb-6">
+                    <span className="text-xs text-zinc-400 font-bold block uppercase tracking-wider">Helpline Contacts:</span>
+                    {b.contacts.map((c, i) => (
+                      <a key={i} href={`tel:${c.raw}`} className="flex items-center gap-2 text-sm font-bold text-zinc-700 hover:text-red-600 transition">
+                        <Smartphone size={16} className="text-red-500"/>
+                        <span>{c.name}: <span className="text-red-600 font-black">{c.phone}</span></span>
+                      </a>
+                    ))}
+                  </div>
+                )}
+
+                {b.payments && (
+                  <div className="pl-13 space-y-2 mb-6 bg-red-50/50 p-4 rounded-2xl border border-red-100/50">
+                    <span className="text-xs text-red-800 font-black block uppercase tracking-wider mb-2">Online Payments (Karim Park):</span>
+                    {b.payments.map((p, i) => (
+                      <div key={i} className="flex justify-between items-center text-xs font-semibold text-zinc-600">
+                        <span>{p.provider} ({p.name}):</span>
+                        <span className="font-bold text-zinc-800 select-all">{p.number}</span>
+                      </div>
+                    ))}
+                  </div>
+                )}
+              </div>
+
+              <div className="pt-6 border-t border-zinc-100 flex flex-col sm:flex-row gap-3">
+                <a 
+                  href={b.mapsLink} 
+                  target="_blank" 
+                  rel="noreferrer" 
+                  className="flex-1 bg-zinc-900 hover:bg-red-600 text-white font-bold py-3 px-4 rounded-xl text-xs text-center transition flex items-center justify-center gap-1.5"
+                >
+                  <Navigation size={14}/> Get Directions on Maps
+                </a>
+                {b.rawWhatsapp && (
+                  <a 
+                    href={`https://wa.me/${b.rawWhatsapp}`} 
+                    target="_blank" 
+                    rel="noreferrer" 
+                    className="bg-green-50 text-green-700 hover:bg-green-100 font-bold py-3 px-6 rounded-xl text-xs text-center transition flex items-center justify-center gap-1.5"
+                  >
+                    <MessageSquare size={14}/> WhatsApp Us
+                  </a>
+                )}
               </div>
             </div>
           ))}
@@ -981,7 +1128,7 @@ function CheckoutForm({ cart, total, close }) {
 
   const submitOrder = (e) => {
     e.preventDefault();
-    let text = `🍔 *NEW ORDER - ${BUSINESS_INFO.fullName.toUpperCase()}*\n\n`;
+    let text = `🍔 *NEW ORDER - ${BRANCHES[0].name.toUpperCase()}*\n\n`;
     text += `*Customer Info:*\nName: ${form.name}\nPhone: ${form.phone}\n`;
     if(form.whatsapp) text += `WhatsApp: ${form.whatsapp}\n`;
     text += `\n*Delivery Address:*\n`;
@@ -998,7 +1145,7 @@ function CheckoutForm({ cart, total, close }) {
     if(form.notes) text += `\n*Notes:* ${form.notes}\n`;
     text += `\nPlease confirm my order.`;
 
-    window.open(`https://wa.me/${BUSINESS_INFO.whatsappCall.raw}?text=${encodeURIComponent(text)}`, '_blank');
+    window.open(`https://wa.me/${BRANCHES[0].rawWhatsapp}?text=${encodeURIComponent(text)}`, '_blank');
     close();
   };
 
@@ -1008,10 +1155,10 @@ function CheckoutForm({ cart, total, close }) {
         <h4 className="font-black text-red-800 text-xs uppercase flex items-center gap-1.5 mb-2 text-left"><Wallet size={14}/> Online Money Transfer Details</h4>
         <p className="text-[11px] text-zinc-600 mb-3 text-left">Transfer the total payment directly to these accounts:</p>
         <div className="space-y-2">
-          {BUSINESS_INFO.payments.map((p, idx) => (
+          {BRANCHES[0].payments.map((p, idx) => (
             <div key={idx} className="bg-white p-3 rounded-xl flex justify-between text-xs border border-red-50">
-              <span className="font-bold text-zinc-700">{p.provider} ({p.accountName}):</span>
-              <span className="font-black text-red-600 select-all">{p.accountNo}</span>
+              <span className="font-bold text-zinc-700">{p.provider} ({p.name}):</span>
+              <span className="font-black text-red-600 select-all">{p.number}</span>
             </div>
           ))}
         </div>
@@ -1064,13 +1211,13 @@ function AboutPage() {
         <div className="text-center mb-16">
           <h1 className="text-4xl md:text-5xl font-black text-zinc-900 mb-4">About Al Sheikh Little Chef</h1>
           <div className="w-20 h-1 bg-red-600 mx-auto rounded-full mb-6"></div>
-          <p className="text-lg text-zinc-600 font-medium leading-relaxed">Karim Park, Lahore's ultimate destination for authentic and juicy grills.</p>
+          <p className="text-lg text-zinc-600 font-medium leading-relaxed">Lahore's ultimate destination for authentic and juicy grills.</p>
         </div>
         <div className="bg-white rounded-3xl p-8 md:p-12 shadow-xl border border-zinc-100">
           <div className="grid md:grid-cols-2 gap-12 items-center">
             <div className="space-y-6 text-left">
               <h2 className="text-3xl font-bold text-zinc-800">Our Story</h2>
-              <p className="text-zinc-600 leading-relaxed text-justify">Located near Lala Dahi Bhallay in Karim Park, Al Sheikh Little Chef has built a robust reputation for grilling perfection. Our Balochi Sajji is marinated in traditional secret spices and slow-cooked to juicy tenderness, while our BBQ botis and fresh seekh kababs represent authentic desi mastery.</p>
+              <p className="text-zinc-600 leading-relaxed text-justify">Located in Karim Park and other premium locations in Lahore, Al Sheikh Little Chef has built a robust reputation for grilling perfection. Our Balochi Sajji is marinated in traditional secret spices and slow-cooked to juicy tenderness, while our BBQ botis and fresh seekh kababs represent authentic desi mastery.</p>
               <div className="bg-red-50 p-4 rounded-2xl border border-red-100/60 space-y-2">
                 <span className="font-black text-red-800 text-xs block uppercase">EasyPaisa / JazzCash Payments:</span>
                 <span className="text-xs text-zinc-600 block">We accept online bank transfers directly to our account numbers. Simply capture the receipt and share it on WhatsApp!</span>
