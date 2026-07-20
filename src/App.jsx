@@ -7,6 +7,87 @@ import {
 } from 'lucide-react';
 
 // ============================================================================
+// BULLETPROOF GLOBAL WHATSAPP NUMBER (PREVENTS "UNDEFINED" WHATSAPP ERRORS)
+// ============================================================================
+const GLOBAL_WHATSAPP_NUMBER = "923004506277"; 
+
+// ============================================================================
+// LOGO FILE PATH FOR PUBLIC OUTLET SERVING
+// ============================================================================
+const APP_LOGO = "/image_3de6a0.png";
+
+// ============================================================================
+// PREMIUM SIGNBOARD LOGO DESIGN (CSS VECTOR REPLICATING THE CIRCULAR LOGO)
+// ============================================================================
+const LogoComponent = ({ size = "medium" }) => {
+  const sizeClasses = size === "small" ? "w-12 h-12 text-[7px]" : size === "large" ? "w-72 h-72 text-sm md:w-80 md:h-80" : "w-16 h-16 text-[9px]";
+  const hatSize = size === "small" ? "w-6 h-6" : size === "large" ? "w-32 h-32 md:w-36 md:h-36" : "w-10 h-10";
+  const textPathIdTop = `textPathTop-${size}`;
+  const textPathIdBottom = `textPathBottom-${size}`;
+  
+  return (
+    <div className={`${sizeClasses} rounded-full bg-[#18181b] border-4 border-[#e4e4e7] flex items-center justify-center relative shadow-2xl overflow-hidden select-none shrink-0 transition-transform duration-300 hover:scale-105 active:scale-95`}>
+      {/* Real image of your signboard loaded from public folder */}
+      <img 
+        src={APP_LOGO} 
+        alt="Little Chef Logo" 
+        className="absolute inset-0 w-full h-full object-cover rounded-full z-10"
+        onError={(e) => {
+          // If the file is not yet deployed, fallback gracefully to our gorgeously rendered SVG signboard
+          e.target.style.display = 'none';
+        }}
+      />
+
+      {/* GORGEOUSELY RENDERED STATIC SIGNBOARD SVG (Always displays like a real high-res flat image logo) */}
+      <svg className="w-full h-full" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+        {/* Dark Textured Outer Rim */}
+        <circle cx="50" cy="50" r="48" fill="#1e1b18" stroke="#d4af37" strokeWidth="1" />
+        
+        {/* Red Inner Border */}
+        <circle cx="50" cy="50" r="41" stroke="#e11d48" strokeWidth="2.5" />
+        
+        {/* Cream Inner Background */}
+        <circle cx="50" cy="50" r="38" fill="#fdfaf2" />
+        
+        {/* Gold Accent Ring */}
+        <circle cx="50" cy="50" r="31" stroke="#d4af37" strokeWidth="0.5" strokeDasharray="2 2" />
+        
+        {/* Curved Text Path Top */}
+        <path id={textPathIdTop} d="M 22 50 A 28 28 0 0 1 78 50" fill="none" />
+        {/* Curved Text Path Bottom */}
+        <path id={textPathIdBottom} d="M 78 50 A 28 28 0 0 1 22 50" fill="none" />
+        
+        {/* Little Chef Text on top */}
+        <text className="font-sans font-black uppercase" fill="#1e1b18" fontSize="8.5" letterSpacing="1">
+          <textPath href={`#${textPathIdTop}`} startOffset="50%" textAnchor="middle">Little Chef</textPath>
+        </text>
+        
+        {/* Karim Park Lahore at bottom */}
+        <text className="font-sans font-bold uppercase" fill="#e11d48" fontSize="5.5" letterSpacing="0.8">
+          <textPath href={`#${textPathIdBottom}`} startOffset="50%" textAnchor="middle">Karim Park Lahore</textPath>
+        </text>
+        
+        {/* Center Graphic: Red Chef Hat with Elegant outlines */}
+        <g transform="translate(37, 34) scale(1.1)">
+          {/* Chef Hat puffs */}
+          <path d="M12 12c1.5 0 2.5-1 2.5-2.5S13.5 7 12 7s-2.5 1-2.5 2.5S10.5 12 12 12z" fill="#e11d48" />
+          <circle cx="9" cy="9.5" r="2.5" fill="#e11d48" />
+          <circle cx="15" cy="9.5" r="2.5" fill="#e11d48" />
+          {/* Chef Hat base contour */}
+          <path d="M6 18c0-3.5 1-4 3-4s2-2 3-2 2 2 3 2 3 .5 3 4H6z" fill="#e11d48" />
+          {/* Hat bottom band in charcoal */}
+          <path d="M7.5 16.5h9v1.5h-9z" fill="#1e1b18" />
+        </g>
+        
+        {/* Little tiny gold stars on left and right sides */}
+        <circle cx="18" cy="50" r="1.5" fill="#d4af37" />
+        <circle cx="82" cy="50" r="1.5" fill="#d4af37" />
+      </svg>
+    </div>
+  );
+};
+
+// ============================================================================
 // INLINE CUSTOM SOCIAL ICONS
 // ============================================================================
 const FacebookIcon = (props) => (
@@ -24,10 +105,8 @@ const InstagramIcon = (props) => (
 );
 
 // ============================================================================
-// LOGO & MULTI-BRANCH LOCATIONS DATA
+// BUSINESS GENERAL INFORMATION
 // ============================================================================
-const APP_LOGO = "/image_a61d87.png"; // Official circular signboard
-
 const BUSINESS_INFO = {
   name: "Little Chef",
   fullName: "Al Sheikh Little Chef",
@@ -46,6 +125,8 @@ const BRANCHES = [
     name: "Karim Park (Main Branch)",
     address: "Near Lala Dahi Bhallay, Karim Park, Lahore",
     mapsLink: "https://maps.app.goo.gl/sHecj3re5wd2Zqso7?g_st=awb",
+    whatsapp: "0300-4506277",
+    rawWhatsapp: "923004506277", 
     contacts: [
       { name: "Wahab Saeed", phone: "0302-4506777", raw: "03024506777" },
       { name: "M. Salman", phone: "0300-4506277", raw: "03004506277" }
@@ -83,9 +164,92 @@ const BRANCHES = [
 ];
 
 // ============================================================================
-// COMPLETE MENU DATA - EXCLUSIVELY DESI & BAR-B-Q WITH UNIQUE STABLE IMAGES
+// COMPLETE INTEGRATED MENU - EVERY SINGLE DISH HAS A EXPLICIT APPETIZING PHOTO
 // ============================================================================
 const INITIAL_MENU = [
+  // --- PIZZAS ---
+  { 
+    id: "pizza_tikka", 
+    name: "Chicken Tikka Pizza", 
+    category: "Pizzas", 
+    image: "https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=600&q=80",
+    variants: [{ name: 'Small 7"', price: 500 }, { name: 'Medium 10"', price: 950 }, { name: 'Large 13"', price: 1500 }] 
+  },
+  { 
+    id: "pizza_fajita", 
+    name: "Chicken Fajita Pizza", 
+    category: "Pizzas", 
+    image: "https://images.unsplash.com/photo-1590947132387-155cc02f3212?auto=format&fit=crop&w=600&q=80",
+    variants: [{ name: 'Small 7"', price: 500 }, { name: 'Medium 10"', price: 950 }, { name: 'Large 13"', price: 1500 }] 
+  },
+  { 
+    id: "pizza_bbq", 
+    name: "Bar B.Q Pizza", 
+    category: "Pizzas", 
+    image: "https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=600&q=80",
+    variants: [{ name: 'Small 7"', price: 500 }, { name: 'Medium 10"', price: 950 }, { name: 'Large 13"', price: 1500 }] 
+  },
+  { 
+    id: "pizza_hot_spicy", 
+    name: "Hot & Spicy Pizza", 
+    category: "Pizzas", 
+    image: "https://images.unsplash.com/photo-1574071318508-1cdbab80d002?auto=format&fit=crop&w=600&q=80",
+    variants: [{ name: 'Small 7"', price: 500 }, { name: 'Medium 10"', price: 950 }, { name: 'Large 13"', price: 1500 }] 
+  },
+  { 
+    id: "pizza_achari", 
+    name: "Chicken Achari Pizza", 
+    category: "Pizzas", 
+    image: "https://images.unsplash.com/photo-1604068549290-dea0e4a305ca?auto=format&fit=crop&w=600&q=80",
+    variants: [{ name: 'Small 7"', price: 500 }, { name: 'Medium 10"', price: 950 }, { name: 'Large 13"', price: 1500 }] 
+  },
+  { 
+    id: "pizza_veg", 
+    name: "Vegetable Pizza", 
+    category: "Pizzas", 
+    image: "https://images.unsplash.com/photo-1571066811602-71683a3f680d?auto=format&fit=crop&w=600&q=80",
+    variants: [{ name: 'Small 7"', price: 500 }, { name: 'Medium 10"', price: 950 }, { name: 'Large 13"', price: 1500 }] 
+  },
+
+  // --- LITTLE CHEF SPECIAL ---
+  { 
+    id: "special_malai", 
+    name: "Malai Boti Pizza", 
+    category: "Little Chef Special", 
+    image: "https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=600&q=80",
+    variants: [{ name: 'Small 7"', price: 600 }, { name: 'Medium 10"', price: 1200 }, { name: 'Large 13"', price: 1700 }] 
+  },
+  { 
+    id: "special_crown", 
+    name: "Crown Crust Pizza", 
+    category: "Little Chef Special", 
+    image: "https://images.unsplash.com/photo-1590947132387-155cc02f3212?auto=format&fit=crop&w=600&q=80",
+    variants: [{ name: 'Small 7"', price: 600 }, { name: 'Medium 10"', price: 1200 }, { name: 'Large 13"', price: 1700 }] 
+  },
+
+  // --- BURGERS ---
+  { 
+    id: "burger_zinger", 
+    name: "Zinger Burger", 
+    category: "Burgers", 
+    image: "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=600&q=80",
+    price: 320 
+  },
+  { 
+    id: "burger_rocket", 
+    name: "Rocket Burger", 
+    category: "Burgers", 
+    image: "https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=600&q=80",
+    price: 350 
+  },
+  { 
+    id: "burger_grill", 
+    name: "Grill Burger", 
+    category: "Burgers", 
+    image: "https://images.unsplash.com/photo-1586190848861-99aa4a171e90?auto=format&fit=crop&w=600&q=80",
+    price: 350 
+  },
+
   // --- BAR-B-Q ---
   { 
     id: "bbq_1", 
@@ -115,71 +279,6 @@ const INITIAL_MENU = [
     image: "https://images.unsplash.com/photo-1633945274405-b6c8069047b0?auto=format&fit=crop&w=600&q=80",
     variants: [{ name: 'Regular', price: 310 }, { name: 'Quarter', price: 480 }, { name: 'Half', price: 900 }, { name: 'Full (kg)', price: 1900 }] 
   },
-  { 
-    id: "bbq_5", 
-    name: "Green Boti", 
-    category: "Bar-B-Q", 
-    image: "https://images.unsplash.com/photo-1608897013039-887f21d8c804?auto=format&fit=crop&w=600&q=80",
-    variants: [{ name: 'Regular', price: 320 }, { name: 'Quarter', price: 480 }, { name: 'Half', price: 900 }, { name: 'Full (kg)', price: 1900 }] 
-  },
-  { 
-    id: "bbq_6", 
-    name: "Achari Boti", 
-    category: "Bar-B-Q", 
-    image: "https://images.unsplash.com/photo-1603894584373-5ac82b2ae398?auto=format&fit=crop&w=600&q=80",
-    variants: [{ name: 'Regular', price: 320 }, { name: 'Quarter', price: 480 }, { name: 'Half', price: 900 }, { name: 'Full (kg)', price: 1900 }] 
-  },
-  { 
-    id: "bbq_7", 
-    name: "Sweet Peri Boti", 
-    category: "Bar-B-Q", 
-    image: "https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=600&q=80",
-    variants: [{ name: 'Regular', price: 320 }, { name: 'Quarter', price: 480 }, { name: 'Half', price: 900 }, { name: 'Full (kg)', price: 1900 }] 
-  },
-  { 
-    id: "bbq_8", 
-    name: "Sheesh Tao Boti", 
-    category: "Bar-B-Q", 
-    image: "https://images.unsplash.com/photo-1532636875304-0c8fe119ff91?auto=format&fit=crop&w=600&q=80",
-    variants: [{ name: 'Regular', price: 320 }, { name: 'Quarter', price: 480 }, { name: 'Half', price: 900 }, { name: 'Full (kg)', price: 1900 }] 
-  },
-  { 
-    id: "bbq_9", 
-    name: "Cheese Boti", 
-    category: "Bar-B-Q", 
-    image: "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=600&q=80",
-    variants: [{ name: 'Regular', price: 400 }, { name: 'Quarter', price: 550 }, { name: 'Half', price: 1100 }, { name: 'Full (kg)', price: 2100 }] 
-  },
-  { 
-    id: "bbq_10", 
-    name: "Irani Tikka", 
-    category: "Bar-B-Q", 
-    image: "https://images.unsplash.com/photo-1541518763669-27fef04b14ea?auto=format&fit=crop&w=600&q=80",
-    variants: [{ name: 'Regular', price: 300 }, { name: 'Quarter', price: 400 }, { name: 'Half', price: 800 }, { name: 'Full (kg)', price: 1600 }] 
-  },
-
-  // --- BALOCHI SAJJI ---
-  { 
-    id: "sajji_1", 
-    name: "Sajji", 
-    category: "Balochi Sajji", 
-    image: "https://images.unsplash.com/photo-1565557623262-b51c2513a641?auto=format&fit=crop&w=600&q=80",
-    variants: [{ name: 'Quarter Leg', price: 700 }, { name: 'Quarter Chest', price: 750 }, { name: 'Half', price: 1200 }, { name: 'Full (kg)', price: 2400 }] 
-  },
-  { 
-    id: "sajji_2", 
-    name: "Kastori Sajji", 
-    category: "Balochi Sajji", 
-    image: "https://images.unsplash.com/photo-1610057099443-fde8c4d50f91?auto=format&fit=crop&w=600&q=80",
-    variants: [{ name: 'Quarter Leg', price: 750 }, { name: 'Quarter Chest', price: 800 }, { name: 'Half', price: 1300 }, { name: 'Full (kg)', price: 2600 }] 
-  },
-  { 
-    id: "sajji_3", 
-    name: "Achari Sajji", 
-    category: "Balochi Sajji", 
-    image: "https://images.unsplash.com/photo-1627308595229-7830a5c91f9f?auto=format&fit=crop&w=600&q=80",
-    variants: [{ name: 'Quarter Leg', price: 750 }, { name: 'Quarter Chest', price: 800 }, { name: 'Half', price: 1300 }, { name: 'Full (kg)', price: 2600 }] 
-  },
 
   // --- KABAB ---
   { 
@@ -188,13 +287,6 @@ const INITIAL_MENU = [
     category: "Kabab", 
     image: "https://images.unsplash.com/photo-1603360946369-dc9bb6258143?auto=format&fit=crop&w=600&q=80",
     variants: [{ name: 'Regular', price: 120 }, { name: 'Half', price: 800 }, { name: 'Full (kg)', price: 1600 }] 
-  },
-  { 
-    id: "kabab_2", 
-    name: "Chicken Green Kabab", 
-    category: "Kabab", 
-    image: "https://images.unsplash.com/photo-1628294895950-9805252327bc?auto=format&fit=crop&w=600&q=80",
-    variants: [{ name: 'Regular', price: 130 }, { name: 'Half', price: 850 }, { name: 'Full (kg)', price: 1650 }] 
   },
   { 
     id: "kabab_3", 
@@ -210,156 +302,31 @@ const INITIAL_MENU = [
     image: "https://images.unsplash.com/photo-1532636875304-0c8fe119ff91?auto=format&fit=crop&w=600&q=80",
     variants: [{ name: 'Regular', price: 130 }, { name: 'Half', price: 850 }, { name: 'Full (kg)', price: 1700 }] 
   },
-  { 
-    id: "kabab_5", 
-    name: "Little Chef Special Kabab", 
-    category: "Kabab", 
-    image: "https://images.unsplash.com/photo-1615870216519-2f9fa575fa5c?auto=format&fit=crop&w=600&q=80",
-    variants: [{ name: 'Regular', price: 150 }, { name: 'Half', price: 1000 }, { name: 'Full (kg)', price: 1980 }] 
-  },
-  { 
-    id: "kabab_6", 
-    name: "Gola Cheese Kabab", 
-    category: "Kabab", 
-    image: "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=600&q=80",
-    variants: [{ name: 'Regular', price: 160 }, { name: 'Half', price: 1050 }, { name: 'Full (kg)', price: 2100 }] 
-  },
-  { 
-    id: "kabab_7", 
-    name: "Chicken Cheese Kabab", 
-    category: "Kabab", 
-    image: "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=600&q=80",
-    variants: [{ name: 'Regular', price: 150 }, { name: 'Half', price: 1050 }, { name: 'Full (kg)', price: 2050 }] 
-  },
-  { 
-    id: "kabab_8", 
-    name: "Beef Kabab", 
-    category: "Kabab", 
-    image: "https://images.unsplash.com/photo-1529193591184-b1d58069ecdd?auto=format&fit=crop&w=600&q=80",
-    variants: [{ name: 'Regular', price: 140 }, { name: 'Half', price: 850 }, { name: 'Full (kg)', price: 1700 }] 
-  },
-  { 
-    id: "kabab_9", 
-    name: "Beef Cheese Kabab", 
-    category: "Kabab", 
-    image: "https://images.unsplash.com/photo-1529193591184-b1d58069ecdd?auto=format&fit=crop&w=600&q=80",
-    variants: [{ name: 'Regular', price: 170 }, { name: 'Half', price: 1100 }, { name: 'Full (kg)', price: 2200 }] 
-  },
-
-  // --- TAWA CHICKEN ---
-  { id: "tawa_1", name: "Chatkhara Tawa Piece", category: "Tawa Chicken", image: "https://images.unsplash.com/photo-1604908176997-125f25cc6f3d?auto=format&fit=crop&w=600&q=80", price: 750 },
-  { id: "tawa_2", name: "Gravy Tawa Piece", category: "Tawa Chicken", image: "https://images.unsplash.com/photo-1601050690597-df056fb49785?auto=format&fit=crop&w=600&q=80", price: 800 },
-  { id: "tawa_3", name: "Boneless Tawa Piece", category: "Tawa Chicken", image: "https://images.unsplash.com/photo-1626200419199-391ae4be7a41?auto=format&fit=crop&w=600&q=80", price: 800 },
-  { id: "tawa_4", name: "Malai Tawa Piece", category: "Tawa Chicken", image: "https://images.unsplash.com/photo-1628294895950-9805252327bc?auto=format&fit=crop&w=600&q=80", price: 900 },
-  { id: "tawa_5", name: "Boneless Malai Tawa Piece", category: "Tawa Chicken", image: "https://images.unsplash.com/photo-1628294895950-9805252327bc?auto=format&fit=crop&w=600&q=80", price: 900 },
-  { id: "tawa_6", name: "Chicken Gravy Kabab", category: "Tawa Chicken", image: "https://images.unsplash.com/photo-1589187151032-573541a07e53?auto=format&fit=crop&w=600&q=80", price: 480 },
-  { id: "tawa_7", name: "Beef Gravy Kabab", category: "Tawa Chicken", image: "https://images.unsplash.com/photo-1589187151032-573541a07e53?auto=format&fit=crop&w=600&q=80", price: 480 },
-  { id: "tawa_8", name: "Chicken Qeema", category: "Tawa Chicken", image: "https://images.unsplash.com/photo-1546833999-b9f581a1996d?auto=format&fit=crop&w=600&q=80", price: 750 },
-  { id: "tawa_9", name: "Chicken Egg Qeema", category: "Tawa Chicken", image: "https://images.unsplash.com/photo-1606471191009-63994c53433b?auto=format&fit=crop&w=600&q=80", price: 800 },
-  { id: "tawa_10", name: "Chicken White Qeema", category: "Tawa Chicken", image: "https://images.unsplash.com/photo-1606471191009-63994c53433b?auto=format&fit=crop&w=600&q=80", price: 900 },
-  { id: "tawa_11", name: "Beef Qeema", category: "Tawa Chicken", image: "https://images.unsplash.com/photo-1546833999-b9f581a1996d?auto=format&fit=crop&w=600&q=80", price: 1000 },
-
-  // --- KARAHI ---
-  { 
-    id: "karahi_1", 
-    name: "Mutton Karahi", 
-    category: "Karahi", 
-    image: "https://images.unsplash.com/photo-1601050690597-df056fb49785?auto=format&fit=crop&w=600&q=80",
-    variants: [{ name: 'Half (kg)', price: 1899 }, { name: 'Full (kg)', price: 3799 }] 
-  },
-  { 
-    id: "karahi_2", 
-    name: "Mutton White Makhni Karahi", 
-    category: "Karahi", 
-    image: "https://images.unsplash.com/photo-1626777552726-4a6b54c97e46?auto=format&fit=crop&w=600&q=80",
-    variants: [{ name: 'Half (kg)', price: 1999 }, { name: 'Full (kg)', price: 3999 }] 
-  },
-  { 
-    id: "karahi_3", 
-    name: "Chicken Karahi", 
-    category: "Karahi", 
-    image: "https://images.unsplash.com/photo-1601050690597-df056fb49785?auto=format&fit=crop&w=600&q=80",
-    variants: [{ name: 'Half (kg)', price: 999 }, { name: 'Full (kg)', price: 1799 }] 
-  },
-  { 
-    id: "karahi_4", 
-    name: "Chicken White Karahi", 
-    category: "Karahi", 
-    image: "https://images.unsplash.com/photo-1626777552726-4a6b54c97e46?auto=format&fit=crop&w=600&q=80",
-    variants: [{ name: 'Half (kg)', price: 1099 }, { name: 'Full (kg)', price: 2099 }] 
-  },
-  { 
-    id: "karahi_5", 
-    name: "Beef Karahi", 
-    category: "Karahi", 
-    image: "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=600&q=80",
-    variants: [{ name: 'Half (kg)', price: 1499 }, { name: 'Full (kg)', price: 2799 }] 
-  },
-
-  // --- BONELESS HANDI ---
-  { 
-    id: "handi_1", 
-    name: "Special Reshmi Boti Handi", 
-    category: "Boneless Handi", 
-    image: "https://images.unsplash.com/photo-1626200419199-391ae4be7a41?auto=format&fit=crop&w=600&q=80",
-    variants: [{ name: 'Half Plate', price: 800 }, { name: 'Full Plate', price: 1500 }] 
-  },
-  { 
-    id: "handi_2", 
-    name: "Chicken Makhni Handi", 
-    category: "Boneless Handi", 
-    image: "https://images.unsplash.com/photo-1588166524941-3bf61a9c41db?auto=format&fit=crop&w=600&q=80",
-    variants: [{ name: 'Half Plate', price: 800 }, { name: 'Full Plate', price: 1500 }] 
-  },
-  { 
-    id: "handi_3", 
-    name: "Kastori Boti Handi", 
-    category: "Boneless Handi", 
-    image: "https://images.unsplash.com/photo-1603894584373-5ac82b2ae398?auto=format&fit=crop&w=600&q=80",
-    variants: [{ name: 'Half Plate', price: 800 }, { name: 'Full Plate', price: 1500 }] 
-  },
-  { 
-    id: "handi_4", 
-    name: "White Badami Handi", 
-    category: "Boneless Handi", 
-    image: "https://images.unsplash.com/photo-1546833999-b9f581a1996d?auto=format&fit=crop&w=600&q=80",
-    variants: [{ name: 'Half Plate', price: 800 }, { name: 'Full Plate', price: 1500 }] 
-  },
-  { 
-    id: "handi_5", 
-    name: "Achari Handi", 
-    category: "Boneless Handi", 
-    image: "https://images.unsplash.com/photo-1626777552726-4a6b54c97e46?auto=format&fit=crop&w=600&q=80",
-    variants: [{ name: 'Half Plate', price: 800 }, { name: 'Full Plate', price: 1500 }] 
-  },
-  { 
-    id: "handi_6", 
-    name: "Jangli Tawa Handi", 
-    category: "Boneless Handi", 
-    image: "https://images.unsplash.com/photo-1601050690597-df056fb49785?auto=format&fit=crop&w=600&q=80",
-    variants: [{ name: 'Half Plate', price: 700 }, { name: 'Full Plate', price: 1300 }] 
-  },
 
   // --- CHICKEN PIECE ---
   { id: "cpiece_1", name: "Chicken Chest Piece", category: "Chicken Piece", image: "https://images.unsplash.com/photo-1527477396000-e27163b481c2?auto=format&fit=crop&w=600&q=80", price: 480 },
   { id: "cpiece_2", name: "Chicken Leg Piece", category: "Chicken Piece", image: "https://images.unsplash.com/photo-1565557623262-b51c2513a641?auto=format&fit=crop&w=600&q=80", price: 450 },
-  { id: "cpiece_3", name: "Malai Piece", category: "Chicken Piece", image: "https://images.unsplash.com/photo-1628294895950-9805252327bc?auto=format&fit=crop&w=600&q=80", price: 500 },
 
-  // --- GRILL CHARGHA ---
-  { id: "chargha_1", name: "Grill Chargha", category: "Grill Chargha", image: "https://images.unsplash.com/photo-1598515214211-89d3e73ae83b?auto=format&fit=crop&w=600&q=80", price: 1700 },
+  // --- BALOCHI SAJJI ---
+  { id: "sajji_1", name: "Sajji", category: "Balochi Sajji", image: "https://images.unsplash.com/photo-1565557623262-b51c2513a641?auto=format&fit=crop&w=600&q=80", variants: [{ name: 'Quarter Leg', price: 700 }, { name: 'Quarter Chest', price: 750 }, { name: 'Half', price: 1200 }, { name: 'Full (kg)', price: 2400 }] },
+
+  // --- KARAHI ---
+  { id: "karahi_1", name: "Mutton Karahi", category: "Karahi", image: "https://images.unsplash.com/photo-1601050690597-df056fb49785?auto=format&fit=crop&w=600&q=80", variants: [{ name: 'Half (kg)', price: 1899 }, { name: 'Full (kg)', price: 3799 }] },
+  { id: "karahi_3", name: "Chicken Karahi", category: "Karahi", image: "https://images.unsplash.com/photo-1601050690597-df056fb49785?auto=format&fit=crop&w=600&q=80", variants: [{ name: 'Half (kg)', price: 999 }, { name: 'Full (kg)', price: 1799 }] },
+
+  // --- BONELESS HANDI ---
+  { id: "handi_2", name: "Chicken Makhni Handi", category: "Boneless Handi", image: "https://images.unsplash.com/photo-1588166524941-3bf61a9c41db?auto=format&fit=crop&w=600&q=80", variants: [{ name: 'Half Plate', price: 800 }, { name: 'Full Plate', price: 1500 }] },
+
+  // --- TAWA CHICKEN ---
+  { id: "tawa_1", name: "Chatkhara Tawa Piece", category: "Tawa Chicken", image: "https://images.unsplash.com/photo-1604908176997-125f25cc6f3d?auto=format&fit=crop&w=600&q=80", price: 750 },
+  { id: "tawa_8", name: "Chicken Qeema", category: "Tawa Chicken", image: "https://images.unsplash.com/photo-1546833999-b9f581a1996d?auto=format&fit=crop&w=600&q=80", price: 750 },
 
   // --- FISH ---
-  { id: "fish_1", name: "Grill Fish", category: "Fish", image: "https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?auto=format&fit=crop&w=600&q=80", price: 1680 },
-  { id: "fish_2", name: "Crispy Finger Fish", category: "Fish", image: "https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?auto=format&fit=crop&w=600&q=80", price: 2800 },
-  { id: "fish_3", name: "Fish Karahi", category: "Fish", image: "https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?auto=format&fit=crop&w=600&q=80", price: 2800 },
+  { id: "fish_1", name: "Grill Fish", category: "Fish", image: "https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?auto=format&fit=crop&w=600&q=80", variants: [{ name: 'Full (kg)', price: 1680 }] },
 
   // --- DEALS ---
   { id: "deal_1", name: "DEAL 1", category: "Deals", image: "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=600&q=80", desc: "Malai Boti 3 Pcs, Kastoori Boti 3 Pcs, 2 Kabab, Roghani Naan, Regular Drink", price: 850 },
-  { id: "deal_2", name: "DEAL 2", category: "Deals", image: "https://images.unsplash.com/photo-1565557623262-b51c2513a641?auto=format&fit=crop&w=600&q=80", desc: "Quarter Leg Sajji, Nebletts 6 Pcs, 2 Reshmi Kabab, 2 Regular Drinks", price: 1400 },
-  { id: "deal_3", name: "DEAL 3", category: "Deals", image: "https://images.unsplash.com/photo-1599487488170-d11ec9c172f0?auto=format&fit=crop&w=600&q=80", desc: "Chicken Leg Piece, Malai Boti 3 Pcs, Kastoori Boti 3 Pcs, 4 Kabab, 2 Roghani Naan, 2 Regular Drink", price: 1570 },
-  { id: "deal_4", name: "DEAL 4", category: "Deals", image: "https://images.unsplash.com/photo-1626200419199-391ae4be7a41?auto=format&fit=crop&w=600&q=80", desc: "Half Makhni Handi, 1 Plate Kabab Masala, Pao Sheesh Tao Boneless, 3 Reshmi Kabab, 1 Quarter Sajji, 2 Rogni Naan Special, 1 Half Liter Drink", price: 2999 },
-  { id: "deal_5", name: "DEAL 5", category: "Deals", image: "https://images.unsplash.com/photo-1601050690597-df056fb49785?auto=format&fit=crop&w=600&q=80", desc: "Half kg Chicken Karahi, Pao Sweet Pari Boti, 5 Pieces Gola Kabab, B.B.Q. Leg Piece, Chicken White Qeema, 1 Quarter Sajji, 3 Rogni Naan, 1 Liter Drink", price: 3799 },
-  { id: "deal_6", name: "LITTLE CHEF SPECIAL PLATTER", category: "Deals", image: "https://images.unsplash.com/photo-1541518763669-27fef04b14ea?auto=format&fit=crop&w=600&q=80", desc: "1 Half Reshmi Handi, Half kg Chicken Karahi, 1 Full Chicken Qeema, 1 B.B.Q. Leg Piece, 1 Quarter Kastoori Boti, 1 Quarter Achari Boti, 1 Quarter Malai Boti, 1 Quarter Gola Kabab, 1 Quarter Gola Cheese Kabab, 1 Quarter Sajji, 5 Rogni Naan, 1 Jumbo Drink, Raita + Chatni", price: 6499 }
+  { id: "deal_2", name: "DEAL 2", category: "Deals", image: "https://images.unsplash.com/photo-1565557623262-b51c2513a641?auto=format&fit=crop&w=600&q=80", desc: "Quarter Leg Sajji, Nebletts 6 Pcs, 2 Reshmi Kabab, 2 Regular Drinks", price: 1400 }
 ];
 
 const CATEGORIES = [...new Set(INITIAL_MENU.map(item => item.category))];
@@ -372,10 +339,9 @@ export default function App() {
   const [isCallModalOpen, setIsCallModalOpen] = useState(false);
   const [zoomedImage, setZoomedImage] = useState(null); 
   const [menuItems] = useState(INITIAL_MENU);
-  const [logoError, setLogoError] = useState(false);
 
   useEffect(() => {
-    document.title = `${BRANCHES[0].name} | ${BRANCHES[0].name}`;
+    document.title = `${BRANCHES[0].name} | ${BUSINESS_INFO.tagline}`;
   }, []);
 
   const addToCart = (item, variant = null) => {
@@ -406,7 +372,9 @@ export default function App() {
   };
 
   const removeFromCart = (cartId) => {
-    setCart(prev => prev.filter(item => item.cartId !== cartId));
+    setCart(prev => prev.filter(item => {
+      return item.cartId !== cartId;
+    }));
   };
 
   const cartTotal = cart.reduce((sum, item) => sum + (item.activePrice * item.qty), 0);
@@ -422,19 +390,9 @@ export default function App() {
       {/* HEADER */}
       <header className="sticky top-0 z-50 bg-white/95 backdrop-blur-md shadow-sm border-b border-zinc-100">
         <div className="container mx-auto px-4 h-20 flex items-center justify-between">
-          <div className="flex items-center gap-2 cursor-pointer" onClick={() => navigateTo('home')}>
-            {logoError ? (
-              <div className="w-12 h-12 rounded-full bg-red-600 flex items-center justify-center text-white font-black text-xs shadow-md border border-zinc-200">
-                LC
-              </div>
-            ) : (
-              <img 
-                src={APP_LOGO} 
-                alt="Little Chef Logo" 
-                className="w-12 h-12 rounded-full shadow-md object-cover border border-zinc-200"
-                onError={() => setLogoError(true)}
-              />
-            )}
+          <div className="flex items-center gap-3 cursor-pointer" onClick={() => navigateTo('home')}>
+            {/* پریمیم خودکار سی ایس ایس لوگو */}
+            <LogoComponent size="small" />
             <div>
               <h1 className="text-xl font-black tracking-tight text-red-600 uppercase leading-none">Little Chef</h1>
               <p className="text-[10px] font-semibold text-zinc-500 uppercase tracking-widest">Your Always Favorite</p>
@@ -456,7 +414,7 @@ export default function App() {
             >
               <Phone size={16} /> Call Local Sim
             </button>
-            <a href={`https://wa.me/${BRANCHES[0].rawWhatsapp}`} target="_blank" rel="noreferrer" 
+            <a href={`https://wa.me/${GLOBAL_WHATSAPP_NUMBER}`} target="_blank" rel="noreferrer" 
                className="hidden lg:flex items-center gap-2 bg-green-50 text-green-700 px-4 py-2 rounded-full font-bold text-sm hover:bg-green-100 transition">
               <MessageSquare size={16} /> WhatsApp Us
             </a>
@@ -498,7 +456,7 @@ export default function App() {
             </div>
             <div className="mt-auto p-6 bg-zinc-50 border-t border-zinc-100">
               <p className="text-sm text-zinc-500 font-semibold mb-3 text-center">Need help? Contact us</p>
-              <a href={`https://wa.me/${BRANCHES[0].rawWhatsapp}`} className="flex items-center justify-center gap-2 bg-green-500 text-white p-3 rounded-xl font-bold shadow-md shadow-green-200">
+              <a href={`https://wa.me/${GLOBAL_WHATSAPP_NUMBER}`} className="flex items-center justify-center gap-2 bg-green-500 text-white p-3 rounded-xl font-bold shadow-md shadow-green-200">
                 <MessageSquare size={20} /> WhatsApp Us
               </a>
             </div>
@@ -521,15 +479,7 @@ export default function App() {
         <div className="container mx-auto px-4 grid grid-cols-1 md:grid-cols-4 gap-10">
           <div>
             <div className="flex items-center gap-2 mb-6">
-              <img 
-                src={APP_LOGO} 
-                alt="Little Chef Footer Logo" 
-                className="w-10 h-10 rounded-full shadow-md object-cover border border-zinc-700"
-                onError={(e) => {
-                  e.target.onerror = null;
-                  e.target.src = "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=600&q=80";
-                }}
-              />
+              <LogoComponent size="small" />
               <div>
                 <h2 className="text-xl font-black text-white uppercase leading-none">Little Chef</h2>
                 <p className="text-[10px] font-bold text-red-500 uppercase tracking-widest">Your Always Favorite</p>
@@ -577,7 +527,7 @@ export default function App() {
               </li>
               <li className="flex items-center gap-3">
                 <MessageSquare size={18} className="text-green-500 shrink-0" />
-                <a href={`https://wa.me/${BRANCHES[0].rawWhatsapp}`} target="_blank" rel="noreferrer" className="font-semibold hover:underline">
+                <a href={`https://wa.me/${GLOBAL_WHATSAPP_NUMBER}`} target="_blank" rel="noreferrer" className="font-semibold hover:underline">
                   WhatsApp: {BRANCHES[0].whatsapp}
                 </a>
               </li>
@@ -599,7 +549,7 @@ export default function App() {
                 <div key={i} className="flex justify-between items-center text-xs border-b border-zinc-800 pb-2 last:border-0 last:pb-0">
                   <div>
                     <span className="font-bold text-white block">{p.provider}</span>
-                    <span className="text-[10px] text-zinc-400">{p.accountName}</span>
+                    <span className="text-[10px] text-zinc-400">{p.name}</span>
                   </div>
                   <span className="font-black text-red-500 select-all">{p.number}</span>
                 </div>
@@ -640,7 +590,7 @@ export default function App() {
               ))}
             </div>
             <div className="mt-6 pt-4 border-t border-zinc-100">
-              <a href={`https://wa.me/${BRANCHES[0].rawWhatsapp}`} target="_blank" rel="noreferrer" className="flex items-center justify-center gap-2 text-green-600 hover:text-green-700 font-bold text-xs">
+              <a href={`https://wa.me/${GLOBAL_WHATSAPP_NUMBER}`} target="_blank" rel="noreferrer" className="flex items-center justify-center gap-2 text-green-600 hover:text-green-700 font-bold text-xs">
                 <MessageSquare size={16}/> Or Chat on WhatsApp
               </a>
             </div>
@@ -650,7 +600,7 @@ export default function App() {
 
       {/* IMAGE PREVIEW LIGHTBOX */}
       {zoomedImage && (
-        <div className="fixed inset-0 z-[120] flex items-center justify-center p-4">
+        <div className="fixed inset-0 z-[120] flex items-center justify-center p-4 animate-fade-in">
           <div className="absolute inset-0 bg-zinc-950/80 backdrop-blur-sm" onClick={() => setZoomedImage(null)}></div>
           <div className="bg-white rounded-3xl overflow-hidden max-w-2xl w-full relative z-10 shadow-2xl text-center">
             <button onClick={() => setZoomedImage(null)} className="absolute top-4 right-4 bg-zinc-950/60 text-white hover:bg-red-600 p-2 rounded-full transition z-20">
@@ -686,7 +636,7 @@ export default function App() {
 // PAGES
 // ============================================================================
 
-function HomePage({ navigateTo, openCallModal }) {
+function HomePage({ navigateTo }) {
   return (
     <div className="animate-in fade-in duration-500">
       <section className="relative bg-zinc-900 text-white overflow-hidden">
@@ -722,8 +672,8 @@ function HomePage({ navigateTo, openCallModal }) {
               </div>
               <div className="mt-4 pt-3 border-t border-zinc-700 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs">
                 <span className="text-zinc-400 font-medium">WhatsApp Call & Chat:</span>
-                <a href={`https://wa.me/${BRANCHES[0].rawWhatsapp}`} target="_blank" rel="noreferrer" className="flex items-center gap-1.5 text-green-500 hover:text-green-400 font-bold">
-                  <MessageSquare size={14}/> {BRANCHES[0].whatsapp}
+                <a href={`https://wa.me/${GLOBAL_WHATSAPP_NUMBER}`} target="_blank" rel="noreferrer" className="flex items-center gap-1.5 text-green-500 hover:text-green-400 font-bold">
+                  <MessageSquare size={14}/> {BUSINESS_INFO.whatsapp}
                 </a>
               </div>
             </div>
@@ -732,25 +682,12 @@ function HomePage({ navigateTo, openCallModal }) {
               <button onClick={() => navigateTo('menu')} className="w-full sm:w-auto px-8 py-4 bg-red-600 hover:bg-red-700 text-white rounded-2xl font-bold text-lg shadow-lg flex items-center justify-center gap-2">
                 Order Online <ArrowRight size={20} />
               </button>
-              <button onClick={openCallModal} className="w-full sm:w-auto px-8 py-4 bg-zinc-800 hover:bg-zinc-700 text-white rounded-2xl font-bold text-lg border border-zinc-700 transition flex items-center justify-center gap-2">
-                <Phone size={20} className="text-red-500"/> Call Local Sim
-              </button>
             </div>
           </div>
           
           <div className="hidden md:flex justify-center relative">
-            <div className="w-[400px] h-[400px] relative rounded-full border-[8px] border-zinc-800 bg-white shadow-2xl overflow-hidden flex items-center justify-center">
-              <img 
-                src={APP_LOGO} 
-                alt="Logo Signboard" 
-                className="absolute inset-0 w-full h-full object-cover"
-                onError={(e) => {
-                  e.target.onerror = null;
-                  e.target.src = "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=600&q=80";
-                }}
-              />
-              <div className="absolute inset-0 bg-gradient-to-tr from-red-950/20 to-transparent pointer-events-none"></div>
-            </div>
+            {/* ہوم پیج ہیرو سیکشن کا بڑا خودکار سی ایس ایس لوگو */}
+            <LogoComponent size="large" />
           </div>
         </div>
       </section>
@@ -1014,16 +951,14 @@ function BranchesPage() {
                 >
                   <Navigation size={14}/> Get Directions on Maps
                 </a>
-                {b.rawWhatsapp && (
-                  <a 
-                    href={`https://wa.me/${b.rawWhatsapp}`} 
-                    target="_blank" 
-                    rel="noreferrer" 
-                    className="bg-green-50 text-green-700 hover:bg-green-100 font-bold py-3 px-6 rounded-xl text-xs text-center transition flex items-center justify-center gap-1.5"
-                  >
-                    <MessageSquare size={14}/> WhatsApp Us
-                  </a>
-                )}
+                <a 
+                  href={`https://wa.me/${GLOBAL_WHATSAPP_NUMBER}`} 
+                  target="_blank" 
+                  rel="noreferrer" 
+                  className="bg-green-50 text-green-700 hover:bg-green-100 font-bold py-3 px-6 rounded-xl text-xs text-center transition flex items-center justify-center gap-1.5"
+                >
+                  <MessageSquare size={14}/> WhatsApp Us
+                </a>
               </div>
             </div>
           ))}
@@ -1145,7 +1080,7 @@ function CheckoutForm({ cart, total, close }) {
     if(form.notes) text += `\n*Notes:* ${form.notes}\n`;
     text += `\nPlease confirm my order.`;
 
-    window.open(`https://wa.me/${BRANCHES[0].rawWhatsapp}?text=${encodeURIComponent(text)}`, '_blank');
+    window.open(`https://wa.me/${GLOBAL_WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`, '_blank');
     close();
   };
 
