@@ -26,7 +26,7 @@ const InstagramIcon = (props) => (
 // ============================================================================
 // LOGO & MULTI-BRANCH LOCATIONS DATA
 // ============================================================================
-const APP_LOGO = "/image_a61d87.png"; // Set as absolute public path for Vite root serving
+const APP_LOGO = "/image_a61d87.png"; // Official circular signboard
 
 const BUSINESS_INFO = {
   name: "Little Chef",
@@ -34,7 +34,6 @@ const BUSINESS_INFO = {
   tagline: "Your Always Favorite",
   address: "Near Lala Dahi Bhallay, Karim Park, Lahore, Pakistan",
   whatsapp: "0300-4506277",
-  whatsappCall: { name: "WhatsApp Chat & Call", phone: "0300-4506277", raw: "03004506277" },
   timing: "11:00 AM to 4:00 AM",
   discount: "10% Discount For Schools, Colleges & Universities",
   facebook: "https://www.facebook.com/share/1J8iY8cscz/",
@@ -47,8 +46,6 @@ const BRANCHES = [
     name: "Karim Park (Main Branch)",
     address: "Near Lala Dahi Bhallay, Karim Park, Lahore",
     mapsLink: "https://maps.app.goo.gl/sHecj3re5wd2Zqso7?g_st=awb",
-    whatsapp: "0300-4506277",
-    rawWhatsapp: "03004506277",
     contacts: [
       { name: "Wahab Saeed", phone: "0302-4506777", raw: "03024506777" },
       { name: "M. Salman", phone: "0300-4506277", raw: "03004506277" }
@@ -375,6 +372,7 @@ export default function App() {
   const [isCallModalOpen, setIsCallModalOpen] = useState(false);
   const [zoomedImage, setZoomedImage] = useState(null); 
   const [menuItems] = useState(INITIAL_MENU);
+  const [logoError, setLogoError] = useState(false);
 
   useEffect(() => {
     document.title = `${BRANCHES[0].name} | ${BRANCHES[0].name}`;
@@ -425,16 +423,18 @@ export default function App() {
       <header className="sticky top-0 z-50 bg-white/95 backdrop-blur-md shadow-sm border-b border-zinc-100">
         <div className="container mx-auto px-4 h-20 flex items-center justify-between">
           <div className="flex items-center gap-2 cursor-pointer" onClick={() => navigateTo('home')}>
-            <img 
-              src={APP_LOGO} 
-              alt="Little Chef Logo" 
-              className="w-12 h-12 rounded-full shadow-md object-cover border border-zinc-200"
-              onError={(e) => {
-                e.target.onerror = null;
-                // Elegant vector fallback if the logo file isn't found
-                e.target.src = "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=600&q=80";
-              }}
-            />
+            {logoError ? (
+              <div className="w-12 h-12 rounded-full bg-red-600 flex items-center justify-center text-white font-black text-xs shadow-md border border-zinc-200">
+                LC
+              </div>
+            ) : (
+              <img 
+                src={APP_LOGO} 
+                alt="Little Chef Logo" 
+                className="w-12 h-12 rounded-full shadow-md object-cover border border-zinc-200"
+                onError={() => setLogoError(true)}
+              />
+            )}
             <div>
               <h1 className="text-xl font-black tracking-tight text-red-600 uppercase leading-none">Little Chef</h1>
               <p className="text-[10px] font-semibold text-zinc-500 uppercase tracking-widest">Your Always Favorite</p>
@@ -686,7 +686,7 @@ export default function App() {
 // PAGES
 // ============================================================================
 
-function HomePage({ navigateTo, openCallModal, logoError, setLogoError }) {
+function HomePage({ navigateTo, openCallModal }) {
   return (
     <div className="animate-in fade-in duration-500">
       <section className="relative bg-zinc-900 text-white overflow-hidden">
