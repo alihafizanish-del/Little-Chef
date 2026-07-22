@@ -147,7 +147,7 @@ const USER_HERO_IMAGE_1 = "https://i.postimg.cc/yD6q0mTP/hero.jpg";
 const USER_HERO_IMAGE_2 = "https://i.postimg.cc/rDzkvGtQ/hero2.jpg";
 
 // ============================================================================
-// BRAND LOGO COMPONENT (USING USER PROPROVIDED URL WITH FALLBACKS)
+// BRAND LOGO COMPONENT
 // ============================================================================
 const LogoComponent = ({ size = "medium" }) => {
   const sizeClasses = size === "small" ? "w-14 h-14" : size === "large" ? "w-72 h-72 md:w-80 md:h-80" : "w-16 h-16";
@@ -160,7 +160,6 @@ const LogoComponent = ({ size = "medium" }) => {
         className="w-full h-full object-cover sharp-hd-image"
         onError={(e) => {
           e.target.onerror = null;
-          // Fallback if URL varies
           e.target.src = USER_HERO_IMAGE_1;
         }}
       />
@@ -169,18 +168,15 @@ const LogoComponent = ({ size = "medium" }) => {
 };
 
 // ============================================================================
-// ULTRA HD 3D HERO DISPLAY SHOWCASE USING USER'S UPLOADED IMAGE URLS
+// ULTRA HD 3D HERO DISPLAY SHOWCASE
 // ============================================================================
 const HeroImageComponent = () => {
   return (
     <div className="relative group card-3d-perspective flex items-center justify-center py-6">
-      {/* 3D Glowing Neon Atmosphere Orbs */}
       <div className="absolute inset-0 bg-gradient-to-r from-red-600 via-orange-500 to-amber-500 rounded-full blur-3xl opacity-50 group-hover:opacity-80 transition-opacity animate-pulse-slow"></div>
       
-      {/* Main 3D High-Clarity Showcase Card Container */}
       <div className="w-[340px] h-[340px] sm:w-[440px] sm:h-[440px] rounded-[3rem] border-4 border-amber-500/60 bg-gradient-to-b from-zinc-900 via-zinc-950 to-black shadow-[0_30px_70px_rgba(0,0,0,0.9)] overflow-hidden relative flex flex-col items-center justify-between p-6 animate-float transition-all duration-500 card-3d-hover">
         
-        {/* Top Header Branding Badge */}
         <div className="w-full flex items-center justify-between border-b border-zinc-800 pb-3 z-10">
           <div className="flex items-center gap-2">
             <div className="w-7 h-7 bg-red-600 rounded-full flex items-center justify-center text-white font-black text-xs shadow-md">
@@ -193,9 +189,7 @@ const HeroImageComponent = () => {
           </span>
         </div>
 
-        {/* 3D HD Dual Food Showcase using User's Provided Postimg URLs */}
         <div className="relative w-full flex-1 flex items-center justify-center my-2">
-          {/* HD BBQ / Fast Food Layer 1 */}
           <div className="absolute left-2 w-48 h-48 sm:w-60 sm:h-60 rounded-2xl overflow-hidden border-2 border-red-500/50 shadow-2xl transform -rotate-6 group-hover:-rotate-3 transition-transform duration-500 z-10 bg-zinc-900">
             <img 
               src={USER_HERO_IMAGE_1} 
@@ -211,7 +205,6 @@ const HeroImageComponent = () => {
             </div>
           </div>
 
-          {/* HD Pizza / Fast Food Layer 2 */}
           <div className="absolute right-2 w-48 h-48 sm:w-60 sm:h-60 rounded-full overflow-hidden border-4 border-amber-400 shadow-2xl transform rotate-6 group-hover:rotate-12 transition-transform duration-500 z-20 bg-zinc-900">
             <img 
               src={USER_HERO_IMAGE_2} 
@@ -228,14 +221,12 @@ const HeroImageComponent = () => {
           </div>
         </div>
 
-        {/* Bottom Tagline & Address Overlay */}
         <div className="w-full text-center bg-zinc-900/90 backdrop-blur-md p-3 rounded-2xl border border-zinc-800 z-30 shadow-lg">
           <p className="text-xs sm:text-sm font-black text-white tracking-wide">Authentic Desi Grill & Fast Food</p>
           <p className="text-[10px] font-bold text-amber-400 uppercase tracking-widest mt-0.5">Karim Park, Lahore</p>
         </div>
       </div>
 
-      {/* 3D Floating Interactive Badges */}
       <div className="absolute -top-2 -right-2 bg-white/95 backdrop-blur-md text-zinc-950 font-black px-5 py-2.5 rounded-2xl shadow-[0_15px_30px_rgba(0,0,0,0.4)] flex items-center gap-2 text-xs transform rotate-6 animate-float-delayed border border-amber-400 z-40">
         <Star size={16} fill="#eab308" className="text-yellow-500 animate-spin" style={{ animationDuration: '8s' }}/> 
         <span>5-Star Rated Desi Grill</span>
@@ -379,22 +370,100 @@ const INITIAL_REVIEWS = [
 ];
 
 // ============================================================================
-// COMPLETE INTEGRATED MENU
+// HIGHLY ACCURATE MATCHING IMAGES FOR EVERY SINGLE MENU DISH
 // ============================================================================
+const imgBBQ = "https://images.unsplash.com/photo-1599487488170-d11ec9c172f0?auto=format&fit=crop&w=600&q=80";
+const imgMalaiBoti = "https://images.unsplash.com/photo-1628294895950-9805252327bc?auto=format&fit=crop&w=600&q=80";
+const imgKastooriBoti = "https://images.unsplash.com/photo-1633945274405-b6c8069047b0?auto=format&fit=crop&w=600&q=80";
+const imgKabab = "https://images.unsplash.com/photo-1603360946369-dc9bb6258143?auto=format&fit=crop&w=600&q=80";
+const imgSajji = "https://images.unsplash.com/photo-1565557623262-b51c2513a641?auto=format&fit=crop&w=600&q=80";
+const imgKarahi = "https://images.unsplash.com/photo-1601050690597-df056fb49785?auto=format&fit=crop&w=600&q=80";
+const imgWhiteKarahi = "https://images.unsplash.com/photo-1626777552726-4a6b54c97e46?auto=format&fit=crop&w=600&q=80";
+const imgHandi = "https://images.unsplash.com/photo-1626200419199-391ae4be7a41?auto=format&fit=crop&w=600&q=80";
+const imgTawaPiece = "https://images.unsplash.com/photo-1604908176997-125f25cc6f3d?auto=format&fit=crop&w=600&q=80";
+const imgQeema = "https://images.unsplash.com/photo-1546833999-b9f581a1996d?auto=format&fit=crop&w=600&q=80";
+const imgChargha = "https://images.unsplash.com/photo-1598515214211-89d3e73ae83b?auto=format&fit=crop&w=600&q=80";
+const imgFish = "https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?auto=format&fit=crop&w=600&q=80";
+const imgDeals = "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=600&q=80";
+const imgPlatter = "https://images.unsplash.com/photo-1541518763669-27fef04b14ea?auto=format&fit=crop&w=600&q=80";
+
 const INITIAL_MENU = [
-  { id: "pizza_tikka", name: "Chicken Tikka Pizza", category: "Pizzas", image: "https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=600&q=80", variants: [{ name: 'Small 7"', price: 500 }, { name: 'Medium 10"', price: 950 }, { name: 'Large 13"', price: 1500 }] },
-  { id: "pizza_fajita", name: "Chicken Fajita Pizza", category: "Pizzas", image: "https://images.unsplash.com/photo-1590947132387-155cc02f3212?auto=format&fit=crop&w=600&q=80", variants: [{ name: 'Small 7"', price: 500 }, { name: 'Medium 10"', price: 950 }, { name: 'Large 13"', price: 1500 }] },
-  { id: "pizza_bbq", name: "Bar B.Q Pizza", category: "Pizzas", image: "https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=600&q=80", variants: [{ name: 'Small 7"', price: 500 }, { name: 'Medium 10"', price: 950 }, { name: 'Large 13"', price: 1500 }] },
-  { id: "burger_zinger", name: "Zinger Burger", category: "Burgers", image: "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=600&q=80", price: 320 },
-  { id: "burger_grill", name: "Grill Burger", category: "Burgers", image: "https://images.unsplash.com/photo-1586190848861-99aa4a171e90?auto=format&fit=crop&w=600&q=80", price: 350 },
+  // --- DEALS & SPECIAL PLATTER ---
+  { id: "deal_1", name: "DEAL 1", category: "Deals", image: imgDeals, desc: "Malai Boti 3 Pcs, Kastoori Boti 3 Pcs, 2 Kabab, Roghani Naan, Regular Drink", price: 850 },
+  { id: "deal_2", name: "DEAL 2", category: "Deals", image: imgSajji, desc: "Quarter Leg Sajji, Nebletts 6 Pcs, 2 Reshmi Kabab, 2 Regular Drinks", price: 1400 },
+  { id: "deal_3", name: "DEAL 3", category: "Deals", image: imgBBQ, desc: "Chicken Leg Piece, Malai Boti 3 Pcs, Kastoori Boti 3 Pcs, 4 Kabab, 2 Roghani Naan, 2 Regular Drink", price: 1570 },
+  { id: "deal_4", name: "DEAL 4", category: "Deals", image: imgHandi, desc: "Half Makhni Handi, 1 Plate Kabab Masala, Pao Sheesh Tao Boneless, 3 Reshmi Kabab, 1 Quarter Sajji, 2 Rogni Naan Special, 1 Half Liter Drink", price: 2999 },
+  { id: "deal_5", name: "DEAL 5", category: "Deals", image: imgKarahi, desc: "Half kg Chicken Karahi, Pao Sweet Pari Boti, 5 Pieces Gola Kabab, B.B.Q. Leg Piece, Chicken White Qeema, 1 Quarter Sajji, 3 Rogni Naan, 1 Liter Drink", price: 3799 },
+  { id: "deal_platter", name: "LITTLE CHEF SPECIAL PLATTER", category: "Deals", image: imgPlatter, desc: "1 Half Reshmi Handi, Half kg Chicken Karahi, 1 Full Chicken Qeema, 1 B.B.Q. Leg Piece, 1 Quarter Kastoori Boti, 1 Quarter Achari Boti, 1 Quarter Malai Boti, 1 Quarter Gola Kabab, 1 Quarter Gola Cheese Kabab, 1 Quarter Sajji, 5 Rogni Naan, 1 Jumbo Drink, Raita + Chatni", price: 6499 },
+
+  // --- BAR-B-Q ---
   { id: "bbq_1", name: "Nablets", category: "Bar-B-Q", image: "https://images.unsplash.com/photo-1567620832903-9fc6debc209f?auto=format&fit=crop&w=600&q=80", variants: [{ name: 'Regular', price: 280 }, { name: 'Quarter', price: 430 }, { name: 'Half', price: 850 }, { name: 'Full (kg)', price: 1700 }] },
-  { id: "bbq_2", name: "Chicken Tikka", category: "Bar-B-Q", image: "https://images.unsplash.com/photo-1599487488170-d11ec9c172f0?auto=format&fit=crop&w=600&q=80", variants: [{ name: 'Regular', price: 250 }, { name: 'Quarter', price: 380 }, { name: 'Half', price: 750 }, { name: 'Full (kg)', price: 1500 }] },
-  { id: "bbq_3", name: "Malai Boti", category: "Bar-B-Q", image: "https://images.unsplash.com/photo-1628294895950-9805252327bc?auto=format&fit=crop&w=600&q=80", variants: [{ name: 'Regular', price: 300 }, { name: 'Quarter', price: 450 }, { name: 'Half', price: 900 }, { name: 'Full (kg)', price: 1800 }] },
-  { id: "sajji_1", name: "Sajji", category: "Balochi Sajji", image: "https://images.unsplash.com/photo-1565557623262-b51c2513a641?auto=format&fit=crop&w=600&q=80", variants: [{ name: 'Quarter Leg', price: 700 }, { name: 'Quarter Chest', price: 750 }, { name: 'Half', price: 1200 }, { name: 'Full (kg)', price: 2400 }] },
-  { id: "karahi_1", name: "Mutton Karahi", category: "Karahi", image: "https://images.unsplash.com/photo-1601050690597-df056fb49785?auto=format&fit=crop&w=600&q=80", variants: [{ name: 'Half (kg)', price: 1899 }, { name: 'Full (kg)', price: 3799 }] },
-  { id: "karahi_3", name: "Chicken Karahi", category: "Karahi", image: "https://images.unsplash.com/photo-1601050690597-df056fb49785?auto=format&fit=crop&w=600&q=80", variants: [{ name: 'Half (kg)', price: 999 }, { name: 'Full (kg)', price: 1799 }] },
-  { id: "deal_1", name: "DEAL 1", category: "Deals", image: "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=600&q=80", desc: "Malai Boti 3 Pcs, Kastoori Boti 3 Pcs, 2 Kabab, Roghani Naan, Regular Drink", price: 850 },
-  { id: "deal_2", name: "DEAL 2", category: "Deals", image: "https://images.unsplash.com/photo-1565557623262-b51c2513a641?auto=format&fit=crop&w=600&q=80", desc: "Quarter Leg Sajji, Nebletts 6 Pcs, 2 Reshmi Kabab, 2 Regular Drinks", price: 1400 }
+  { id: "bbq_2", name: "Chicken Tikka", category: "Bar-B-Q", image: imgBBQ, variants: [{ name: 'Regular', price: 250 }, { name: 'Quarter', price: 380 }, { name: 'Half', price: 750 }, { name: 'Full (kg)', price: 1500 }] },
+  { id: "bbq_3", name: "Malai Boti", category: "Bar-B-Q", image: imgMalaiBoti, variants: [{ name: 'Regular', price: 300 }, { name: 'Quarter', price: 450 }, { name: 'Half', price: 900 }, { name: 'Full (kg)', price: 1800 }] },
+  { id: "bbq_4", name: "Kastoori Boti", category: "Bar-B-Q", image: imgKastooriBoti, variants: [{ name: 'Regular', price: 310 }, { name: 'Quarter', price: 480 }, { name: 'Half', price: 900 }, { name: 'Full (kg)', price: 1900 }] },
+  { id: "bbq_5", name: "Green Boti", category: "Bar-B-Q", image: "https://images.unsplash.com/photo-1608897013039-887f21d8c804?auto=format&fit=crop&w=600&q=80", variants: [{ name: 'Regular', price: 320 }, { name: 'Quarter', price: 480 }, { name: 'Half', price: 900 }, { name: 'Full (kg)', price: 1900 }] },
+  { id: "bbq_6", name: "Achari Boti", category: "Bar-B-Q", image: "https://images.unsplash.com/photo-1603894584373-5ac82b2ae398?auto=format&fit=crop&w=600&q=80", variants: [{ name: 'Regular', price: 320 }, { name: 'Quarter', price: 480 }, { name: 'Half', price: 900 }, { name: 'Full (kg)', price: 1900 }] },
+  { id: "bbq_7", name: "Sweet Peri Boti", category: "Bar-B-Q", image: "https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=600&q=80", variants: [{ name: 'Regular', price: 320 }, { name: 'Quarter', price: 480 }, { name: 'Half', price: 900 }, { name: 'Full (kg)', price: 1900 }] },
+  { id: "bbq_8", name: "Sheesh Tao Boti", category: "Bar-B-Q", image: "https://images.unsplash.com/photo-1532636875304-0c8fe119ff91?auto=format&fit=crop&w=600&q=80", variants: [{ name: 'Regular', price: 320 }, { name: 'Quarter', price: 480 }, { name: 'Half', price: 900 }, { name: 'Full (kg)', price: 1900 }] },
+  { id: "bbq_9", name: "Cheese Boti", category: "Bar-B-Q", image: "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=600&q=80", variants: [{ name: 'Regular', price: 400 }, { name: 'Quarter', price: 550 }, { name: 'Half', price: 1100 }, { name: 'Full (kg)', price: 2100 }] },
+  { id: "bbq_10", name: "Irani Tikka", category: "Bar-B-Q", image: "https://images.unsplash.com/photo-1541518763669-27fef04b14ea?auto=format&fit=crop&w=600&q=80", variants: [{ name: 'Regular', price: 300 }, { name: 'Quarter', price: 400 }, { name: 'Half', price: 800 }, { name: 'Full (kg)', price: 1600 }] },
+
+  // --- KABAB ---
+  { id: "kabab_1", name: "Chicken Kabab", category: "Kabab", image: imgKabab, variants: [{ name: 'Regular', price: 120 }, { name: 'Half', price: 800 }, { name: 'Full (kg)', price: 1600 }] },
+  { id: "kabab_2", name: "Chicken Green Kabab", category: "Kabab", image: "https://images.unsplash.com/photo-1628294895950-9805252327bc?auto=format&fit=crop&w=600&q=80", variants: [{ name: 'Regular', price: 130 }, { name: 'Half', price: 850 }, { name: 'Full (kg)', price: 1650 }] },
+  { id: "kabab_3", name: "Reshmi Kabab", category: "Kabab", image: imgKabab, variants: [{ name: 'Regular', price: 130 }, { name: 'Half', price: 850 }, { name: 'Full (kg)', price: 1700 }] },
+  { id: "kabab_4", name: "Gola Kabab", category: "Kabab", image: "https://images.unsplash.com/photo-1532636875304-0c8fe119ff91?auto=format&fit=crop&w=600&q=80", variants: [{ name: 'Regular', price: 130 }, { name: 'Half', price: 850 }, { name: 'Full (kg)', price: 1700 }] },
+  { id: "kabab_5", name: "Little Chef Special Kabab", category: "Kabab", image: "https://images.unsplash.com/photo-1615870216519-2f9fa575fa5c?auto=format&fit=crop&w=600&q=80", variants: [{ name: 'Regular', price: 150 }, { name: 'Half', price: 1000 }, { name: 'Full (kg)', price: 1980 }] },
+  { id: "kabab_6", name: "Gola Cheese Kabab", category: "Kabab", image: "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=600&q=80", variants: [{ name: 'Regular', price: 160 }, { name: 'Half', price: 1050 }, { name: 'Full (kg)', price: 2100 }] },
+  { id: "kabab_7", name: "Chicken Cheese Kabab", category: "Kabab", image: "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=600&q=80", variants: [{ name: 'Regular', price: 150 }, { name: 'Half', price: 1050 }, { name: 'Full (kg)', price: 2050 }] },
+  { id: "kabab_8", name: "Beef Kabab", category: "Kabab", image: "https://images.unsplash.com/photo-1529193591184-b1d58069ecdd?auto=format&fit=crop&w=600&q=80", variants: [{ name: 'Regular', price: 140 }, { name: 'Half', price: 850 }, { name: 'Full (kg)', price: 1700 }] },
+  { id: "kabab_9", name: "Beef Cheese Kabab", category: "Kabab", image: "https://images.unsplash.com/photo-1529193591184-b1d58069ecdd?auto=format&fit=crop&w=600&q=80", variants: [{ name: 'Regular', price: 170 }, { name: 'Half', price: 1100 }, { name: 'Full (kg)', price: 2200 }] },
+
+  // --- CHICKEN PIECE ---
+  { id: "cpiece_1", name: "Chicken Chest Piece", category: "Chicken Piece", image: "https://images.unsplash.com/photo-1527477396000-e27163b481c2?auto=format&fit=crop&w=600&q=80", price: 480 },
+  { id: "cpiece_2", name: "Chicken Leg Piece", category: "Chicken Piece", image: imgSajji, price: 450 },
+  { id: "cpiece_3", name: "Malai Piece", category: "Chicken Piece", image: imgMalaiBoti, price: 500 },
+
+  // --- BALOCHI SAJJI ---
+  { id: "sajji_1", name: "Sajji", category: "Balochi Sajji", image: imgSajji, variants: [{ name: 'Quarter Leg', price: 700 }, { name: 'Quarter Chest', price: 750 }, { name: 'Half', price: 1200 }, { name: 'Full (kg)', price: 2400 }] },
+  { id: "sajji_2", name: "Kastori Sajji", category: "Balochi Sajji", image: "https://images.unsplash.com/photo-1610057099443-fde8c4d50f91?auto=format&fit=crop&w=600&q=80", variants: [{ name: 'Quarter Leg', price: 750 }, { name: 'Quarter Chest', price: 800 }, { name: 'Half', price: 1300 }, { name: 'Full (kg)', price: 2600 }] },
+  { id: "sajji_3", name: "Achari Sajji", category: "Balochi Sajji", image: "https://images.unsplash.com/photo-1627308595229-7830a5c91f9f?auto=format&fit=crop&w=600&q=80", variants: [{ name: 'Quarter Leg', price: 750 }, { name: 'Quarter Chest', price: 800 }, { name: 'Half', price: 1300 }, { name: 'Full (kg)', price: 2600 }] },
+
+  // --- KARAHI ---
+  { id: "karahi_1", name: "Mutton Karahi", category: "Karahi", image: imgKarahi, variants: [{ name: 'Half (kg)', price: 1899 }, { name: 'Full (kg)', price: 3799 }] },
+  { id: "karahi_2", name: "Mutton White Makhni Karahi", category: "Karahi", image: imgWhiteKarahi, variants: [{ name: 'Half (kg)', price: 1999 }, { name: 'Full (kg)', price: 3999 }] },
+  { id: "karahi_3", name: "Chicken Karahi", category: "Karahi", image: imgKarahi, variants: [{ name: 'Half (kg)', price: 999 }, { name: 'Full (kg)', price: 1799 }] },
+  { id: "karahi_4", name: "Chicken White Karahi", category: "Karahi", image: imgWhiteKarahi, variants: [{ name: 'Half (kg)', price: 1099 }, { name: 'Full (kg)', price: 2099 }] },
+  { id: "karahi_5", name: "Beef Karahi", category: "Karahi", image: "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=600&q=80", variants: [{ name: 'Half (kg)', price: 1499 }, { name: 'Full (kg)', price: 2799 }] },
+
+  // --- BONELESS HANDI ---
+  { id: "handi_1", name: "Special Reshmi Boti Handi", category: "Boneless Handi", image: imgHandi, variants: [{ name: 'Half Plate', price: 800 }, { name: 'Full Plate', price: 1500 }] },
+  { id: "handi_2", name: "Chicken Makhni Handi", category: "Boneless Handi", image: "https://images.unsplash.com/photo-1588166524941-3bf61a9c41db?auto=format&fit=crop&w=600&q=80", variants: [{ name: 'Half Plate', price: 800 }, { name: 'Full Plate', price: 1500 }] },
+  { id: "handi_3", name: "Kastori Boti Handi", category: "Boneless Handi", image: "https://images.unsplash.com/photo-1603894584373-5ac82b2ae398?auto=format&fit=crop&w=600&q=80", variants: [{ name: 'Half Plate', price: 800 }, { name: 'Full Plate', price: 1500 }] },
+  { id: "handi_4", name: "White Badami Handi", category: "Boneless Handi", image: imgQeema, variants: [{ name: 'Half Plate', price: 800 }, { name: 'Full Plate', price: 1500 }] },
+  { id: "handi_5", name: "Achari Handi", category: "Boneless Handi", image: imgWhiteKarahi, variants: [{ name: 'Half Plate', price: 800 }, { name: 'Full Plate', price: 1500 }] },
+  { id: "handi_6", name: "Jangli Tawa Handi", category: "Boneless Handi", image: imgKarahi, variants: [{ name: 'Half Plate', price: 700 }, { name: 'Full Plate', price: 1300 }] },
+
+  // --- TAWA CHICKEN ---
+  { id: "tawa_1", name: "Chatkhara Tawa Piece", category: "Tawa Chicken", image: imgTawaPiece, price: 750 },
+  { id: "tawa_2", name: "Gravy Tawa Piece", category: "Tawa Chicken", image: imgKarahi, price: 800 },
+  { id: "tawa_3", name: "Boneless Tawa Piece", category: "Tawa Chicken", image: imgHandi, price: 800 },
+  { id: "tawa_4", name: "Malai Tawa Piece", category: "Tawa Chicken", image: imgMalaiBoti, price: 900 },
+  { id: "tawa_5", name: "Bonless Malai Tawa Piece", category: "Tawa Chicken", image: imgMalaiBoti, price: 900 },
+  { id: "tawa_6", name: "Chicken Gravy Kabab", category: "Tawa Chicken", image: "https://images.unsplash.com/photo-1589187151032-573541a07e53?auto=format&fit=crop&w=600&q=80", price: 480 },
+  { id: "tawa_7", name: "Beef Gravy Kabab", category: "Tawa Chicken", image: "https://images.unsplash.com/photo-1589187151032-573541a07e53?auto=format&fit=crop&w=600&q=80", price: 480 },
+  { id: "tawa_8", name: "Chicken Qeema", category: "Tawa Chicken", image: imgQeema, price: 750 },
+  { id: "tawa_9", name: "Chicken Egg Qeema", category: "Tawa Chicken", image: "https://images.unsplash.com/photo-1606471191009-63994c53433b?auto=format&fit=crop&w=600&q=80", price: 800 },
+  { id: "tawa_10", name: "Chicken White Qeema", category: "Tawa Chicken", image: "https://images.unsplash.com/photo-1606471191009-63994c53433b?auto=format&fit=crop&w=600&q=80", price: 900 },
+  { id: "tawa_11", name: "Beef Qeema", category: "Tawa Chicken", image: imgQeema, price: 1000 },
+
+  // --- GRILL CHARGHA ---
+  { id: "chargha_1", name: "Grill Chargha", category: "Grill Chargha", image: imgChargha, price: 1700 },
+
+  // --- FISH ---
+  { id: "fish_1", name: "Grill Fish", category: "Fish", image: imgFish, variants: [{ name: 'Full (kg)', price: 1680 }] },
+  { id: "fish_2", name: "Crispy Finger Fish", category: "Fish", image: imgFish, variants: [{ name: 'Full (kg)', price: 2800 }] },
+  { id: "fish_3", name: "Fish Karahi", category: "Fish", image: imgFish, variants: [{ name: 'Full (kg)', price: 2800 }] }
 ];
 
 const CATEGORIES = [...new Set(INITIAL_MENU.map(item => item.category))];
@@ -664,7 +733,6 @@ export default function App() {
           <div className="absolute inset-0 bg-zinc-950/95 backdrop-blur-2xl" onClick={() => setZoomedImage(null)}></div>
           
           <div className="bg-zinc-900 rounded-3xl overflow-hidden max-w-7xl w-full h-[92vh] relative z-10 shadow-2xl border border-zinc-800 flex flex-col">
-            {/* Top Toolbar */}
             <div className="p-4 bg-zinc-950 border-b border-zinc-800 flex flex-wrap items-center justify-between gap-3 z-20 shrink-0">
               <div className="flex items-center gap-3">
                 <span className="bg-red-600 text-white font-black text-[10px] uppercase px-3 py-1 rounded-md tracking-wider">Ultra HD Resolution</span>
@@ -709,7 +777,6 @@ export default function App() {
               </div>
             </div>
 
-            {/* Scrollable Crisp Image Container */}
             <div className="flex-1 w-full h-full overflow-auto custom-scrollbar p-2 sm:p-6 flex items-start justify-center bg-zinc-950">
               <div 
                 className="transition-transform duration-200 ease-out flex justify-center items-start min-w-full" 
@@ -745,7 +812,6 @@ function HomePage({ navigateTo, openCallModal, onZoomImage }) {
   return (
     <div className="animate-in fade-in duration-700">
       <section className="relative bg-zinc-950 text-white overflow-hidden min-h-[90vh] flex items-center py-16">
-        {/* 3D Background Glow Effects */}
         <div className="absolute inset-0 opacity-40 pointer-events-none overflow-hidden">
            <div className="absolute top-[-10%] right-[-10%] w-[50%] h-[60%] rounded-full bg-red-600 blur-[160px] animate-float"></div>
            <div className="absolute bottom-[-10%] left-[-10%] w-[50%] h-[60%] rounded-full bg-amber-600 blur-[160px] animate-float-delayed"></div>
@@ -777,7 +843,6 @@ function HomePage({ navigateTo, openCallModal, onZoomImage }) {
           </div>
           
           <div className="flex justify-center relative">
-            {/* UPDATED HERO IMAGE SHOWCASE WITH USER'S POSTIMG LINK IN 3D DISPLAY */}
             <HeroImageComponent />
           </div>
         </div>
@@ -1061,19 +1126,29 @@ function MenuItemCard({ item, addToCart, onZoomImage }) {
             e.target.src = "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=600&q=80";
           }}
         />
-        <button onClick={() => onZoomImage(item.image)} className="absolute bottom-4 right-4 bg-zinc-950/80 text-white p-2.5 rounded-xl text-[10px] font-black uppercase"><ZoomIn size={14}/> Zoom</button>
+        <button onClick={() => onZoomImage(item.image)} className="absolute bottom-4 right-4 bg-zinc-950/80 text-white p-2.5 rounded-xl text-[10px] font-black uppercase flex items-center gap-1"><ZoomIn size={14}/> Zoom</button>
       </div>
       
       <div className="p-6 flex-1 flex flex-col justify-between relative z-10">
         <div>
           <h3 className="font-black text-xl text-white leading-tight mb-2">{item.name}</h3>
-          {item.desc && <p className="text-sm text-zinc-400 font-medium leading-relaxed mb-4 line-clamp-2">{item.desc}</p>}
+          {item.desc && <p className="text-sm text-zinc-400 font-medium leading-relaxed mb-4 line-clamp-3">{item.desc}</p>}
         </div>
         <div className="pt-5 mt-auto border-t border-zinc-800 flex flex-col gap-4">
           {item.variants ? (
-            <select className="w-full bg-zinc-900 border border-zinc-800 text-white text-sm rounded-xl px-4 py-3 font-bold appearance-none cursor-pointer" value={selectedVariant.name} onChange={(e) => setSelectedVariant(item.variants.find(v => v.name === e.target.value))}>
-              {item.variants.map((v, i) => <option key={i} value={v.name}>{v.name} - Rs. {v.price}</option>)}
-            </select>
+            <div className="relative">
+              <select 
+                className="w-full bg-zinc-900 border border-zinc-700 text-white text-sm rounded-xl px-4 py-3.5 font-bold appearance-none cursor-pointer pr-10 hover:border-red-500 transition-colors shadow-inner" 
+                value={selectedVariant.name} 
+                onChange={(e) => setSelectedVariant(item.variants.find(v => v.name === e.target.value))}
+              >
+                {item.variants.map((v, i) => <option key={i} value={v.name}>{v.name} - Rs. {v.price}</option>)}
+              </select>
+              {/* VIBRANT & CLEAR DROPDOWN CHEVRON ARROW INDICATOR */}
+              <div className="absolute right-3 top-1/2 -translate-y-1/2 bg-red-600/20 text-red-500 p-1.5 rounded-lg pointer-events-none flex items-center justify-center border border-red-500/30">
+                <ChevronDown size={18} className="animate-bounce" style={{ animationDuration: '3s' }} />
+              </div>
+            </div>
           ) : (
             <div className="text-2xl font-black text-red-500 tracking-tight">Rs. {item.price}</div>
           )}
