@@ -140,11 +140,14 @@ const global3DCss = `
 const GLOBAL_WHATSAPP_NUMBER = "923004506277"; 
 
 // ============================================================================
-// USER-PROVIDED IMAGE URL CONSTANTS
+// USER-PROVIDED EXACT IMAGE URL CONSTANTS
 // ============================================================================
 const USER_LOGO_IMAGE = "https://i.postimg.cc/bDZpkxqh/logo.jpg";
 const USER_HERO_IMAGE_1 = "https://i.postimg.cc/yD6q0mTP/hero.jpg";
 const USER_HERO_IMAGE_2 = "https://i.postimg.cc/rDzkvGtQ/hero2.jpg";
+
+// FALLBACK SAFE FOOD IMAGE IF ANY LINK IS TEMPORARILY UNREACHABLE
+const SAFE_FALLBACK_FOOD_IMG = "https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=800&q=80";
 
 // ============================================================================
 // BRAND LOGO COMPONENT
@@ -160,7 +163,7 @@ const LogoComponent = ({ size = "medium" }) => {
         className="w-full h-full object-cover sharp-hd-image"
         onError={(e) => {
           e.target.onerror = null;
-          e.target.src = USER_HERO_IMAGE_1;
+          e.target.src = SAFE_FALLBACK_FOOD_IMG;
         }}
       />
     </div>
@@ -168,7 +171,7 @@ const LogoComponent = ({ size = "medium" }) => {
 };
 
 // ============================================================================
-// ULTRA HD 3D HERO DISPLAY SHOWCASE
+// ULTRA HD 3D HERO DISPLAY SHOWCASE (EXACTLY USING USER'S TWO POSTIMG LINKS)
 // ============================================================================
 const HeroImageComponent = () => {
   return (
@@ -189,15 +192,17 @@ const HeroImageComponent = () => {
           </span>
         </div>
 
+        {/* 3D HD Dual Food Showcase using User's Provided Postimg URLs */}
         <div className="relative w-full flex-1 flex items-center justify-center my-2">
+          {/* User Image 1: https://i.postimg.cc/yD6q0mTP/hero.jpg */}
           <div className="absolute left-2 w-48 h-48 sm:w-60 sm:h-60 rounded-2xl overflow-hidden border-2 border-red-500/50 shadow-2xl transform -rotate-6 group-hover:-rotate-3 transition-transform duration-500 z-10 bg-zinc-900">
             <img 
               src={USER_HERO_IMAGE_1} 
-              alt="Crisp HD Grill Showcase" 
+              alt="Al Sheikh Grill Specialty" 
               className="w-full h-full object-cover sharp-hd-image"
               onError={(e) => {
                 e.target.onerror = null;
-                e.target.src = "https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=800&q=80";
+                e.target.src = SAFE_FALLBACK_FOOD_IMG;
               }}
             />
             <div className="absolute bottom-2 left-2 bg-black/80 backdrop-blur-md px-2.5 py-1 rounded-md text-[10px] font-black text-amber-400 uppercase border border-amber-500/30">
@@ -205,14 +210,15 @@ const HeroImageComponent = () => {
             </div>
           </div>
 
+          {/* User Image 2: https://i.postimg.cc/rDzkvGtQ/hero2.jpg */}
           <div className="absolute right-2 w-48 h-48 sm:w-60 sm:h-60 rounded-full overflow-hidden border-4 border-amber-400 shadow-2xl transform rotate-6 group-hover:rotate-12 transition-transform duration-500 z-20 bg-zinc-900">
             <img 
               src={USER_HERO_IMAGE_2} 
-              alt="Crisp HD Cheesy Pizza" 
+              alt="Al Sheikh Special Platter" 
               className="w-full h-full object-cover sharp-hd-image"
               onError={(e) => {
                 e.target.onerror = null;
-                e.target.src = "https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=800&q=80";
+                e.target.src = "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=800&q=80";
               }}
             />
             <div className="absolute bottom-3 right-3 bg-red-600 text-white px-2.5 py-1 rounded-full text-[10px] font-black uppercase tracking-wider shadow-lg">
@@ -370,33 +376,52 @@ const INITIAL_REVIEWS = [
 ];
 
 // ============================================================================
-// HIGHLY ACCURATE MATCHING IMAGES FOR EVERY SINGLE MENU DISH
+// HIGHLY ACCURATE & GUARANTEED WORKING DISH IMAGES
 // ============================================================================
-const imgBBQ = "https://images.unsplash.com/photo-1599487488170-d11ec9c172f0?auto=format&fit=crop&w=600&q=80";
+const imgBBQ = "https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=600&q=80";
 const imgMalaiBoti = "https://images.unsplash.com/photo-1628294895950-9805252327bc?auto=format&fit=crop&w=600&q=80";
 const imgKastooriBoti = "https://images.unsplash.com/photo-1633945274405-b6c8069047b0?auto=format&fit=crop&w=600&q=80";
 const imgKabab = "https://images.unsplash.com/photo-1603360946369-dc9bb6258143?auto=format&fit=crop&w=600&q=80";
 const imgSajji = "https://images.unsplash.com/photo-1565557623262-b51c2513a641?auto=format&fit=crop&w=600&q=80";
-const imgKarahi = "https://images.unsplash.com/photo-1601050690597-df056fb49785?auto=format&fit=crop&w=600&q=80";
+const imgKarahi = "https://images.unsplash.com/photo-1585937421612-70a008356fbe?auto=format&fit=crop&w=600&q=80";
 const imgWhiteKarahi = "https://images.unsplash.com/photo-1626777552726-4a6b54c97e46?auto=format&fit=crop&w=600&q=80";
-const imgHandi = "https://images.unsplash.com/photo-1626200419199-391ae4be7a41?auto=format&fit=crop&w=600&q=80";
+const imgHandi = "https://images.unsplash.com/photo-1588166524941-3bf61a9c41db?auto=format&fit=crop&w=600&q=80";
+const imgReshmiHandi = "https://images.unsplash.com/photo-1626200419199-391ae4be7a41?auto=format&fit=crop&w=600&q=80";
 const imgTawaPiece = "https://images.unsplash.com/photo-1604908176997-125f25cc6f3d?auto=format&fit=crop&w=600&q=80";
 const imgQeema = "https://images.unsplash.com/photo-1546833999-b9f581a1996d?auto=format&fit=crop&w=600&q=80";
-const imgChargha = "https://images.unsplash.com/photo-1598515214211-89d3e73ae83b?auto=format&fit=crop&w=600&q=80";
+const imgChargha = "https://images.unsplash.com/photo-1626645738196-c2a7c87a8f58?auto=format&fit=crop&w=600&q=80";
 const imgFish = "https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?auto=format&fit=crop&w=600&q=80";
 const imgDeals = "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=600&q=80";
 const imgPlatter = "https://images.unsplash.com/photo-1541518763669-27fef04b14ea?auto=format&fit=crop&w=600&q=80";
+const imgChickenPiece = "https://images.unsplash.com/photo-1527477396000-e27163b481c2?auto=format&fit=crop&w=600&q=80";
+
+// VISUAL CATEGORIES FOR HOME PAGE (ALL 11 OFFICIAL CATEGORIES WITH FULL RELEVANT HD PHOTOS)
+const QUICK_CATEGORIES = [
+  { name: 'Deals', img: imgDeals },
+  { name: 'Little Chef Special Platter', img: imgPlatter },
+  { name: 'Bar-B-Q', img: imgBBQ },
+  { name: 'Kabab', img: imgKabab },
+  { name: 'Chicken Piece', img: imgChickenPiece },
+  { name: 'Balochi Sajji', img: imgSajji },
+  { name: 'Karahi', img: imgKarahi },
+  { name: 'Boneless Handi', img: imgHandi },
+  { name: 'Tawa Chicken', img: imgTawaPiece },
+  { name: 'Grill Chargha', img: imgChargha },
+  { name: 'Fish', img: imgFish }
+];
 
 const INITIAL_MENU = [
-  // --- DEALS & SPECIAL PLATTER ---
+  // --- 1. DEALS ---
   { id: "deal_1", name: "DEAL 1", category: "Deals", image: imgDeals, desc: "Malai Boti 3 Pcs, Kastoori Boti 3 Pcs, 2 Kabab, Roghani Naan, Regular Drink", price: 850 },
   { id: "deal_2", name: "DEAL 2", category: "Deals", image: imgSajji, desc: "Quarter Leg Sajji, Nebletts 6 Pcs, 2 Reshmi Kabab, 2 Regular Drinks", price: 1400 },
   { id: "deal_3", name: "DEAL 3", category: "Deals", image: imgBBQ, desc: "Chicken Leg Piece, Malai Boti 3 Pcs, Kastoori Boti 3 Pcs, 4 Kabab, 2 Roghani Naan, 2 Regular Drink", price: 1570 },
   { id: "deal_4", name: "DEAL 4", category: "Deals", image: imgHandi, desc: "Half Makhni Handi, 1 Plate Kabab Masala, Pao Sheesh Tao Boneless, 3 Reshmi Kabab, 1 Quarter Sajji, 2 Rogni Naan Special, 1 Half Liter Drink", price: 2999 },
   { id: "deal_5", name: "DEAL 5", category: "Deals", image: imgKarahi, desc: "Half kg Chicken Karahi, Pao Sweet Pari Boti, 5 Pieces Gola Kabab, B.B.Q. Leg Piece, Chicken White Qeema, 1 Quarter Sajji, 3 Rogni Naan, 1 Liter Drink", price: 3799 },
-  { id: "deal_platter", name: "LITTLE CHEF SPECIAL PLATTER", category: "Deals", image: imgPlatter, desc: "1 Half Reshmi Handi, Half kg Chicken Karahi, 1 Full Chicken Qeema, 1 B.B.Q. Leg Piece, 1 Quarter Kastoori Boti, 1 Quarter Achari Boti, 1 Quarter Malai Boti, 1 Quarter Gola Kabab, 1 Quarter Gola Cheese Kabab, 1 Quarter Sajji, 5 Rogni Naan, 1 Jumbo Drink, Raita + Chatni", price: 6499 },
 
-  // --- BAR-B-Q ---
+  // --- 2. LITTLE CHEF SPECIAL PLATTER ---
+  { id: "deal_platter", name: "LITTLE CHEF SPECIAL PLATTER", category: "Little Chef Special Platter", image: imgPlatter, desc: "1 Half Reshmi Handi, Half kg Chicken Karahi, 1 Full Chicken Qeema, 1 B.B.Q. Leg Piece, 1 Quarter Kastoori Boti, 1 Quarter Achari Boti, 1 Quarter Malai Boti, 1 Quarter Gola Kabab, 1 Quarter Gola Cheese Kabab, 1 Quarter Sajji, 5 Rogni Naan, 1 Jumbo Drink, Raita + Chatni", price: 6499 },
+
+  // --- 3. BAR-B-Q ---
   { id: "bbq_1", name: "Nablets", category: "Bar-B-Q", image: "https://images.unsplash.com/photo-1567620832903-9fc6debc209f?auto=format&fit=crop&w=600&q=80", variants: [{ name: 'Regular', price: 280 }, { name: 'Quarter', price: 430 }, { name: 'Half', price: 850 }, { name: 'Full (kg)', price: 1700 }] },
   { id: "bbq_2", name: "Chicken Tikka", category: "Bar-B-Q", image: imgBBQ, variants: [{ name: 'Regular', price: 250 }, { name: 'Quarter', price: 380 }, { name: 'Half', price: 750 }, { name: 'Full (kg)', price: 1500 }] },
   { id: "bbq_3", name: "Malai Boti", category: "Bar-B-Q", image: imgMalaiBoti, variants: [{ name: 'Regular', price: 300 }, { name: 'Quarter', price: 450 }, { name: 'Half', price: 900 }, { name: 'Full (kg)', price: 1800 }] },
@@ -408,7 +433,7 @@ const INITIAL_MENU = [
   { id: "bbq_9", name: "Cheese Boti", category: "Bar-B-Q", image: "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=600&q=80", variants: [{ name: 'Regular', price: 400 }, { name: 'Quarter', price: 550 }, { name: 'Half', price: 1100 }, { name: 'Full (kg)', price: 2100 }] },
   { id: "bbq_10", name: "Irani Tikka", category: "Bar-B-Q", image: "https://images.unsplash.com/photo-1541518763669-27fef04b14ea?auto=format&fit=crop&w=600&q=80", variants: [{ name: 'Regular', price: 300 }, { name: 'Quarter', price: 400 }, { name: 'Half', price: 800 }, { name: 'Full (kg)', price: 1600 }] },
 
-  // --- KABAB ---
+  // --- 4. KABAB ---
   { id: "kabab_1", name: "Chicken Kabab", category: "Kabab", image: imgKabab, variants: [{ name: 'Regular', price: 120 }, { name: 'Half', price: 800 }, { name: 'Full (kg)', price: 1600 }] },
   { id: "kabab_2", name: "Chicken Green Kabab", category: "Kabab", image: "https://images.unsplash.com/photo-1628294895950-9805252327bc?auto=format&fit=crop&w=600&q=80", variants: [{ name: 'Regular', price: 130 }, { name: 'Half', price: 850 }, { name: 'Full (kg)', price: 1650 }] },
   { id: "kabab_3", name: "Reshmi Kabab", category: "Kabab", image: imgKabab, variants: [{ name: 'Regular', price: 130 }, { name: 'Half', price: 850 }, { name: 'Full (kg)', price: 1700 }] },
@@ -419,35 +444,35 @@ const INITIAL_MENU = [
   { id: "kabab_8", name: "Beef Kabab", category: "Kabab", image: "https://images.unsplash.com/photo-1529193591184-b1d58069ecdd?auto=format&fit=crop&w=600&q=80", variants: [{ name: 'Regular', price: 140 }, { name: 'Half', price: 850 }, { name: 'Full (kg)', price: 1700 }] },
   { id: "kabab_9", name: "Beef Cheese Kabab", category: "Kabab", image: "https://images.unsplash.com/photo-1529193591184-b1d58069ecdd?auto=format&fit=crop&w=600&q=80", variants: [{ name: 'Regular', price: 170 }, { name: 'Half', price: 1100 }, { name: 'Full (kg)', price: 2200 }] },
 
-  // --- CHICKEN PIECE ---
-  { id: "cpiece_1", name: "Chicken Chest Piece", category: "Chicken Piece", image: "https://images.unsplash.com/photo-1527477396000-e27163b481c2?auto=format&fit=crop&w=600&q=80", price: 480 },
+  // --- 5. CHICKEN PIECE ---
+  { id: "cpiece_1", name: "Chicken Chest Piece", category: "Chicken Piece", image: imgChickenPiece, price: 480 },
   { id: "cpiece_2", name: "Chicken Leg Piece", category: "Chicken Piece", image: imgSajji, price: 450 },
   { id: "cpiece_3", name: "Malai Piece", category: "Chicken Piece", image: imgMalaiBoti, price: 500 },
 
-  // --- BALOCHI SAJJI ---
+  // --- 6. BALOCHI SAJJI ---
   { id: "sajji_1", name: "Sajji", category: "Balochi Sajji", image: imgSajji, variants: [{ name: 'Quarter Leg', price: 700 }, { name: 'Quarter Chest', price: 750 }, { name: 'Half', price: 1200 }, { name: 'Full (kg)', price: 2400 }] },
   { id: "sajji_2", name: "Kastori Sajji", category: "Balochi Sajji", image: "https://images.unsplash.com/photo-1610057099443-fde8c4d50f91?auto=format&fit=crop&w=600&q=80", variants: [{ name: 'Quarter Leg', price: 750 }, { name: 'Quarter Chest', price: 800 }, { name: 'Half', price: 1300 }, { name: 'Full (kg)', price: 2600 }] },
   { id: "sajji_3", name: "Achari Sajji", category: "Balochi Sajji", image: "https://images.unsplash.com/photo-1627308595229-7830a5c91f9f?auto=format&fit=crop&w=600&q=80", variants: [{ name: 'Quarter Leg', price: 750 }, { name: 'Quarter Chest', price: 800 }, { name: 'Half', price: 1300 }, { name: 'Full (kg)', price: 2600 }] },
 
-  // --- KARAHI ---
+  // --- 7. KARAHI ---
   { id: "karahi_1", name: "Mutton Karahi", category: "Karahi", image: imgKarahi, variants: [{ name: 'Half (kg)', price: 1899 }, { name: 'Full (kg)', price: 3799 }] },
   { id: "karahi_2", name: "Mutton White Makhni Karahi", category: "Karahi", image: imgWhiteKarahi, variants: [{ name: 'Half (kg)', price: 1999 }, { name: 'Full (kg)', price: 3999 }] },
   { id: "karahi_3", name: "Chicken Karahi", category: "Karahi", image: imgKarahi, variants: [{ name: 'Half (kg)', price: 999 }, { name: 'Full (kg)', price: 1799 }] },
   { id: "karahi_4", name: "Chicken White Karahi", category: "Karahi", image: imgWhiteKarahi, variants: [{ name: 'Half (kg)', price: 1099 }, { name: 'Full (kg)', price: 2099 }] },
   { id: "karahi_5", name: "Beef Karahi", category: "Karahi", image: "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=600&q=80", variants: [{ name: 'Half (kg)', price: 1499 }, { name: 'Full (kg)', price: 2799 }] },
 
-  // --- BONELESS HANDI ---
-  { id: "handi_1", name: "Special Reshmi Boti Handi", category: "Boneless Handi", image: imgHandi, variants: [{ name: 'Half Plate', price: 800 }, { name: 'Full Plate', price: 1500 }] },
-  { id: "handi_2", name: "Chicken Makhni Handi", category: "Boneless Handi", image: "https://images.unsplash.com/photo-1588166524941-3bf61a9c41db?auto=format&fit=crop&w=600&q=80", variants: [{ name: 'Half Plate', price: 800 }, { name: 'Full Plate', price: 1500 }] },
+  // --- 8. BONELESS HANDI ---
+  { id: "handi_1", name: "Special Reshmi Boti Handi", category: "Boneless Handi", image: imgReshmiHandi, variants: [{ name: 'Half Plate', price: 800 }, { name: 'Full Plate', price: 1500 }] },
+  { id: "handi_2", name: "Chicken Makhni Handi", category: "Boneless Handi", image: imgHandi, variants: [{ name: 'Half Plate', price: 800 }, { name: 'Full Plate', price: 1500 }] },
   { id: "handi_3", name: "Kastori Boti Handi", category: "Boneless Handi", image: "https://images.unsplash.com/photo-1603894584373-5ac82b2ae398?auto=format&fit=crop&w=600&q=80", variants: [{ name: 'Half Plate', price: 800 }, { name: 'Full Plate', price: 1500 }] },
-  { id: "handi_4", name: "White Badami Handi", category: "Boneless Handi", image: imgQeema, variants: [{ name: 'Half Plate', price: 800 }, { name: 'Full Plate', price: 1500 }] },
-  { id: "handi_5", name: "Achari Handi", category: "Boneless Handi", image: imgWhiteKarahi, variants: [{ name: 'Half Plate', price: 800 }, { name: 'Full Plate', price: 1500 }] },
+  { id: "handi_4", name: "White Badami Handi", category: "Boneless Handi", image: imgWhiteKarahi, variants: [{ name: 'Half Plate', price: 800 }, { name: 'Full Plate', price: 1500 }] },
+  { id: "handi_5", name: "Achari Handi", category: "Boneless Handi", image: "https://images.unsplash.com/photo-1626777552726-4a6b54c97e46?auto=format&fit=crop&w=600&q=80", variants: [{ name: 'Half Plate', price: 800 }, { name: 'Full Plate', price: 1500 }] },
   { id: "handi_6", name: "Jangli Tawa Handi", category: "Boneless Handi", image: imgKarahi, variants: [{ name: 'Half Plate', price: 700 }, { name: 'Full Plate', price: 1300 }] },
 
-  // --- TAWA CHICKEN ---
+  // --- 9. TAWA CHICKEN ---
   { id: "tawa_1", name: "Chatkhara Tawa Piece", category: "Tawa Chicken", image: imgTawaPiece, price: 750 },
   { id: "tawa_2", name: "Gravy Tawa Piece", category: "Tawa Chicken", image: imgKarahi, price: 800 },
-  { id: "tawa_3", name: "Boneless Tawa Piece", category: "Tawa Chicken", image: imgHandi, price: 800 },
+  { id: "tawa_3", name: "Boneless Tawa Piece", category: "Tawa Chicken", image: imgReshmiHandi, price: 800 },
   { id: "tawa_4", name: "Malai Tawa Piece", category: "Tawa Chicken", image: imgMalaiBoti, price: 900 },
   { id: "tawa_5", name: "Bonless Malai Tawa Piece", category: "Tawa Chicken", image: imgMalaiBoti, price: 900 },
   { id: "tawa_6", name: "Chicken Gravy Kabab", category: "Tawa Chicken", image: "https://images.unsplash.com/photo-1589187151032-573541a07e53?auto=format&fit=crop&w=600&q=80", price: 480 },
@@ -457,10 +482,10 @@ const INITIAL_MENU = [
   { id: "tawa_10", name: "Chicken White Qeema", category: "Tawa Chicken", image: "https://images.unsplash.com/photo-1606471191009-63994c53433b?auto=format&fit=crop&w=600&q=80", price: 900 },
   { id: "tawa_11", name: "Beef Qeema", category: "Tawa Chicken", image: imgQeema, price: 1000 },
 
-  // --- GRILL CHARGHA ---
+  // --- 10. GRILL CHARGHA ---
   { id: "chargha_1", name: "Grill Chargha", category: "Grill Chargha", image: imgChargha, price: 1700 },
 
-  // --- FISH ---
+  // --- 11. FISH ---
   { id: "fish_1", name: "Grill Fish", category: "Fish", image: imgFish, variants: [{ name: 'Full (kg)', price: 1680 }] },
   { id: "fish_2", name: "Crispy Finger Fish", category: "Fish", image: imgFish, variants: [{ name: 'Full (kg)', price: 2800 }] },
   { id: "fish_3", name: "Fish Karahi", category: "Fish", image: imgFish, variants: [{ name: 'Full (kg)', price: 2800 }] }
@@ -470,6 +495,7 @@ const CATEGORIES = [...new Set(INITIAL_MENU.map(item => item.category))];
 
 export default function App() {
   const [currentPage, setCurrentPage] = useState('home');
+  const [activeCategory, setActiveCategory] = useState(CATEGORIES[0]);
   const [cart, setCart] = useState([]);
   const [isCartOpen, setIsCartOpen] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
@@ -525,8 +551,11 @@ export default function App() {
 
   const cartTotal = cart.reduce((sum, item) => sum + (item.activePrice * item.qty), 0);
 
-  const navigateTo = (page) => {
+  const navigateTo = (page, categoryName = null) => {
     setCurrentPage(page);
+    if (categoryName) {
+      setActiveCategory(categoryName);
+    }
     setIsMobileMenuOpen(false);
     window.scrollTo(0, 0);
   };
@@ -550,7 +579,7 @@ export default function App() {
             </div>
           </div>
 
-          <nav className="hidden lg:flex items-center gap-7 font-bold text-xs uppercase tracking-widest text-zinc-300">
+          <nav className="hidden xl:flex items-center gap-7 font-bold text-xs uppercase tracking-widest text-zinc-300">
             <button onClick={() => navigateTo('home')} className={`hover:text-red-500 hover:-translate-y-0.5 transition-all ${currentPage === 'home' ? 'text-red-500 font-black' : ''}`}>Home</button>
             <button onClick={() => navigateTo('menu')} className={`hover:text-red-500 hover:-translate-y-0.5 transition-all ${currentPage === 'menu' ? 'text-red-500 font-black' : ''}`}>Menu</button>
             <button onClick={() => navigateTo('menucards')} className={`hover:text-red-500 hover:-translate-y-0.5 transition-all ${currentPage === 'menucards' ? 'text-red-500 font-black' : 'text-amber-400'}`}>Your Full Menu Pictures</button>
@@ -567,7 +596,7 @@ export default function App() {
               <Phone size={16} /> Call Sim
             </button>
             <a href={`https://wa.me/${GLOBAL_WHATSAPP_NUMBER}`} target="_blank" rel="noreferrer" 
-               className="hidden sm:flex items-center gap-2 bg-[#25D366] text-white px-4 py-2 rounded-xl font-black text-xs btn-3d-green">
+               className="hidden md:flex items-center gap-2 bg-[#25D366] text-white px-4 py-2 rounded-xl font-black text-xs btn-3d-green">
               <MessageSquare size={16} /> WhatsApp
             </a>
             <button 
@@ -581,8 +610,13 @@ export default function App() {
                 </span>
               )}
             </button>
-            <button className="lg:hidden p-2 text-zinc-200" onClick={() => setIsMobileMenuOpen(true)}>
-              <MenuIcon size={24} />
+
+            {/* THREE LINES HAMBURGER MENU BUTTON */}
+            <button 
+              className="xl:hidden p-2.5 bg-zinc-900 border border-zinc-700 text-zinc-200 rounded-xl hover:bg-red-600 hover:text-white transition-colors btn-3d flex items-center gap-2" 
+              onClick={() => setIsMobileMenuOpen(true)}
+            >
+              <MenuIcon size={20} /> <span className="text-xs font-black tracking-widest uppercase hidden sm:block">Menu</span>
             </button>
           </div>
         </div>
@@ -618,7 +652,7 @@ export default function App() {
       {/* PAGE CONTENT */}
       <main className="min-h-[80vh]">
         {currentPage === 'home' && <HomePage navigateTo={navigateTo} openCallModal={() => setIsCallModalOpen(true)} onZoomImage={openZoomModal} />}
-        {currentPage === 'menu' && <MenuPage menuItems={menuItems} addToCart={addToCart} onZoomImage={openZoomModal} />}
+        {currentPage === 'menu' && <MenuPage menuItems={menuItems} addToCart={addToCart} onZoomImage={openZoomModal} activeCategory={activeCategory} setActiveCategory={setActiveCategory} />}
         {currentPage === 'menucards' && <MenuCardsPage onZoomImage={openZoomModal} />}
         {currentPage === 'reviews' && <ReviewsPage reviews={reviews} onAddReview={addReview} />}
         {currentPage === 'branches' && <BranchesPage />}
@@ -789,6 +823,10 @@ export default function App() {
                   src={zoomedImage} 
                   alt="Official Ultra HD Menu" 
                   className="max-w-none w-full md:w-[950px] lg:w-[1200px] h-auto object-contain sharp-hd-image shadow-2xl rounded-xl border border-zinc-800"
+                  onError={(e) => {
+                    e.target.onerror = null;
+                    e.target.src = SAFE_FALLBACK_FOOD_IMG;
+                  }}
                 />
               </div>
             </div>
@@ -848,8 +886,43 @@ function HomePage({ navigateTo, openCallModal, onZoomImage }) {
         </div>
       </section>
 
-      {/* FEATURED PRINTED MENU CARDS SHOWCASE */}
+      {/* VISUAL CATEGORY SECTION (EXACT 11 OFFICIAL CATEGORIES WITH FULL RELEVANT HD PHOTOS) */}
       <section className="py-20 bg-zinc-900 border-y border-zinc-800">
+        <div className="container mx-auto px-4">
+          <div className="text-center max-w-2xl mx-auto mb-16">
+            <h2 className="text-4xl md:text-5xl font-black text-white mb-4 tracking-tight uppercase text-3d-title">Explore Categories</h2>
+            <div className="w-20 h-1.5 bg-red-600 mx-auto rounded-full mb-6"></div>
+            <p className="text-zinc-400 font-medium">Click on any category to view our delicious offerings.</p>
+          </div>
+
+          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-6 max-w-6xl mx-auto">
+            {QUICK_CATEGORIES.map((cat, i) => (
+              <div 
+                key={i} 
+                onClick={() => navigateTo('menu', cat.name)} 
+                className="cursor-pointer group relative h-36 sm:h-48 rounded-3xl overflow-hidden card-3d-hover shadow-xl border border-zinc-800 bg-zinc-950"
+              >
+                <img 
+                  src={cat.img} 
+                  alt={cat.name} 
+                  className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700 ease-out sharp-hd-image"
+                  onError={(e) => {
+                    e.target.onerror = null;
+                    e.target.src = SAFE_FALLBACK_FOOD_IMG;
+                  }}
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-zinc-950/95 via-zinc-950/40 to-transparent group-hover:from-red-900/90 transition-colors duration-300"></div>
+                <div className="absolute inset-0 flex flex-col items-center justify-end pb-4 sm:pb-6 text-center px-2">
+                   <h3 className="text-white font-black text-base sm:text-lg tracking-wider uppercase drop-shadow-md text-3d-glow">{cat.name}</h3>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* FEATURED PRINTED MENU CARDS SHOWCASE */}
+      <section className="py-20 bg-zinc-950 border-y border-zinc-800">
         <div className="container mx-auto px-4 text-center">
           <span className="bg-red-600/20 text-red-400 text-xs font-black uppercase px-4 py-1.5 rounded-full tracking-widest border border-red-500/30">Ultra HD Menu Cards</span>
           <h2 className="text-3xl md:text-5xl font-black text-white uppercase tracking-tight mt-3 mb-3 text-3d-title">Your Full Menu Pictures</h2>
@@ -864,6 +937,10 @@ function HomePage({ navigateTo, openCallModal, onZoomImage }) {
                       src={card.image} 
                       alt={card.title} 
                       className="w-full h-full object-contain sharp-hd-image group-hover:scale-105 transition-transform duration-500" 
+                      onError={(e) => {
+                        e.target.onerror = null;
+                        e.target.src = SAFE_FALLBACK_FOOD_IMG;
+                      }}
                     />
                     <div className="absolute inset-0 bg-black/30 group-hover:bg-black/10 transition-colors flex items-center justify-center">
                       <span className="bg-zinc-950/90 text-white font-black px-5 py-3 rounded-2xl text-xs flex items-center gap-2 shadow-2xl border border-zinc-700 group-hover:scale-110 transition-transform">
@@ -912,6 +989,10 @@ function MenuCardsPage({ onZoomImage }) {
                     src={card.image} 
                     alt={card.title} 
                     className="w-full h-full object-contain sharp-hd-image group-hover:scale-105 transition-transform duration-500"
+                    onError={(e) => {
+                      e.target.onerror = null;
+                      e.target.src = SAFE_FALLBACK_FOOD_IMG;
+                    }}
                   />
                   <div className="absolute inset-0 bg-black/40 group-hover:bg-black/10 transition-colors flex items-center justify-center">
                     <span className="bg-zinc-900/90 text-white font-black px-6 py-3.5 rounded-2xl text-xs flex items-center gap-2 shadow-2xl group-hover:scale-110 transition-transform border border-zinc-700">
@@ -1055,8 +1136,7 @@ function ReviewsPage({ reviews, onAddReview }) {
   );
 }
 
-function MenuPage({ menuItems, addToCart, onZoomImage }) {
-  const [activeCategory, setActiveCategory] = useState(CATEGORIES[0]);
+function MenuPage({ menuItems, addToCart, onZoomImage, activeCategory, setActiveCategory }) {
   const [search, setSearch] = useState('');
   const categoryRefs = useRef({});
 
@@ -1080,7 +1160,7 @@ function MenuPage({ menuItems, addToCart, onZoomImage }) {
 
   return (
     <div className="flex flex-col md:flex-row min-h-screen animate-in fade-in bg-zinc-950">
-      <aside className="hidden md:block w-72 shrink-0 bg-zinc-900 border-r border-zinc-800 sticky top-20 h-[calc(100vh-5rem)] overflow-y-auto">
+      <aside className="hidden md:block w-72 shrink-0 bg-zinc-900 border-r border-zinc-800 sticky top-20 h-[calc(100vh-5rem)] overflow-y-auto custom-scrollbar">
         <div className="p-6">
           <input type="text" placeholder="Search menu..." value={search} onChange={(e) => setSearch(e.target.value)} className="w-full bg-zinc-950 border border-zinc-800 text-white rounded-2xl px-5 py-3.5 text-sm font-bold outline-none focus:border-red-500" />
         </div>
@@ -1090,6 +1170,20 @@ function MenuPage({ menuItems, addToCart, onZoomImage }) {
           ))}
         </div>
       </aside>
+
+      {/* MOBILE CATEGORY SCROLL */}
+      <div className="md:hidden bg-zinc-900 sticky top-20 z-40 border-b border-zinc-800 shadow-xl">
+        <div className="p-3">
+          <input type="text" placeholder="Search menu..." value={search} onChange={(e) => setSearch(e.target.value)} className="w-full bg-zinc-950 border border-zinc-800 text-white rounded-xl px-4 py-2.5 text-sm font-bold outline-none focus:border-red-500" />
+        </div>
+        {!search && (
+          <div className="flex overflow-x-auto custom-scrollbar px-3 pb-3 gap-2">
+            {CATEGORIES.map(cat => (
+              <button key={cat} onClick={() => scrollToCategory(cat)} className={`whitespace-nowrap px-4 py-2 rounded-full text-xs font-black transition-colors border ${activeCategory === cat ? 'bg-red-600 text-white border-red-600' : 'bg-zinc-800 text-zinc-400 border-zinc-700'}`}>{cat}</button>
+            ))}
+          </div>
+        )}
+      </div>
 
       <div className="flex-1 p-4 md:p-8 lg:p-12">
         {displayedCategories.map(cat => (
@@ -1114,8 +1208,8 @@ function MenuItemCard({ item, addToCart, onZoomImage }) {
   const [selectedVariant, setSelectedVariant] = useState(item.variants ? item.variants[0] : null);
 
   return (
-    <div className="card-3d-hover glass-3d-card rounded-3xl overflow-hidden flex flex-col h-full group">
-      <div className="h-48 bg-zinc-900 w-full relative overflow-hidden">
+    <div className="card-3d-hover glass-3d-card rounded-3xl overflow-hidden flex flex-col h-full group border border-zinc-800">
+      <div className="h-48 bg-zinc-900 w-full relative overflow-hidden border-b border-zinc-800">
         <img 
           src={item.image} 
           alt={item.name} 
@@ -1123,30 +1217,29 @@ function MenuItemCard({ item, addToCart, onZoomImage }) {
           onClick={() => onZoomImage(item.image)} 
           onError={(e) => {
             e.target.onerror = null;
-            e.target.src = "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=600&q=80";
+            e.target.src = SAFE_FALLBACK_FOOD_IMG;
           }}
         />
-        <button onClick={() => onZoomImage(item.image)} className="absolute bottom-4 right-4 bg-zinc-950/80 text-white p-2.5 rounded-xl text-[10px] font-black uppercase flex items-center gap-1"><ZoomIn size={14}/> Zoom</button>
+        <button onClick={() => onZoomImage(item.image)} className="absolute bottom-4 right-4 bg-zinc-950/80 text-white p-2.5 rounded-xl text-[10px] font-black uppercase flex items-center gap-1 border border-zinc-700"><ZoomIn size={14}/> Zoom</button>
       </div>
       
-      <div className="p-6 flex-1 flex flex-col justify-between relative z-10">
+      <div className="p-6 flex-1 flex flex-col justify-between relative z-10 bg-zinc-900/50">
         <div>
           <h3 className="font-black text-xl text-white leading-tight mb-2">{item.name}</h3>
-          {item.desc && <p className="text-sm text-zinc-400 font-medium leading-relaxed mb-4 line-clamp-3">{item.desc}</p>}
+          {item.desc && <p className="text-xs text-zinc-400 font-medium leading-relaxed mb-4 line-clamp-3">{item.desc}</p>}
         </div>
-        <div className="pt-5 mt-auto border-t border-zinc-800 flex flex-col gap-4">
+        <div className="pt-5 mt-auto flex flex-col gap-4">
           {item.variants ? (
             <div className="relative">
               <select 
-                className="w-full bg-zinc-900 border border-zinc-700 text-white text-sm rounded-xl px-4 py-3.5 font-bold appearance-none cursor-pointer pr-10 hover:border-red-500 transition-colors shadow-inner" 
+                className="w-full bg-zinc-950 border border-zinc-700 text-white text-sm rounded-xl px-4 py-3.5 font-bold appearance-none cursor-pointer pr-10 hover:border-red-500 transition-colors shadow-inner" 
                 value={selectedVariant.name} 
                 onChange={(e) => setSelectedVariant(item.variants.find(v => v.name === e.target.value))}
               >
                 {item.variants.map((v, i) => <option key={i} value={v.name}>{v.name} - Rs. {v.price}</option>)}
               </select>
-              {/* VIBRANT & CLEAR DROPDOWN CHEVRON ARROW INDICATOR */}
-              <div className="absolute right-3 top-1/2 -translate-y-1/2 bg-red-600/20 text-red-500 p-1.5 rounded-lg pointer-events-none flex items-center justify-center border border-red-500/30">
-                <ChevronDown size={18} className="animate-bounce" style={{ animationDuration: '3s' }} />
+              <div className="absolute right-3 top-1/2 -translate-y-1/2 bg-red-600 text-white p-1.5 rounded-lg pointer-events-none flex items-center justify-center shadow-lg shadow-red-600/30">
+                <ChevronDown size={16} />
               </div>
             </div>
           ) : (
