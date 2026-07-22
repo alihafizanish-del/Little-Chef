@@ -28,13 +28,33 @@ const global3DCss = `
       6px 6px 14px rgba(0,0,0,0.8);
   }
 
+  /* STYLISH 3D HEADER TEXT STYLES */
+  .text-3d-header-title {
+    color: #ef4444;
+    font-weight: 900;
+    text-shadow: 
+      1px 1px 0px #b91c1c,
+      2px 2px 0px #991b1b,
+      3px 3px 0px #7f1d1d,
+      4px 4px 8px rgba(0, 0, 0, 0.8);
+    letter-spacing: 0.08em;
+  }
+
+  .text-3d-header-tagline {
+    color: #fbbf24;
+    font-weight: 900;
+    text-shadow: 
+      1px 1px 0px #d97706,
+      2px 2px 4px rgba(0, 0, 0, 0.9);
+    letter-spacing: 0.22em;
+  }
+
   .text-3d-title {
     color: #ef4444;
     text-shadow: 1px 1px 0px #991b1b, 2px 2px 0px #7f1d1d, 4px 4px 8px rgba(0,0,0,0.6);
     letter-spacing: 0.05em;
   }
 
-  /* High Definition Crisp Image Rendering Filter */
   .sharp-hd-image {
     image-rendering: -webkit-optimize-contrast;
     image-rendering: crisp-edges;
@@ -152,11 +172,15 @@ const SAFE_FALLBACK_FOOD_IMG = "https://images.unsplash.com/photo-1555939594-58d
 // ============================================================================
 // BRAND LOGO COMPONENT
 // ============================================================================
-const LogoComponent = ({ size = "medium" }) => {
+const LogoComponent = ({ size = "medium", onClick }) => {
   const sizeClasses = size === "small" ? "w-14 h-14" : size === "large" ? "w-72 h-72 md:w-80 md:h-80" : "w-16 h-16";
   
   return (
-    <div className={`${sizeClasses} rounded-full border-4 border-amber-500/80 flex items-center justify-center shadow-[0_10px_30px_rgba(239,68,68,0.4)] overflow-hidden shrink-0 transition-transform duration-300 hover:scale-105 bg-zinc-900`}>
+    <div 
+      onClick={onClick}
+      className={`${sizeClasses} rounded-full border-4 border-amber-500/80 flex items-center justify-center shadow-[0_10px_30px_rgba(239,68,68,0.5)] overflow-hidden shrink-0 transition-transform duration-300 hover:scale-110 active:scale-95 bg-zinc-900 cursor-pointer relative group/logo`}
+      title="Click to view Logo picture in full clarity"
+    >
       <img 
         src={USER_LOGO_IMAGE} 
         alt="Al Sheikh Little Chef Logo" 
@@ -166,12 +190,15 @@ const LogoComponent = ({ size = "medium" }) => {
           e.target.src = SAFE_FALLBACK_FOOD_IMG;
         }}
       />
+      <div className="absolute inset-0 bg-black/30 opacity-0 group-hover/logo:opacity-100 transition-opacity flex items-center justify-center">
+        <ZoomIn size={18} className="text-amber-400 drop-shadow-md" />
+      </div>
     </div>
   );
 };
 
 // ============================================================================
-// ULTRA HD 3D HERO DISPLAY SHOWCASE (EXACTLY USING USER'S TWO POSTIMG LINKS)
+// ULTRA HD 3D HERO DISPLAY SHOWCASE
 // ============================================================================
 const HeroImageComponent = () => {
   return (
@@ -192,9 +219,7 @@ const HeroImageComponent = () => {
           </span>
         </div>
 
-        {/* 3D HD Dual Food Showcase using User's Provided Postimg URLs */}
         <div className="relative w-full flex-1 flex items-center justify-center my-2">
-          {/* User Image 1: https://i.postimg.cc/yD6q0mTP/hero.jpg */}
           <div className="absolute left-2 w-48 h-48 sm:w-60 sm:h-60 rounded-2xl overflow-hidden border-2 border-red-500/50 shadow-2xl transform -rotate-6 group-hover:-rotate-3 transition-transform duration-500 z-10 bg-zinc-900">
             <img 
               src={USER_HERO_IMAGE_1} 
@@ -210,7 +235,6 @@ const HeroImageComponent = () => {
             </div>
           </div>
 
-          {/* User Image 2: https://i.postimg.cc/rDzkvGtQ/hero2.jpg */}
           <div className="absolute right-2 w-48 h-48 sm:w-60 sm:h-60 rounded-full overflow-hidden border-4 border-amber-400 shadow-2xl transform rotate-6 group-hover:rotate-12 transition-transform duration-500 z-20 bg-zinc-900">
             <img 
               src={USER_HERO_IMAGE_2} 
@@ -376,7 +400,7 @@ const INITIAL_REVIEWS = [
 ];
 
 // ============================================================================
-// HIGHLY ACCURATE & GUARANTEED WORKING DISH IMAGES
+// HIGHLY ACCURATE MATCHING HD DISH IMAGES
 // ============================================================================
 const imgBBQ = "https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=600&q=80";
 const imgMalaiBoti = "https://images.unsplash.com/photo-1628294895950-9805252327bc?auto=format&fit=crop&w=600&q=80";
@@ -395,7 +419,7 @@ const imgDeals = "https://images.unsplash.com/photo-1544025162-d76694265947?auto
 const imgPlatter = "https://images.unsplash.com/photo-1541518763669-27fef04b14ea?auto=format&fit=crop&w=600&q=80";
 const imgChickenPiece = "https://images.unsplash.com/photo-1527477396000-e27163b481c2?auto=format&fit=crop&w=600&q=80";
 
-// VISUAL CATEGORIES FOR HOME PAGE (ALL 11 OFFICIAL CATEGORIES WITH FULL RELEVANT HD PHOTOS)
+// VISUAL CATEGORIES FOR HOME PAGE
 const QUICK_CATEGORIES = [
   { name: 'Deals', img: imgDeals },
   { name: 'Little Chef Special Platter', img: imgPlatter },
@@ -567,13 +591,16 @@ export default function App() {
       {/* HEADER */}
       <header className="sticky top-0 z-50 bg-zinc-950/90 backdrop-blur-xl shadow-2xl border-b border-zinc-800">
         <div className="container mx-auto px-4 h-20 flex items-center justify-between">
-          <div className="flex items-center gap-3 cursor-pointer group" onClick={() => navigateTo('home')}>
-            <LogoComponent size="small" />
-            <div className="flex flex-col justify-center">
-              <h1 className="text-2xl font-black tracking-widest uppercase leading-none text-3d-title group-hover:scale-105 transition-transform duration-300">
+          <div className="flex items-center gap-3">
+            {/* LOGO ICON - CLICKING OPENS FULL HD LOGO PICTURE IN LIGHTBOX */}
+            <LogoComponent size="small" onClick={() => openZoomModal(USER_LOGO_IMAGE)} />
+            
+            {/* BRAND TEXT - 3D STYLED AND CLICKABLE TO HOME */}
+            <div className="flex flex-col justify-center cursor-pointer group" onClick={() => navigateTo('home')}>
+              <h1 className="text-2xl font-black uppercase leading-none text-3d-header-title group-hover:scale-105 transition-transform duration-300">
                 Little Chef
               </h1>
-              <p className="text-[9px] sm:text-[10px] font-black text-amber-400 uppercase tracking-[0.25em] mt-1 drop-shadow-sm">
+              <p className="text-[9px] sm:text-[10px] uppercase tracking-[0.22em] mt-1 text-3d-header-tagline">
                 Your Always Favorite
               </p>
             </div>
@@ -664,10 +691,10 @@ export default function App() {
         <div className="container mx-auto px-4 grid grid-cols-1 md:grid-cols-4 gap-10 relative z-10">
           <div className="glass-3d-card p-6 rounded-3xl">
             <div className="flex items-center gap-3 mb-6">
-              <LogoComponent size="small" />
+              <LogoComponent size="small" onClick={() => openZoomModal(USER_LOGO_IMAGE)} />
               <div>
-                <h2 className="text-xl font-black text-white uppercase leading-none">Little Chef</h2>
-                <p className="text-[10px] font-bold text-amber-400 uppercase tracking-widest mt-1">Your Always Favorite</p>
+                <h2 className="text-xl font-black text-white uppercase leading-none text-3d-header-title">Little Chef</h2>
+                <p className="text-[10px] font-bold text-amber-400 uppercase tracking-widest mt-1 text-3d-header-tagline">Your Always Favorite</p>
               </div>
             </div>
             <p className="text-xs text-zinc-400 mb-6 leading-relaxed font-medium">
@@ -761,7 +788,7 @@ export default function App() {
         </div>
       )}
 
-      {/* ULTRA HD INTERACTIVE ZOOM LIGHTBOX (CRISP & UNCOMPRESSED) */}
+      {/* ULTRA HD INTERACTIVE ZOOM LIGHTBOX (MODAL ON SAME PAGE) */}
       {zoomedImage && (
         <div className="fixed inset-0 z-[120] flex items-center justify-center p-2 sm:p-4 animate-in fade-in">
           <div className="absolute inset-0 bg-zinc-950/95 backdrop-blur-2xl" onClick={() => setZoomedImage(null)}></div>
@@ -886,7 +913,7 @@ function HomePage({ navigateTo, openCallModal, onZoomImage }) {
         </div>
       </section>
 
-      {/* VISUAL CATEGORY SECTION (EXACT 11 OFFICIAL CATEGORIES WITH FULL RELEVANT HD PHOTOS) */}
+      {/* VISUAL CATEGORY SECTION */}
       <section className="py-20 bg-zinc-900 border-y border-zinc-800">
         <div className="container mx-auto px-4">
           <div className="text-center max-w-2xl mx-auto mb-16">
