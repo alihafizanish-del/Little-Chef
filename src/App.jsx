@@ -3,86 +3,77 @@ import {
   MapPin, ShoppingCart, Phone, Menu as MenuIcon, X, Plus, Minus, Trash2, 
   Home, Info, Image as ImageIcon, MessageSquare, Star, 
   Navigation, Clock, Utensils, ArrowRight, ShieldCheck, 
-  Settings, CheckCircle2, LayoutDashboard, List, Wallet, Award, CreditCard, Smartphone, ZoomIn
+  Settings, CheckCircle2, LayoutDashboard, List, Wallet, Award, CreditCard, Smartphone, ZoomIn, ChevronDown
 } from 'lucide-react';
 
 // ============================================================================
-// BULLETPROOF GLOBAL WHATSAPP NUMBER (PREVENTS "UNDEFINED" WHATSAPP ERRORS)
+// GLOBAL CSS FOR 3D ANIMATIONS & STYLISH TEXT
+// ============================================================================
+const global3DCss = `
+  .text-3d-title {
+    color: #ef4444;
+    text-shadow: 1px 1px 0px #991b1b, 2px 2px 0px #7f1d1d, 3px 3px 4px rgba(0,0,0,0.4);
+    letter-spacing: 0.05em;
+  }
+  
+  .animate-float {
+    animation: float 6s ease-in-out infinite;
+  }
+  
+  .animate-float-delayed {
+    animation: float 6s ease-in-out 3s infinite;
+  }
+  
+  @keyframes float {
+    0% { transform: translateY(0px) rotate(0deg); }
+    50% { transform: translateY(-15px) rotate(1.5deg); }
+    100% { transform: translateY(0px) rotate(0deg); }
+  }
+  
+  .card-3d-hover {
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    transform-style: preserve-3d;
+  }
+  
+  .card-3d-hover:hover {
+    transform: translateY(-10px) scale(1.02);
+    box-shadow: 0 25px 40px -15px rgba(0, 0, 0, 0.2), 0 0 20px rgba(220, 38, 38, 0.05);
+  }
+  
+  .btn-3d {
+    transition: all 0.2s ease;
+    box-shadow: 0 6px 0px rgba(0,0,0,0.2);
+    transform: translateY(0);
+  }
+  
+  .btn-3d:active {
+    transform: translateY(6px);
+    box-shadow: 0 0px 0px rgba(0,0,0,0.2);
+  }
+`;
+
+// ============================================================================
+// BULLETPROOF GLOBAL WHATSAPP NUMBER
 // ============================================================================
 const GLOBAL_WHATSAPP_NUMBER = "923004506277"; 
 
 // ============================================================================
-// LOGO FILE PATH FOR PUBLIC OUTLET SERVING
-// ============================================================================
-const APP_LOGO = "/image_3de6a0.png";
-
-// ============================================================================
-// PREMIUM SIGNBOARD LOGO DESIGN (CSS VECTOR REPLICATING THE CIRCULAR LOGO)
+// CLEAN IMAGE LOGO COMPONENT
 // ============================================================================
 const LogoComponent = ({ size = "medium" }) => {
-  const sizeClasses = size === "small" ? "w-12 h-12 text-[7px]" : size === "large" ? "w-72 h-72 text-sm md:w-80 md:h-80" : "w-16 h-16 text-[9px]";
-  const hatSize = size === "small" ? "w-6 h-6" : size === "large" ? "w-32 h-32 md:w-36 md:h-36" : "w-10 h-10";
-  const textPathIdTop = `textPathTop-${size}`;
-  const textPathIdBottom = `textPathBottom-${size}`;
+  const sizeClasses = size === "small" ? "w-14 h-14" : size === "large" ? "w-72 h-72 md:w-80 md:h-80" : "w-16 h-16";
   
   return (
-    <div className={`${sizeClasses} rounded-full bg-[#18181b] border-4 border-[#e4e4e7] flex items-center justify-center relative shadow-2xl overflow-hidden select-none shrink-0 transition-transform duration-300 hover:scale-105 active:scale-95`}>
-      {/* Real image of your signboard loaded from public folder */}
+    <div className={`${sizeClasses} rounded-full border-4 border-zinc-200 flex items-center justify-center shadow-[0_10px_20px_rgba(0,0,0,0.3)] overflow-hidden shrink-0 transition-transform duration-300 hover:scale-105 bg-zinc-900`}>
       <img 
-        src={APP_LOGO} 
-        alt="Little Chef Logo" 
-        className="absolute inset-0 w-full h-full object-cover rounded-full z-10"
+        src="/logo.jpg" 
+        alt="Little Chef" 
+        className="w-full h-full object-cover"
         onError={(e) => {
-          // If the file is not yet deployed, fallback gracefully to our gorgeously rendered SVG signboard
-          e.target.style.display = 'none';
+          e.target.onerror = null;
+          e.target.src = "https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=800&q=80";
         }}
       />
-
-      {/* GORGEOUSELY RENDERED STATIC SIGNBOARD SVG (Always displays like a real high-res flat image logo) */}
-      <svg className="w-full h-full" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
-        {/* Dark Textured Outer Rim */}
-        <circle cx="50" cy="50" r="48" fill="#1e1b18" stroke="#d4af37" strokeWidth="1" />
-        
-        {/* Red Inner Border */}
-        <circle cx="50" cy="50" r="41" stroke="#e11d48" strokeWidth="2.5" />
-        
-        {/* Cream Inner Background */}
-        <circle cx="50" cy="50" r="38" fill="#fdfaf2" />
-        
-        {/* Gold Accent Ring */}
-        <circle cx="50" cy="50" r="31" stroke="#d4af37" strokeWidth="0.5" strokeDasharray="2 2" />
-        
-        {/* Curved Text Path Top */}
-        <path id={textPathIdTop} d="M 22 50 A 28 28 0 0 1 78 50" fill="none" />
-        {/* Curved Text Path Bottom */}
-        <path id={textPathIdBottom} d="M 78 50 A 28 28 0 0 1 22 50" fill="none" />
-        
-        {/* Little Chef Text on top */}
-        <text className="font-sans font-black uppercase" fill="#1e1b18" fontSize="8.5" letterSpacing="1">
-          <textPath href={`#${textPathIdTop}`} startOffset="50%" textAnchor="middle">Little Chef</textPath>
-        </text>
-        
-        {/* Karim Park Lahore at bottom */}
-        <text className="font-sans font-bold uppercase" fill="#e11d48" fontSize="5.5" letterSpacing="0.8">
-          <textPath href={`#${textPathIdBottom}`} startOffset="50%" textAnchor="middle">Karim Park Lahore</textPath>
-        </text>
-        
-        {/* Center Graphic: Red Chef Hat with Elegant outlines */}
-        <g transform="translate(37, 34) scale(1.1)">
-          {/* Chef Hat puffs */}
-          <path d="M12 12c1.5 0 2.5-1 2.5-2.5S13.5 7 12 7s-2.5 1-2.5 2.5S10.5 12 12 12z" fill="#e11d48" />
-          <circle cx="9" cy="9.5" r="2.5" fill="#e11d48" />
-          <circle cx="15" cy="9.5" r="2.5" fill="#e11d48" />
-          {/* Chef Hat base contour */}
-          <path d="M6 18c0-3.5 1-4 3-4s2-2 3-2 2 2 3 2 3 .5 3 4H6z" fill="#e11d48" />
-          {/* Hat bottom band in charcoal */}
-          <path d="M7.5 16.5h9v1.5h-9z" fill="#1e1b18" />
-        </g>
-        
-        {/* Little tiny gold stars on left and right sides */}
-        <circle cx="18" cy="50" r="1.5" fill="#d4af37" />
-        <circle cx="82" cy="50" r="1.5" fill="#d4af37" />
-      </svg>
     </div>
   );
 };
@@ -116,7 +107,8 @@ const BUSINESS_INFO = {
   timing: "11:00 AM to 4:00 AM",
   discount: "10% Discount For Schools, Colleges & Universities",
   facebook: "https://www.facebook.com/share/1J8iY8cscz/",
-  instagram: "https://www.instagram.com/littlechefpk"
+  instagram: "https://www.instagram.com/littlechefpk",
+  mapsLink: "https://maps.app.goo.gl/dWMiY2M8Qnn1nydf8?g_st=awb"
 };
 
 const BRANCHES = [
@@ -124,9 +116,9 @@ const BRANCHES = [
     id: "karim_park",
     name: "Karim Park (Main Branch)",
     address: "Near Lala Dahi Bhallay, Karim Park, Lahore",
-    mapsLink: "https://maps.app.goo.gl/sHecj3re5wd2Zqso7?g_st=awb",
+    mapsLink: "https://maps.app.goo.gl/dWMiY2M8Qnn1nydf8?g_st=awb",
     whatsapp: "0300-4506277",
-    rawWhatsapp: "923004506277", 
+    rawWhatsapp: "923004506277",
     contacts: [
       { name: "Wahab Saeed", phone: "0302-4506777", raw: "03024506777" },
       { name: "M. Salman", phone: "0300-4506277", raw: "03004506277" }
@@ -141,6 +133,8 @@ const BRANCHES = [
     name: "Islampura Branch",
     address: "Abdali Road, Islampura, Lahore",
     mapsLink: "https://maps.app.goo.gl/QRC2AxiwvEbJWA1bA",
+    whatsapp: "0307-4082396",
+    rawWhatsapp: "923074082396",
     contacts: [
       { name: "Local Sim Helpline", phone: "0307-4082396", raw: "03074082396" }
     ]
@@ -150,6 +144,8 @@ const BRANCHES = [
     name: "Shad Bagh Branch",
     address: "Shad Bagh, Lahore",
     mapsLink: "https://maps.app.goo.gl/ygNUepNST8ZxWAuZ7",
+    whatsapp: "0304-4072498",
+    rawWhatsapp: "923044072498",
     contacts: [
       { name: "Local Sim Helpline", phone: "0304-4072498", raw: "03044072498" }
     ]
@@ -168,140 +164,32 @@ const BRANCHES = [
 // ============================================================================
 const INITIAL_MENU = [
   // --- PIZZAS ---
-  { 
-    id: "pizza_tikka", 
-    name: "Chicken Tikka Pizza", 
-    category: "Pizzas", 
-    image: "https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=600&q=80",
-    variants: [{ name: 'Small 7"', price: 500 }, { name: 'Medium 10"', price: 950 }, { name: 'Large 13"', price: 1500 }] 
-  },
-  { 
-    id: "pizza_fajita", 
-    name: "Chicken Fajita Pizza", 
-    category: "Pizzas", 
-    image: "https://images.unsplash.com/photo-1590947132387-155cc02f3212?auto=format&fit=crop&w=600&q=80",
-    variants: [{ name: 'Small 7"', price: 500 }, { name: 'Medium 10"', price: 950 }, { name: 'Large 13"', price: 1500 }] 
-  },
-  { 
-    id: "pizza_bbq", 
-    name: "Bar B.Q Pizza", 
-    category: "Pizzas", 
-    image: "https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=600&q=80",
-    variants: [{ name: 'Small 7"', price: 500 }, { name: 'Medium 10"', price: 950 }, { name: 'Large 13"', price: 1500 }] 
-  },
-  { 
-    id: "pizza_hot_spicy", 
-    name: "Hot & Spicy Pizza", 
-    category: "Pizzas", 
-    image: "https://images.unsplash.com/photo-1574071318508-1cdbab80d002?auto=format&fit=crop&w=600&q=80",
-    variants: [{ name: 'Small 7"', price: 500 }, { name: 'Medium 10"', price: 950 }, { name: 'Large 13"', price: 1500 }] 
-  },
-  { 
-    id: "pizza_achari", 
-    name: "Chicken Achari Pizza", 
-    category: "Pizzas", 
-    image: "https://images.unsplash.com/photo-1604068549290-dea0e4a305ca?auto=format&fit=crop&w=600&q=80",
-    variants: [{ name: 'Small 7"', price: 500 }, { name: 'Medium 10"', price: 950 }, { name: 'Large 13"', price: 1500 }] 
-  },
-  { 
-    id: "pizza_veg", 
-    name: "Vegetable Pizza", 
-    category: "Pizzas", 
-    image: "https://images.unsplash.com/photo-1571066811602-71683a3f680d?auto=format&fit=crop&w=600&q=80",
-    variants: [{ name: 'Small 7"', price: 500 }, { name: 'Medium 10"', price: 950 }, { name: 'Large 13"', price: 1500 }] 
-  },
+  { id: "pizza_tikka", name: "Chicken Tikka Pizza", category: "Pizzas", image: "https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=600&q=80", variants: [{ name: 'Small 7"', price: 500 }, { name: 'Medium 10"', price: 950 }, { name: 'Large 13"', price: 1500 }] },
+  { id: "pizza_fajita", name: "Chicken Fajita Pizza", category: "Pizzas", image: "https://images.unsplash.com/photo-1590947132387-155cc02f3212?auto=format&fit=crop&w=600&q=80", variants: [{ name: 'Small 7"', price: 500 }, { name: 'Medium 10"', price: 950 }, { name: 'Large 13"', price: 1500 }] },
+  { id: "pizza_bbq", name: "Bar B.Q Pizza", category: "Pizzas", image: "https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=600&q=80", variants: [{ name: 'Small 7"', price: 500 }, { name: 'Medium 10"', price: 950 }, { name: 'Large 13"', price: 1500 }] },
+  { id: "pizza_hot_spicy", name: "Hot & Spicy Pizza", category: "Pizzas", image: "https://images.unsplash.com/photo-1574071318508-1cdbab80d002?auto=format&fit=crop&w=600&q=80", variants: [{ name: 'Small 7"', price: 500 }, { name: 'Medium 10"', price: 950 }, { name: 'Large 13"', price: 1500 }] },
+  { id: "pizza_achari", name: "Chicken Achari Pizza", category: "Pizzas", image: "https://images.unsplash.com/photo-1604068549290-dea0e4a305ca?auto=format&fit=crop&w=600&q=80", variants: [{ name: 'Small 7"', price: 500 }, { name: 'Medium 10"', price: 950 }, { name: 'Large 13"', price: 1500 }] },
+  { id: "pizza_veg", name: "Vegetable Pizza", category: "Pizzas", image: "https://images.unsplash.com/photo-1571066811602-71683a3f680d?auto=format&fit=crop&w=600&q=80", variants: [{ name: 'Small 7"', price: 500 }, { name: 'Medium 10"', price: 950 }, { name: 'Large 13"', price: 1500 }] },
 
   // --- LITTLE CHEF SPECIAL ---
-  { 
-    id: "special_malai", 
-    name: "Malai Boti Pizza", 
-    category: "Little Chef Special", 
-    image: "https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=600&q=80",
-    variants: [{ name: 'Small 7"', price: 600 }, { name: 'Medium 10"', price: 1200 }, { name: 'Large 13"', price: 1700 }] 
-  },
-  { 
-    id: "special_crown", 
-    name: "Crown Crust Pizza", 
-    category: "Little Chef Special", 
-    image: "https://images.unsplash.com/photo-1590947132387-155cc02f3212?auto=format&fit=crop&w=600&q=80",
-    variants: [{ name: 'Small 7"', price: 600 }, { name: 'Medium 10"', price: 1200 }, { name: 'Large 13"', price: 1700 }] 
-  },
+  { id: "special_malai", name: "Malai Boti Pizza", category: "Little Chef Special", image: "https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=600&q=80", variants: [{ name: 'Small 7"', price: 600 }, { name: 'Medium 10"', price: 1200 }, { name: 'Large 13"', price: 1700 }] },
+  { id: "special_crown", name: "Crown Crust Pizza", category: "Little Chef Special", image: "https://images.unsplash.com/photo-1590947132387-155cc02f3212?auto=format&fit=crop&w=600&q=80", variants: [{ name: 'Small 7"', price: 600 }, { name: 'Medium 10"', price: 1200 }, { name: 'Large 13"', price: 1700 }] },
 
   // --- BURGERS ---
-  { 
-    id: "burger_zinger", 
-    name: "Zinger Burger", 
-    category: "Burgers", 
-    image: "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=600&q=80",
-    price: 320 
-  },
-  { 
-    id: "burger_rocket", 
-    name: "Rocket Burger", 
-    category: "Burgers", 
-    image: "https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=600&q=80",
-    price: 350 
-  },
-  { 
-    id: "burger_grill", 
-    name: "Grill Burger", 
-    category: "Burgers", 
-    image: "https://images.unsplash.com/photo-1586190848861-99aa4a171e90?auto=format&fit=crop&w=600&q=80",
-    price: 350 
-  },
+  { id: "burger_zinger", name: "Zinger Burger", category: "Burgers", image: "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=600&q=80", price: 320 },
+  { id: "burger_rocket", name: "Rocket Burger", category: "Burgers", image: "https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=600&q=80", price: 350 },
+  { id: "burger_grill", name: "Grill Burger", category: "Burgers", image: "https://images.unsplash.com/photo-1586190848861-99aa4a171e90?auto=format&fit=crop&w=600&q=80", price: 350 },
 
   // --- BAR-B-Q ---
-  { 
-    id: "bbq_1", 
-    name: "Nablets", 
-    category: "Bar-B-Q", 
-    image: "https://images.unsplash.com/photo-1567620832903-9fc6debc209f?auto=format&fit=crop&w=600&q=80",
-    variants: [{ name: 'Regular', price: 280 }, { name: 'Quarter', price: 430 }, { name: 'Half', price: 850 }, { name: 'Full (kg)', price: 1700 }] 
-  },
-  { 
-    id: "bbq_2", 
-    name: "Chicken Tikka", 
-    category: "Bar-B-Q", 
-    image: "https://images.unsplash.com/photo-1599487488170-d11ec9c172f0?auto=format&fit=crop&w=600&q=80",
-    variants: [{ name: 'Regular', price: 250 }, { name: 'Quarter', price: 380 }, { name: 'Half', price: 750 }, { name: 'Full (kg)', price: 1500 }] 
-  },
-  { 
-    id: "bbq_3", 
-    name: "Malai Boti", 
-    category: "Bar-B-Q", 
-    image: "https://images.unsplash.com/photo-1628294895950-9805252327bc?auto=format&fit=crop&w=600&q=80",
-    variants: [{ name: 'Regular', price: 300 }, { name: 'Quarter', price: 450 }, { name: 'Half', price: 900 }, { name: 'Full (kg)', price: 1800 }] 
-  },
-  { 
-    id: "bbq_4", 
-    name: "Kastoori Boti", 
-    category: "Bar-B-Q", 
-    image: "https://images.unsplash.com/photo-1633945274405-b6c8069047b0?auto=format&fit=crop&w=600&q=80",
-    variants: [{ name: 'Regular', price: 310 }, { name: 'Quarter', price: 480 }, { name: 'Half', price: 900 }, { name: 'Full (kg)', price: 1900 }] 
-  },
+  { id: "bbq_1", name: "Nablets", category: "Bar-B-Q", image: "https://images.unsplash.com/photo-1567620832903-9fc6debc209f?auto=format&fit=crop&w=600&q=80", variants: [{ name: 'Regular', price: 280 }, { name: 'Quarter', price: 430 }, { name: 'Half', price: 850 }, { name: 'Full (kg)', price: 1700 }] },
+  { id: "bbq_2", name: "Chicken Tikka", category: "Bar-B-Q", image: "https://images.unsplash.com/photo-1599487488170-d11ec9c172f0?auto=format&fit=crop&w=600&q=80", variants: [{ name: 'Regular', price: 250 }, { name: 'Quarter', price: 380 }, { name: 'Half', price: 750 }, { name: 'Full (kg)', price: 1500 }] },
+  { id: "bbq_3", name: "Malai Boti", category: "Bar-B-Q", image: "https://images.unsplash.com/photo-1628294895950-9805252327bc?auto=format&fit=crop&w=600&q=80", variants: [{ name: 'Regular', price: 300 }, { name: 'Quarter', price: 450 }, { name: 'Half', price: 900 }, { name: 'Full (kg)', price: 1800 }] },
+  { id: "bbq_4", name: "Kastoori Boti", category: "Bar-B-Q", image: "https://images.unsplash.com/photo-1633945274405-b6c8069047b0?auto=format&fit=crop&w=600&q=80", variants: [{ name: 'Regular', price: 310 }, { name: 'Quarter', price: 480 }, { name: 'Half', price: 900 }, { name: 'Full (kg)', price: 1900 }] },
 
   // --- KABAB ---
-  { 
-    id: "kabab_1", 
-    name: "Chicken Kabab", 
-    category: "Kabab", 
-    image: "https://images.unsplash.com/photo-1603360946369-dc9bb6258143?auto=format&fit=crop&w=600&q=80",
-    variants: [{ name: 'Regular', price: 120 }, { name: 'Half', price: 800 }, { name: 'Full (kg)', price: 1600 }] 
-  },
-  { 
-    id: "kabab_3", 
-    name: "Reshmi Kabab", 
-    category: "Kabab", 
-    image: "https://images.unsplash.com/photo-1599487488170-d11ec9c172f0?auto=format&fit=crop&w=600&q=80",
-    variants: [{ name: 'Regular', price: 130 }, { name: 'Half', price: 850 }, { name: 'Full (kg)', price: 1700 }] 
-  },
-  { 
-    id: "kabab_4", 
-    name: "Gola Kabab", 
-    category: "Kabab", 
-    image: "https://images.unsplash.com/photo-1532636875304-0c8fe119ff91?auto=format&fit=crop&w=600&q=80",
-    variants: [{ name: 'Regular', price: 130 }, { name: 'Half', price: 850 }, { name: 'Full (kg)', price: 1700 }] 
-  },
+  { id: "kabab_1", name: "Chicken Kabab", category: "Kabab", image: "https://images.unsplash.com/photo-1603360946369-dc9bb6258143?auto=format&fit=crop&w=600&q=80", variants: [{ name: 'Regular', price: 120 }, { name: 'Half', price: 800 }, { name: 'Full (kg)', price: 1600 }] },
+  { id: "kabab_3", name: "Reshmi Kabab", category: "Kabab", image: "https://images.unsplash.com/photo-1599487488170-d11ec9c172f0?auto=format&fit=crop&w=600&q=80", variants: [{ name: 'Regular', price: 130 }, { name: 'Half', price: 850 }, { name: 'Full (kg)', price: 1700 }] },
+  { id: "kabab_4", name: "Gola Kabab", category: "Kabab", image: "https://images.unsplash.com/photo-1532636875304-0c8fe119ff91?auto=format&fit=crop&w=600&q=80", variants: [{ name: 'Regular', price: 130 }, { name: 'Half', price: 850 }, { name: 'Full (kg)', price: 1700 }] },
 
   // --- CHICKEN PIECE ---
   { id: "cpiece_1", name: "Chicken Chest Piece", category: "Chicken Piece", image: "https://images.unsplash.com/photo-1527477396000-e27163b481c2?auto=format&fit=crop&w=600&q=80", price: 480 },
@@ -341,7 +229,7 @@ export default function App() {
   const [menuItems] = useState(INITIAL_MENU);
 
   useEffect(() => {
-    document.title = `${BRANCHES[0].name} | ${BUSINESS_INFO.tagline}`;
+    document.title = `${BUSINESS_INFO.name} | ${BUSINESS_INFO.tagline}`;
   }, []);
 
   const addToCart = (item, variant = null) => {
@@ -372,9 +260,7 @@ export default function App() {
   };
 
   const removeFromCart = (cartId) => {
-    setCart(prev => prev.filter(item => {
-      return item.cartId !== cartId;
-    }));
+    setCart(prev => prev.filter(item => item.cartId !== cartId));
   };
 
   const cartTotal = cart.reduce((sum, item) => sum + (item.activePrice * item.qty), 0);
@@ -387,44 +273,50 @@ export default function App() {
 
   return (
     <div className="min-h-screen bg-zinc-50 font-sans text-zinc-900 selection:bg-red-500 selection:text-white">
+      {/* 3D Global CSS Injected Here */}
+      <style>{global3DCss}</style>
+
       {/* HEADER */}
-      <header className="sticky top-0 z-50 bg-white/95 backdrop-blur-md shadow-sm border-b border-zinc-100">
+      <header className="sticky top-0 z-50 bg-white/95 backdrop-blur-md shadow-md border-b border-zinc-200">
         <div className="container mx-auto px-4 h-20 flex items-center justify-between">
-          <div className="flex items-center gap-3 cursor-pointer" onClick={() => navigateTo('home')}>
-            {/* پریمیم خودکار سی ایس ایس لوگو */}
+          <div className="flex items-center gap-3 cursor-pointer group" onClick={() => navigateTo('home')}>
             <LogoComponent size="small" />
-            <div>
-              <h1 className="text-xl font-black tracking-tight text-red-600 uppercase leading-none">Little Chef</h1>
-              <p className="text-[10px] font-semibold text-zinc-500 uppercase tracking-widest">Your Always Favorite</p>
+            <div className="flex flex-col justify-center">
+              <h1 className="text-2xl font-black tracking-widest uppercase leading-none text-3d-title group-hover:scale-105 transition-transform duration-300">
+                Little Chef
+              </h1>
+              <p className="text-[9px] sm:text-[10px] font-black text-amber-500 uppercase tracking-[0.25em] mt-1 drop-shadow-sm">
+                Your Always Favorite
+              </p>
             </div>
           </div>
 
-          <nav className="hidden md:flex items-center gap-8 font-semibold text-sm">
-            <button onClick={() => navigateTo('home')} className={`hover:text-red-600 transition-colors ${currentPage === 'home' ? 'text-red-600' : 'text-zinc-600'}`}>Home</button>
-            <button onClick={() => navigateTo('menu')} className={`hover:text-red-600 transition-colors ${currentPage === 'menu' ? 'text-red-600' : 'text-zinc-600'}`}>Menu</button>
-            <button onClick={() => navigateTo('gallery')} className={`hover:text-red-600 transition-colors ${currentPage === 'gallery' ? 'text-red-600' : 'text-zinc-600'}`}>Interactive Gallery</button>
-            <button onClick={() => navigateTo('branches')} className={`hover:text-red-600 transition-colors ${currentPage === 'branches' ? 'text-red-600' : 'text-zinc-600'}`}>Our Branches</button>
-            <button onClick={() => navigateTo('about')} className={`hover:text-red-600 transition-colors ${currentPage === 'about' ? 'text-red-600' : 'text-zinc-600'}`}>About</button>
+          <nav className="hidden md:flex items-center gap-8 font-bold text-sm uppercase tracking-wide">
+            <button onClick={() => navigateTo('home')} className={`hover:text-red-600 hover:-translate-y-0.5 transition-all ${currentPage === 'home' ? 'text-red-600' : 'text-zinc-600'}`}>Home</button>
+            <button onClick={() => navigateTo('menu')} className={`hover:text-red-600 hover:-translate-y-0.5 transition-all ${currentPage === 'menu' ? 'text-red-600' : 'text-zinc-600'}`}>Menu</button>
+            <button onClick={() => navigateTo('gallery')} className={`hover:text-red-600 hover:-translate-y-0.5 transition-all ${currentPage === 'gallery' ? 'text-red-600' : 'text-zinc-600'}`}>Gallery</button>
+            <button onClick={() => navigateTo('branches')} className={`hover:text-red-600 hover:-translate-y-0.5 transition-all ${currentPage === 'branches' ? 'text-red-600' : 'text-zinc-600'}`}>Branches</button>
+            <button onClick={() => navigateTo('about')} className={`hover:text-red-600 hover:-translate-y-0.5 transition-all ${currentPage === 'about' ? 'text-red-600' : 'text-zinc-600'}`}>About</button>
           </nav>
 
           <div className="flex items-center gap-4">
             <button 
               onClick={() => setIsCallModalOpen(true)}
-              className="hidden lg:flex items-center gap-2 bg-red-50 text-red-700 px-4 py-2 rounded-full font-bold text-sm hover:bg-red-100 transition"
+              className="hidden lg:flex items-center gap-2 bg-red-50 border border-red-200 text-red-700 px-4 py-2 rounded-xl font-black text-sm btn-3d hover:bg-red-100 border-b-4 border-red-300 active:border-b"
             >
-              <Phone size={16} /> Call Local Sim
+              <Phone size={16} /> Call Sim
             </button>
             <a href={`https://wa.me/${GLOBAL_WHATSAPP_NUMBER}`} target="_blank" rel="noreferrer" 
-               className="hidden lg:flex items-center gap-2 bg-green-50 text-green-700 px-4 py-2 rounded-full font-bold text-sm hover:bg-green-100 transition">
-              <MessageSquare size={16} /> WhatsApp Us
+               className="hidden lg:flex items-center gap-2 bg-green-500 border border-green-600 text-white px-4 py-2 rounded-xl font-black text-sm btn-3d hover:bg-green-600 border-b-4 border-green-700 active:border-b">
+              <MessageSquare size={16} /> WhatsApp
             </a>
             <button 
               onClick={() => setIsCartOpen(true)}
-              className="relative p-2 text-zinc-700 hover:text-red-600 transition-colors bg-zinc-100 rounded-full hover:bg-red-50"
+              className="relative p-2 text-zinc-700 hover:text-red-600 btn-3d bg-zinc-100 rounded-full hover:bg-red-50 border border-zinc-200 border-b-4 active:border-b"
             >
-              <ShoppingCart size={22} />
+              <ShoppingCart size={20} />
               {cart.length > 0 && (
-                <span className="absolute -top-1 -right-1 bg-red-600 text-white text-[10px] font-bold w-5 h-5 flex items-center justify-center rounded-full shadow-md border-2 border-white">
+                <span className="absolute -top-1 -right-1 bg-red-600 text-white text-[10px] font-black w-5 h-5 flex items-center justify-center rounded-full shadow-md border-2 border-white">
                   {cart.length}
                 </span>
               )}
@@ -438,26 +330,26 @@ export default function App() {
 
       {/* MOBILE MENU */}
       {isMobileMenuOpen && (
-        <div className="fixed inset-0 z-[60] bg-zinc-900/40 backdrop-blur-sm flex justify-end">
-          <div className="w-[80%] max-w-sm bg-white h-full shadow-2xl flex flex-col animate-in slide-in-from-right-full duration-300">
-            <div className="p-4 border-b border-zinc-100 flex justify-between items-center bg-zinc-50">
-              <span className="font-black text-lg text-red-600">Menu</span>
-              <button onClick={() => setIsMobileMenuOpen(false)} className="p-2 bg-white rounded-full shadow-sm text-zinc-500 hover:text-red-600">
+        <div className="fixed inset-0 z-[60] bg-zinc-900/60 backdrop-blur-sm flex justify-end">
+          <div className="w-[80%] max-w-sm bg-white h-full shadow-[inset_10px_0_20px_rgba(0,0,0,0.1)] flex flex-col animate-in slide-in-from-right-full duration-300">
+            <div className="p-4 border-b border-zinc-100 flex justify-between items-center bg-zinc-50 shadow-sm z-10">
+              <span className="font-black text-xl text-red-600 text-3d-title">Menu</span>
+              <button onClick={() => setIsMobileMenuOpen(false)} className="p-2 bg-white rounded-full shadow-md text-zinc-500 hover:text-red-600 transition-transform hover:rotate-90">
                 <X size={20} />
               </button>
             </div>
-            <div className="p-4 flex flex-col gap-4 font-bold text-lg text-zinc-700">
-              <button onClick={() => navigateTo('home')} className="flex items-center gap-3 p-3 rounded-xl hover:bg-red-50 hover:text-red-600 transition text-left"><Home size={20}/> Home</button>
-              <button onClick={() => navigateTo('menu')} className="flex items-center gap-3 p-3 rounded-xl hover:bg-red-50 hover:text-red-600 transition text-left"><Utensils size={20}/> Full Menu</button>
-              <button onClick={() => navigateTo('gallery')} className="flex items-center gap-3 p-3 rounded-xl hover:bg-red-50 hover:text-red-600 transition text-left"><ImageIcon size={20}/> Interactive Gallery</button>
-              <button onClick={() => navigateTo('branches')} className="flex items-center gap-3 p-3 rounded-xl hover:bg-red-50 hover:text-red-600 transition text-left"><MapPin size={20}/> Our Branches</button>
-              <button onClick={() => navigateTo('about')} className="flex items-center gap-3 p-3 rounded-xl hover:bg-red-50 hover:text-red-600 transition text-left"><Info size={20}/> About Us</button>
-              <button onClick={() => { setIsMobileMenuOpen(false); setIsCallModalOpen(true); }} className="flex items-center gap-3 p-3 rounded-xl hover:bg-red-50 hover:text-red-600 transition text-left text-red-600"><Phone size={20}/> Call Local Sim</button>
+            <div className="p-4 flex flex-col gap-3 font-black text-lg text-zinc-700 overflow-y-auto custom-scrollbar">
+              <button onClick={() => navigateTo('home')} className="flex items-center gap-4 p-4 rounded-2xl bg-zinc-50 border border-zinc-100 shadow-sm hover:shadow-md hover:-translate-y-1 hover:text-red-600 transition-all text-left"><Home size={22}/> Home</button>
+              <button onClick={() => navigateTo('menu')} className="flex items-center gap-4 p-4 rounded-2xl bg-zinc-50 border border-zinc-100 shadow-sm hover:shadow-md hover:-translate-y-1 hover:text-red-600 transition-all text-left"><Utensils size={22}/> Full Menu</button>
+              <button onClick={() => navigateTo('gallery')} className="flex items-center gap-4 p-4 rounded-2xl bg-zinc-50 border border-zinc-100 shadow-sm hover:shadow-md hover:-translate-y-1 hover:text-red-600 transition-all text-left"><ImageIcon size={22}/> Gallery</button>
+              <button onClick={() => navigateTo('branches')} className="flex items-center gap-4 p-4 rounded-2xl bg-zinc-50 border border-zinc-100 shadow-sm hover:shadow-md hover:-translate-y-1 hover:text-red-600 transition-all text-left"><MapPin size={22}/> Branches</button>
+              <button onClick={() => navigateTo('about')} className="flex items-center gap-4 p-4 rounded-2xl bg-zinc-50 border border-zinc-100 shadow-sm hover:shadow-md hover:-translate-y-1 hover:text-red-600 transition-all text-left"><Info size={22}/> About Us</button>
+              <button onClick={() => { setIsMobileMenuOpen(false); setIsCallModalOpen(true); }} className="flex items-center gap-4 p-4 rounded-2xl bg-red-50 border border-red-100 shadow-sm hover:shadow-md hover:-translate-y-1 text-red-600 transition-all text-left"><Phone size={22}/> Call Local Sim</button>
             </div>
-            <div className="mt-auto p-6 bg-zinc-50 border-t border-zinc-100">
-              <p className="text-sm text-zinc-500 font-semibold mb-3 text-center">Need help? Contact us</p>
-              <a href={`https://wa.me/${GLOBAL_WHATSAPP_NUMBER}`} className="flex items-center justify-center gap-2 bg-green-500 text-white p-3 rounded-xl font-bold shadow-md shadow-green-200">
-                <MessageSquare size={20} /> WhatsApp Us
+            <div className="mt-auto p-6 bg-zinc-100 border-t border-zinc-200">
+              <p className="text-xs text-zinc-500 font-black uppercase mb-3 text-center tracking-widest">Need help? Contact us</p>
+              <a href={`https://wa.me/${GLOBAL_WHATSAPP_NUMBER}`} className="flex items-center justify-center gap-2 bg-[#25D366] text-white p-4 rounded-2xl font-black btn-3d border-b-4 border-[#128C7E] active:border-b text-lg tracking-wide">
+                <MessageSquare size={22} /> WhatsApp Us
               </a>
             </div>
           </div>
@@ -471,127 +363,129 @@ export default function App() {
         {currentPage === 'gallery' && <GalleryPage menuItems={menuItems} addToCart={addToCart} onZoomImage={setZoomedImage} />}
         {currentPage === 'branches' && <BranchesPage />}
         {currentPage === 'about' && <AboutPage />}
-        {currentPage === 'admin' && <AdminPage menuItems={menuItems} />}
       </main>
 
       {/* FOOTER */}
-      <footer className="bg-zinc-950 text-zinc-300 pt-16 pb-8 border-t-[6px] border-red-600">
-        <div className="container mx-auto px-4 grid grid-cols-1 md:grid-cols-4 gap-10">
-          <div>
-            <div className="flex items-center gap-2 mb-6">
+      <footer className="bg-zinc-950 text-zinc-300 pt-16 pb-8 border-t-[8px] border-red-600 relative overflow-hidden">
+        {/* Subtle 3D background shapes in footer */}
+        <div className="absolute top-0 right-0 w-64 h-64 bg-red-600/5 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2"></div>
+        <div className="absolute bottom-0 left-0 w-64 h-64 bg-yellow-500/5 rounded-full blur-3xl translate-y-1/2 -translate-x-1/2"></div>
+        
+        <div className="container mx-auto px-4 grid grid-cols-1 md:grid-cols-4 gap-10 relative z-10">
+          <div className="card-3d-hover bg-zinc-900/50 p-6 rounded-3xl border border-zinc-800">
+            <div className="flex items-center gap-3 mb-6">
               <LogoComponent size="small" />
               <div>
-                <h2 className="text-xl font-black text-white uppercase leading-none">Little Chef</h2>
-                <p className="text-[10px] font-bold text-red-500 uppercase tracking-widest">Your Always Favorite</p>
+                <h2 className="text-xl font-black text-white uppercase leading-none drop-shadow-lg">Little Chef</h2>
+                <p className="text-[10px] font-bold text-amber-500 uppercase tracking-widest mt-1">Your Always Favorite</p>
               </div>
             </div>
-            <p className="text-sm text-zinc-400 mb-6 leading-relaxed">
+            <p className="text-sm text-zinc-400 mb-6 leading-relaxed font-medium">
               Premium fresh and authentic Desi cuisine, Balochi Sajji, BBQ, and Tawa items delivered fresh to your doorstep in Lahore.
             </p>
             <div className="flex gap-4">
-              <a href={BUSINESS_INFO.facebook} target="_blank" rel="noreferrer" className="w-10 h-10 rounded-full bg-zinc-800 flex items-center justify-center hover:bg-blue-600 hover:text-white transition-colors">
+              <a href={BUSINESS_INFO.facebook} target="_blank" rel="noreferrer" className="w-12 h-12 rounded-2xl bg-zinc-800 flex items-center justify-center hover:bg-blue-600 hover:text-white transition-all duration-300 hover:-translate-y-1 hover:shadow-lg shadow-black">
                 <FacebookIcon />
               </a>
-              <a href={BUSINESS_INFO.instagram} target="_blank" rel="noreferrer" className="w-10 h-10 rounded-full bg-zinc-800 flex items-center justify-center hover:bg-pink-600 hover:text-white transition-colors">
+              <a href={BUSINESS_INFO.instagram} target="_blank" rel="noreferrer" className="w-12 h-12 rounded-2xl bg-zinc-800 flex items-center justify-center hover:bg-pink-600 hover:text-white transition-all duration-300 hover:-translate-y-1 hover:shadow-lg shadow-black">
                 <InstagramIcon />
+              </a>
+              <a href={BUSINESS_INFO.mapsLink} target="_blank" rel="noreferrer" className="w-12 h-12 rounded-2xl bg-zinc-800 flex items-center justify-center hover:bg-green-600 hover:text-white transition-all duration-300 hover:-translate-y-1 hover:shadow-lg shadow-black">
+                <MapPin size={22} />
               </a>
             </div>
           </div>
           
-          <div>
-            <h3 className="text-white font-bold text-lg mb-6 flex items-center gap-2"><Navigation size={18} className="text-red-500"/> Quick Links</h3>
-            <ul className="space-y-3 text-sm font-medium">
-              <li><button onClick={() => navigateTo('home')} className="hover:text-red-500 transition">Home</button></li>
-              <li><button onClick={() => navigateTo('menu')} className="hover:text-red-500 transition">Order Online</button></li>
-              <li><button onClick={() => navigateTo('gallery')} className="hover:text-red-500 transition">Interactive Gallery</button></li>
-              <li><button onClick={() => navigateTo('branches')} className="hover:text-red-500 transition">Our Branches</button></li>
-              <li><button onClick={() => navigateTo('about')} className="hover:text-red-500 transition">About Us</button></li>
+          <div className="p-4">
+            <h3 className="text-white font-black text-lg mb-6 flex items-center gap-2 uppercase tracking-wide"><Navigation size={18} className="text-red-500"/> Quick Links</h3>
+            <ul className="space-y-4 text-sm font-bold">
+              <li><button onClick={() => navigateTo('home')} className="hover:text-red-500 hover:translate-x-1 transition-all">Home</button></li>
+              <li><button onClick={() => navigateTo('menu')} className="hover:text-red-500 hover:translate-x-1 transition-all">Order Online</button></li>
+              <li><button onClick={() => navigateTo('gallery')} className="hover:text-red-500 hover:translate-x-1 transition-all">Food Gallery</button></li>
+              <li><button onClick={() => navigateTo('branches')} className="hover:text-red-500 hover:translate-x-1 transition-all">Our Branches</button></li>
+              <li><button onClick={() => navigateTo('about')} className="hover:text-red-500 hover:translate-x-1 transition-all">About Us</button></li>
             </ul>
           </div>
 
-          <div>
-            <h3 className="text-white font-bold text-lg mb-6 flex items-center gap-2"><MapPin size={18} className="text-red-500"/> Karim Park (Main)</h3>
-            <ul className="space-y-4 text-sm">
-              <li className="flex items-start gap-3">
-                <MapPin size={18} className="text-red-500 shrink-0 mt-0.5" />
-                <span className="leading-tight">{BRANCHES[0].address}</span>
+          <div className="p-4">
+            <h3 className="text-white font-black text-lg mb-6 flex items-center gap-2 uppercase tracking-wide"><MapPin size={18} className="text-red-500"/> Karim Park (Main)</h3>
+            <ul className="space-y-5 text-sm">
+              <li className="flex items-start gap-3 group">
+                <div className="p-2 bg-zinc-900 rounded-lg group-hover:bg-red-600 transition-colors"><MapPin size={16} className="text-red-500 group-hover:text-white transition-colors" /></div>
+                <span className="leading-tight font-medium mt-1">{BRANCHES[0].address}</span>
               </li>
-              <li className="flex flex-col gap-2 pl-7">
-                <span className="text-xs text-zinc-400 font-bold block mb-1">Local Sim Calls:</span>
+              <li className="flex flex-col gap-3">
+                <span className="text-xs text-zinc-500 font-black block uppercase tracking-widest border-b border-zinc-800 pb-2">Local Sim Calls:</span>
                 {BRANCHES[0].contacts.map((contact, i) => (
-                  <a key={i} href={`tel:${contact.raw}`} className="flex items-center gap-2 text-zinc-300 hover:text-red-500 transition">
-                    <Smartphone size={14} className="text-red-500 shrink-0" />
-                    <span><strong>{contact.name}:</strong> {contact.phone}</span>
+                  <a key={i} href={`tel:${contact.raw}`} className="flex items-center gap-3 text-zinc-300 hover:text-white group">
+                    <div className="p-1.5 bg-zinc-900 rounded-md group-hover:bg-red-600 transition-colors"><Smartphone size={14} className="text-red-500 group-hover:text-white transition-colors" /></div>
+                    <span className="font-semibold">{contact.name}: <span className="font-black tracking-wider ml-1">{contact.phone}</span></span>
                   </a>
                 ))}
               </li>
-              <li className="flex items-center gap-3">
-                <MessageSquare size={18} className="text-green-500 shrink-0" />
-                <a href={`https://wa.me/${GLOBAL_WHATSAPP_NUMBER}`} target="_blank" rel="noreferrer" className="font-semibold hover:underline">
-                  WhatsApp: {BRANCHES[0].whatsapp}
+              <li className="flex items-center gap-3 pt-2">
+                <div className="p-2 bg-green-900/30 rounded-lg"><MessageSquare size={16} className="text-green-500" /></div>
+                <a href={`https://wa.me/${GLOBAL_WHATSAPP_NUMBER}`} target="_blank" rel="noreferrer" className="font-black text-lg tracking-wide hover:text-green-400 transition-colors">
+                  {BRANCHES[0].whatsapp}
                 </a>
-              </li>
-              <li className="flex items-start gap-3">
-                <Clock size={18} className="text-yellow-500 shrink-0 mt-0.5" />
-                <div>
-                  <span className="block font-semibold">Timing: {BUSINESS_INFO.timing}</span>
-                  <span className="block text-xs text-yellow-500 mt-1">{BUSINESS_INFO.discount}</span>
-                </div>
               </li>
             </ul>
           </div>
 
-          <div>
-            <h3 className="text-white font-bold text-lg mb-6"><Wallet size={18} className="inline text-red-500 mr-2" /> Bank Transfers</h3>
-            <div className="bg-zinc-900 border border-zinc-800 p-4 rounded-xl space-y-3">
-              <div className="text-xs text-zinc-400 font-semibold mb-1">EasyPaisa & JazzCash Accounts:</div>
+          <div className="p-4">
+            <h3 className="text-white font-black text-lg mb-6 flex items-center gap-2 uppercase tracking-wide"><Wallet size={18} className="text-red-500" /> Bank Transfers</h3>
+            <div className="bg-zinc-900 border border-zinc-800 p-5 rounded-2xl space-y-4 shadow-inner">
+              <div className="text-xs text-zinc-500 font-black uppercase tracking-widest border-b border-zinc-800 pb-2">EasyPaisa & JazzCash:</div>
               {BRANCHES[0].payments.map((p, i) => (
-                <div key={i} className="flex justify-between items-center text-xs border-b border-zinc-800 pb-2 last:border-0 last:pb-0">
-                  <div>
-                    <span className="font-bold text-white block">{p.provider}</span>
-                    <span className="text-[10px] text-zinc-400">{p.name}</span>
+                <div key={i} className="flex flex-col gap-1 border-b border-zinc-800/50 pb-3 last:border-0 last:pb-0">
+                  <div className="flex justify-between items-end">
+                    <span className="font-black text-white">{p.provider}</span>
+                    <span className="font-black text-red-500 text-sm tracking-wider select-all bg-red-500/10 px-2 py-0.5 rounded">{p.number}</span>
                   </div>
-                  <span className="font-black text-red-500 select-all">{p.number}</span>
+                  <span className="text-[10px] text-zinc-400 font-bold uppercase">{p.name}</span>
                 </div>
               ))}
             </div>
           </div>
         </div>
 
-        <div className="container mx-auto px-4 mt-12 pt-8 border-t border-zinc-800 flex flex-col md:flex-row items-center justify-between text-xs text-zinc-500 font-medium">
+        <div className="container mx-auto px-4 mt-16 pt-8 border-t border-zinc-800/80 flex flex-col md:flex-row items-center justify-between text-xs text-zinc-500 font-bold tracking-wide">
           <p>&copy; {new Date().getFullYear()} {BUSINESS_INFO.fullName}. All rights reserved.</p>
-          <button onClick={() => navigateTo('admin')} className="mt-4 md:mt-0 opacity-50 hover:opacity-100 flex items-center gap-1"><Settings size={12}/> Admin Panel</button>
+          <div className="mt-4 md:mt-0 flex gap-4">
+             <span className="hover:text-white transition-colors cursor-pointer">Privacy Policy</span>
+             <span className="hover:text-white transition-colors cursor-pointer">Terms of Service</span>
+          </div>
         </div>
       </footer>
 
       {/* CALL MODAL */}
       {isCallModalOpen && (
-        <div className="fixed inset-0 z-[110] flex items-center justify-center p-4 animate-fade-in">
-          <div className="absolute inset-0 bg-zinc-900/60 backdrop-blur-sm" onClick={() => setIsCallModalOpen(false)}></div>
-          <div className="bg-white rounded-3xl p-6 max-w-sm w-full relative z-10 shadow-2xl text-center">
-            <button onClick={() => setIsCallModalOpen(false)} className="absolute top-4 right-4 text-zinc-400 hover:text-red-500 p-1 rounded-full hover:bg-zinc-100 transition">
+        <div className="fixed inset-0 z-[110] flex items-center justify-center p-4">
+          <div className="absolute inset-0 bg-zinc-950/80 backdrop-blur-md transition-opacity animate-in fade-in" onClick={() => setIsCallModalOpen(false)}></div>
+          <div className="bg-white rounded-[2rem] p-8 max-w-sm w-full relative z-10 shadow-2xl shadow-red-900/20 animate-in zoom-in-95 duration-200">
+            <button onClick={() => setIsCallModalOpen(false)} className="absolute top-5 right-5 text-zinc-400 hover:text-red-500 bg-zinc-100 p-2 rounded-full hover:bg-red-50 transition-colors">
               <X size={20}/>
             </button>
-            <div className="w-12 h-12 bg-red-100 rounded-full flex items-center justify-center text-red-600 mx-auto mb-4">
-              <Phone size={24}/>
+            <div className="w-16 h-16 bg-red-100 rounded-full flex items-center justify-center text-red-600 mx-auto mb-6 shadow-inner">
+              <Phone size={28} className="animate-pulse"/>
             </div>
-            <h3 className="font-black text-xl text-zinc-800 mb-2">Call Local Sim</h3>
-            <p className="text-xs text-zinc-500 mb-6 font-medium">Click on any number below to call directly via your mobile sim.</p>
+            <h3 className="font-black text-2xl text-zinc-900 mb-2 text-center tracking-tight">Call Local Sim</h3>
+            <p className="text-sm text-zinc-500 mb-8 font-medium text-center">Tap any number to call directly via your mobile sim.</p>
             <div className="space-y-3">
               {BRANCHES[0].contacts.map((contact, i) => (
                 <a 
                   key={i} 
                   href={`tel:${contact.raw}`}
-                  className="flex items-center justify-between p-4 bg-zinc-50 hover:bg-red-50 hover:text-red-700 rounded-2xl border border-zinc-100 hover:border-red-200 transition font-bold text-sm"
+                  className="flex items-center justify-between p-4 bg-white hover:bg-red-50 hover:border-red-200 rounded-2xl border-2 border-zinc-100 transition-all font-bold text-sm shadow-sm hover:shadow-md hover:-translate-y-1 group"
                 >
-                  <span className="text-zinc-700">{contact.name}</span>
-                  <span className="text-red-600 flex items-center gap-1.5">{contact.phone} <Phone size={14}/></span>
+                  <span className="text-zinc-700 group-hover:text-red-800">{contact.name}</span>
+                  <span className="text-red-600 flex items-center gap-2 text-base tracking-wider">{contact.phone} <Phone size={14}/></span>
                 </a>
               ))}
             </div>
-            <div className="mt-6 pt-4 border-t border-zinc-100">
-              <a href={`https://wa.me/${GLOBAL_WHATSAPP_NUMBER}`} target="_blank" rel="noreferrer" className="flex items-center justify-center gap-2 text-green-600 hover:text-green-700 font-bold text-xs">
-                <MessageSquare size={16}/> Or Chat on WhatsApp
+            <div className="mt-8 pt-6 border-t-2 border-dashed border-zinc-100">
+              <a href={`https://wa.me/${GLOBAL_WHATSAPP_NUMBER}`} target="_blank" rel="noreferrer" className="flex items-center justify-center gap-2 bg-[#25D366] text-white py-4 rounded-2xl font-black text-sm btn-3d hover:bg-[#1da851] border-b-4 border-[#128C7E] active:border-b transition-all">
+                <MessageSquare size={18}/> Chat on WhatsApp Instead
               </a>
             </div>
           </div>
@@ -600,25 +494,29 @@ export default function App() {
 
       {/* IMAGE PREVIEW LIGHTBOX */}
       {zoomedImage && (
-        <div className="fixed inset-0 z-[120] flex items-center justify-center p-4 animate-fade-in">
-          <div className="absolute inset-0 bg-zinc-950/80 backdrop-blur-sm" onClick={() => setZoomedImage(null)}></div>
-          <div className="bg-white rounded-3xl overflow-hidden max-w-2xl w-full relative z-10 shadow-2xl text-center">
-            <button onClick={() => setZoomedImage(null)} className="absolute top-4 right-4 bg-zinc-950/60 text-white hover:bg-red-600 p-2 rounded-full transition z-20">
-              <X size={20}/>
+        <div className="fixed inset-0 z-[120] flex items-center justify-center p-4">
+          <div className="absolute inset-0 bg-zinc-950/90 backdrop-blur-xl animate-in fade-in" onClick={() => setZoomedImage(null)}></div>
+          <div className="bg-white rounded-3xl overflow-hidden max-w-4xl w-full relative z-10 shadow-2xl animate-in zoom-in-90 duration-300 border border-zinc-800">
+            <button onClick={() => setZoomedImage(null)} className="absolute top-4 right-4 bg-black/50 hover:bg-red-600 text-white p-3 rounded-full transition-colors z-20 backdrop-blur-sm">
+              <X size={24}/>
             </button>
-            <div className="relative aspect-video w-full bg-zinc-900 flex items-center justify-center">
+            <div className="relative aspect-video w-full bg-zinc-900 flex items-center justify-center p-2">
               <img 
                 src={zoomedImage} 
                 alt="Zoomed view" 
-                className="max-w-full max-h-[85vh] object-contain"
+                className="max-w-full max-h-[80vh] object-contain rounded-xl shadow-2xl"
                 onError={(e) => {
                   e.target.onerror = null;
-                  e.target.src = "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=600&q=80";
+                  e.target.src = "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=1200&q=80";
                 }} 
               />
             </div>
-            <div className="p-4 bg-white border-t border-zinc-100 flex items-center justify-between">
-              <span className="text-xs font-black text-red-600 uppercase tracking-widest bg-red-50 px-3 py-1.5 rounded-full">Fresh & Hot</span>
+            <div className="p-5 bg-white border-t border-zinc-100 flex items-center justify-between">
+              <div className="flex items-center gap-2">
+                <ShieldCheck size={20} className="text-red-600" />
+                <span className="font-black text-zinc-800 text-lg tracking-tight">100% Authentic Quality</span>
+              </div>
+              <span className="text-xs font-black text-red-600 uppercase tracking-widest bg-red-50 px-4 py-2 rounded-full border border-red-100">Freshly Prepared</span>
             </div>
           </div>
         </div>
@@ -636,93 +534,125 @@ export default function App() {
 // PAGES
 // ============================================================================
 
-function HomePage({ navigateTo }) {
+function HomePage({ navigateTo, openCallModal }) {
   return (
-    <div className="animate-in fade-in duration-500">
-      <section className="relative bg-zinc-900 text-white overflow-hidden">
-        <div className="absolute inset-0 opacity-20 pointer-events-none">
-           <div className="absolute top-[-10%] right-[-5%] w-[40%] h-[60%] rounded-full bg-red-600 blur-[120px]"></div>
-           <div className="absolute bottom-[-10%] left-[-5%] w-[40%] h-[60%] rounded-full bg-yellow-500 blur-[120px]"></div>
+    <div className="animate-in fade-in duration-700">
+      <section className="relative bg-zinc-950 text-white overflow-hidden min-h-[90vh] flex items-center">
+        {/* 3D Floating Background Orbs */}
+        <div className="absolute inset-0 opacity-40 pointer-events-none overflow-hidden">
+           <div className="absolute top-[-20%] right-[-10%] w-[50%] h-[70%] rounded-full bg-red-600 blur-[150px] animate-float"></div>
+           <div className="absolute bottom-[-20%] left-[-10%] w-[50%] h-[70%] rounded-full bg-yellow-600 blur-[150px] animate-float-delayed"></div>
+           <div className="absolute top-[40%] left-[30%] w-[20%] h-[30%] rounded-full bg-orange-600 blur-[100px] animate-float"></div>
         </div>
 
-        <div className="container mx-auto px-4 py-24 relative z-10 grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
-          <div className="space-y-8 text-center md:text-left">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-zinc-800/80 border border-zinc-700 text-yellow-500 text-xs font-bold uppercase tracking-wider">
-              <Star size={12} fill="currentColor" /> Grill Master
+        <div className="container mx-auto px-4 py-20 relative z-10 grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+          <div className="space-y-8 text-center lg:text-left">
+            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-zinc-800/80 border border-zinc-700 text-yellow-400 text-xs font-black uppercase tracking-widest backdrop-blur-md shadow-lg animate-float">
+              <Star size={14} fill="currentColor" /> The Grill Master Experience
             </div>
-            <h1 className="text-5xl md:text-7xl font-black leading-[1.1] tracking-tight">
-              Fresh, Delicious & <span className="text-transparent bg-clip-text bg-gradient-to-r from-red-500 to-red-600">Authentic</span> Desi Grill
+            
+            <h1 className="text-6xl md:text-8xl font-black leading-[1.05] tracking-tighter drop-shadow-2xl">
+              Fresh, Delicious & <br/>
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-red-500 via-orange-500 to-yellow-500 drop-shadow-lg">Authentic</span> Desi Grill
             </h1>
-            <p className="text-lg md:text-xl text-zinc-300 font-medium max-w-lg mx-auto md:mx-0 leading-relaxed">
+            
+            <p className="text-lg md:text-xl text-zinc-300 font-semibold max-w-lg mx-auto lg:mx-0 leading-relaxed text-shadow-sm">
               Experience the best Balochi Sajji, Karahi, Kabab and Bar-B-Q in Lahore. Prepared fresh, delivered hot!
             </p>
             
-            <div className="bg-zinc-800/60 backdrop-blur border border-zinc-700 p-5 rounded-3xl max-w-lg mx-auto md:mx-0">
-              <span className="text-xs font-black text-red-500 uppercase block mb-3 text-center md:text-left">Click to make a direct Sim Call:</span>
-              <div className="flex flex-col sm:flex-row gap-3">
+            <div className="card-3d-hover bg-zinc-900/60 backdrop-blur-xl border border-zinc-700/50 p-6 rounded-3xl max-w-xl mx-auto lg:mx-0 shadow-2xl">
+              <span className="text-xs font-black text-zinc-400 uppercase tracking-widest block mb-4 border-b border-zinc-800 pb-2 text-center lg:text-left">Quick Connect</span>
+              <div className="flex flex-col sm:flex-row gap-4 mb-4">
                 {BRANCHES[0].contacts.map((contact, idx) => (
-                  <a key={idx} href={`tel:${contact.raw}`} className="flex-1 bg-zinc-900 hover:bg-red-600 text-white p-3 rounded-2xl flex items-center justify-between transition border border-zinc-700 hover:border-red-500 shadow-md group">
+                  <a key={idx} href={`tel:${contact.raw}`} className="flex-1 bg-zinc-800 hover:bg-red-600 text-white p-4 rounded-2xl flex items-center justify-between transition-all duration-300 border border-zinc-700 hover:border-red-500 shadow-lg group hover:-translate-y-1">
                     <div className="text-left">
-                      <span className="block text-[9px] text-zinc-400 font-bold uppercase group-hover:text-red-200">{contact.name}</span>
-                      <span className="font-bold text-xs text-white">{contact.phone}</span>
+                      <span className="block text-[10px] text-zinc-400 font-bold uppercase tracking-widest group-hover:text-red-200 transition-colors">{contact.name}</span>
+                      <span className="font-black text-sm tracking-wider text-white mt-1 block">{contact.phone}</span>
                     </div>
-                    <Phone size={14} className="text-red-500 group-hover:text-white" />
+                    <div className="w-10 h-10 rounded-full bg-zinc-700 group-hover:bg-white/20 flex items-center justify-center transition-colors">
+                      <Phone size={16} className="text-red-400 group-hover:text-white" />
+                    </div>
                   </a>
                 ))}
               </div>
-              <div className="mt-4 pt-3 border-t border-zinc-700 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs">
-                <span className="text-zinc-400 font-medium">WhatsApp Call & Chat:</span>
-                <a href={`https://wa.me/${GLOBAL_WHATSAPP_NUMBER}`} target="_blank" rel="noreferrer" className="flex items-center gap-1.5 text-green-500 hover:text-green-400 font-bold">
-                  <MessageSquare size={14}/> {BUSINESS_INFO.whatsapp}
-                </a>
-              </div>
+              <a href={`https://wa.me/${GLOBAL_WHATSAPP_NUMBER}`} target="_blank" rel="noreferrer" className="flex items-center justify-center gap-2 w-full bg-[#25D366]/10 hover:bg-[#25D366] text-[#25D366] hover:text-white border border-[#25D366]/30 p-3 rounded-xl transition-all duration-300 font-black tracking-wide text-sm group">
+                <MessageSquare size={18} className="group-hover:scale-110 transition-transform"/> WhatsApp Order: {BUSINESS_INFO.whatsapp}
+              </a>
             </div>
 
-            <div className="flex flex-col sm:flex-row items-center gap-4 justify-center md:justify-start">
-              <button onClick={() => navigateTo('menu')} className="w-full sm:w-auto px-8 py-4 bg-red-600 hover:bg-red-700 text-white rounded-2xl font-bold text-lg shadow-lg flex items-center justify-center gap-2">
-                Order Online <ArrowRight size={20} />
+            <div className="flex flex-col sm:flex-row items-center gap-5 justify-center lg:justify-start pt-4">
+              <button onClick={() => navigateTo('menu')} className="w-full sm:w-auto px-10 py-5 bg-red-600 text-white rounded-2xl font-black text-lg shadow-xl shadow-red-600/30 flex items-center justify-center gap-3 btn-3d border-b-[5px] border-red-800 active:border-b-0">
+                Order Online Menu <ArrowRight size={22} className="animate-pulse" />
               </button>
             </div>
           </div>
           
-          <div className="hidden md:flex justify-center relative">
-            {/* ہوم پیج ہیرو سیکشن کا بڑا خودکار سی ایس ایس لوگو */}
-            <LogoComponent size="large" />
+          <div className="hidden lg:flex justify-center relative perspective-1000">
+            {/* 3D Floating Hero Logo Image */}
+            <div className="relative animate-float shadow-2xl rounded-full">
+              <LogoComponent size="large" />
+              
+              {/* 3D Floating Badges around the logo */}
+              <div className="absolute top-12 -right-4 bg-white/95 backdrop-blur-sm text-zinc-900 font-black px-6 py-3 rounded-2xl shadow-2xl flex items-center gap-2 text-sm transform rotate-6 animate-float-delayed border border-zinc-200">
+                <Star size={18} fill="#eab308" className="text-yellow-500"/> 5-Star Rated
+              </div>
+              <div className="absolute bottom-16 -left-8 bg-red-600 text-white font-black px-6 py-3 rounded-2xl shadow-2xl flex items-center gap-2 text-sm transform -rotate-6 animate-float border-2 border-red-400">
+                <ShieldCheck size={18}/> 100% Halal Fresh
+              </div>
+            </div>
           </div>
         </div>
       </section>
 
       {/* HIGHLIGHTS */}
-      <section className="py-12 bg-white border-b border-zinc-100">
+      <section className="py-16 bg-white relative z-20 -mt-8 rounded-t-[3rem] shadow-[0_-20px_50px_rgba(0,0,0,0.1)] border-b border-zinc-100">
         <div className="container mx-auto px-4">
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-6 text-center divide-x divide-zinc-100">
-            <div className="p-4"><ShieldCheck size={32} className="mx-auto text-red-600 mb-3" /><h3 className="font-bold text-zinc-800">Quality Grill</h3><p className="text-xs text-zinc-500 mt-1">100% Fresh Meat</p></div>
-            <div className="p-4"><Clock size={32} className="mx-auto text-red-600 mb-3" /><h3 className="font-bold text-zinc-800">Super Delivery</h3><p className="text-xs text-zinc-500 mt-1">Hot and Ready</p></div>
-            <div className="p-4"><Award size={32} className="mx-auto text-red-600 mb-3" /><h3 className="font-bold text-zinc-800">Famous Sajji</h3><p className="text-xs text-zinc-500 mt-1">Balochi Style Sajji</p></div>
-            <div className="p-4"><MapPin size={32} className="mx-auto text-red-600 mb-3" /><h3 className="font-bold text-zinc-800">Karim Park</h3><p className="text-xs text-zinc-500 mt-1">Lahore, Pakistan</p></div>
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+            <div className="card-3d-hover p-6 rounded-3xl bg-zinc-50 border border-zinc-100 shadow-sm">
+              <div className="w-16 h-16 mx-auto bg-red-100 rounded-2xl flex items-center justify-center text-red-600 mb-4 transform -rotate-6 shadow-inner"><ShieldCheck size={32} /></div>
+              <h3 className="font-black text-zinc-800 text-lg">Premium Quality</h3>
+              <p className="text-xs text-zinc-500 mt-2 font-medium">100% Fresh Meat Guaranteed</p>
+            </div>
+            <div className="card-3d-hover p-6 rounded-3xl bg-zinc-50 border border-zinc-100 shadow-sm">
+              <div className="w-16 h-16 mx-auto bg-orange-100 rounded-2xl flex items-center justify-center text-orange-600 mb-4 transform rotate-3 shadow-inner"><Clock size={32} /></div>
+              <h3 className="font-black text-zinc-800 text-lg">Fast Delivery</h3>
+              <p className="text-xs text-zinc-500 mt-2 font-medium">Hot and Ready at your Door</p>
+            </div>
+            <div className="card-3d-hover p-6 rounded-3xl bg-zinc-50 border border-zinc-100 shadow-sm">
+              <div className="w-16 h-16 mx-auto bg-yellow-100 rounded-2xl flex items-center justify-center text-yellow-600 mb-4 transform -rotate-3 shadow-inner"><Award size={32} /></div>
+              <h3 className="font-black text-zinc-800 text-lg">Famous Sajji</h3>
+              <p className="text-xs text-zinc-500 mt-2 font-medium">Authentic Balochi Style</p>
+            </div>
+            <div className="card-3d-hover p-6 rounded-3xl bg-zinc-50 border border-zinc-100 shadow-sm">
+              <div className="w-16 h-16 mx-auto bg-green-100 rounded-2xl flex items-center justify-center text-green-600 mb-4 transform rotate-6 shadow-inner"><MapPin size={32} /></div>
+              <h3 className="font-black text-zinc-800 text-lg">Karim Park</h3>
+              <p className="text-xs text-zinc-500 mt-2 font-medium">Prime Location in Lahore</p>
+            </div>
           </div>
         </div>
       </section>
 
-      {/* ONLINE TRANSFER */}
-      <section className="py-16 bg-gradient-to-br from-red-50 to-orange-50 border-y border-red-100">
-        <div className="container mx-auto px-4 max-w-4xl text-center space-y-6">
-          <div className="inline-flex items-center gap-2 bg-red-100 text-red-800 font-bold px-4 py-1.5 rounded-full text-xs uppercase tracking-wider">
-            <CreditCard size={14}/> Online Money Transfer Available
+      {/* ONLINE TRANSFER (3D styled) */}
+      <section className="py-24 bg-gradient-to-b from-zinc-50 to-zinc-100 border-y border-zinc-200 relative overflow-hidden">
+        <div className="absolute top-0 right-0 w-96 h-96 bg-red-100 rounded-full blur-[100px] opacity-50"></div>
+        <div className="container mx-auto px-4 max-w-4xl text-center space-y-8 relative z-10">
+          <div className="inline-flex items-center gap-2 bg-red-100 border border-red-200 text-red-800 font-black px-5 py-2 rounded-full text-xs uppercase tracking-widest shadow-sm">
+            <CreditCard size={16}/> Easy & Secure Payments
           </div>
-          <h2 className="text-3xl md:text-4xl font-black text-zinc-900 leading-tight">Online Payment Transfers Accepted!</h2>
-          <p className="text-zinc-600 max-w-xl mx-auto font-medium">After placing your order, you can easily transfer payments to the following EasyPaisa or JazzCash accounts. Both accounts are hosted on the same number.</p>
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 max-w-2xl mx-auto pt-4">
+          <h2 className="text-4xl md:text-5xl font-black text-zinc-900 leading-tight tracking-tight text-3d-title">Online Bank Transfers!</h2>
+          <p className="text-zinc-600 max-w-xl mx-auto font-semibold text-lg leading-relaxed">After placing your order, you can easily transfer payments to our trusted EasyPaisa or JazzCash accounts.</p>
+          
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-8 max-w-3xl mx-auto pt-8">
             {BRANCHES[0].payments.map((p, i) => (
-              <div key={i} className="bg-white p-6 rounded-2xl shadow-sm border border-red-100/60 flex items-center justify-between text-left">
+              <div key={i} className="card-3d-hover bg-white p-8 rounded-[2rem] shadow-xl border border-red-100 flex flex-col justify-between text-left relative overflow-hidden">
+                <div className={`absolute top-0 right-0 w-32 h-32 ${i===0?'bg-green-500':'bg-red-500'} rounded-full blur-3xl opacity-10 -translate-y-1/2 translate-x-1/2`}></div>
                 <div>
-                  <span className="text-xs font-black text-red-600 uppercase tracking-widest">{p.provider}</span>
-                  <span className="block text-zinc-500 text-[11px] font-semibold mt-1">Account Holder:</span>
-                  <span className="block font-bold text-zinc-800 text-sm">{p.name}</span>
+                  <span className="text-sm font-black text-zinc-400 uppercase tracking-widest block mb-2">{p.provider}</span>
+                  <span className="block font-black text-zinc-900 text-2xl tracking-tight">{p.name}</span>
                 </div>
-                <div className="text-right">
-                  <span className="block text-zinc-400 text-[10px] font-bold uppercase mb-1">Account No:</span>
-                  <span className="block bg-red-50 text-red-700 font-black text-sm px-3 py-1.5 rounded-xl select-all border border-red-100">{p.number}</span>
+                <div className="mt-8 pt-6 border-t-2 border-dashed border-zinc-100 flex items-center justify-between">
+                  <span className="block text-zinc-400 text-[10px] font-black uppercase tracking-widest">Account Number</span>
+                  <span className="block bg-zinc-900 text-white font-black text-lg px-4 py-2 rounded-xl select-all shadow-md">{p.number}</span>
                 </div>
               </div>
             ))}
@@ -757,36 +687,39 @@ function MenuPage({ menuItems, addToCart, onZoomImage }) {
   };
 
   return (
-    <div className="flex flex-col md:flex-row min-h-screen animate-in fade-in">
-      <aside className="hidden md:block w-64 shrink-0 bg-white border-r border-zinc-200 sticky top-20 h-[calc(100vh-5rem)] overflow-y-auto">
-        <div className="p-4">
-          <input type="text" placeholder="Search menu..." value={search} onChange={(e) => setSearch(e.target.value)} className="w-full bg-zinc-100 border-none rounded-xl px-4 py-3 text-sm font-medium focus:ring-2 focus:ring-red-500 outline-none" />
+    <div className="flex flex-col md:flex-row min-h-screen animate-in fade-in bg-zinc-50">
+      <aside className="hidden md:block w-72 shrink-0 bg-white border-r border-zinc-200 sticky top-20 h-[calc(100vh-5rem)] overflow-y-auto custom-scrollbar shadow-[5px_0_15px_rgba(0,0,0,0.03)] z-10">
+        <div className="p-6">
+          <input type="text" placeholder="Search menu..." value={search} onChange={(e) => setSearch(e.target.value)} className="w-full bg-zinc-100 border border-zinc-200 rounded-2xl px-5 py-3.5 text-sm font-bold focus:ring-4 focus:ring-red-500/20 focus:border-red-500 outline-none transition-all shadow-inner" />
         </div>
-        <div className="pb-8">
+        <div className="pb-8 px-4 space-y-1">
           {displayedCategories.map(cat => (
-            <button key={cat} onClick={() => scrollToCategory(cat)} className={`w-full text-left px-6 py-3 font-semibold text-sm border-l-4 transition-colors ${activeCategory === cat ? 'border-red-600 bg-red-50 text-red-700' : 'border-transparent text-zinc-600 hover:bg-zinc-50'}`}>{cat}</button>
+            <button key={cat} onClick={() => scrollToCategory(cat)} className={`w-full text-left px-5 py-3.5 rounded-2xl font-black text-sm transition-all ${activeCategory === cat ? 'bg-red-600 text-white shadow-md shadow-red-600/20 translate-x-1' : 'bg-transparent text-zinc-600 hover:bg-zinc-100'}`}>{cat}</button>
           ))}
         </div>
       </aside>
 
-      <div className="md:hidden bg-white sticky top-20 z-40 border-b border-zinc-200 shadow-sm">
-        <div className="p-3">
-          <input type="text" placeholder="Search menu..." value={search} onChange={(e) => setSearch(e.target.value)} className="w-full bg-zinc-100 border-none rounded-lg px-4 py-2 text-sm focus:ring-2 focus:ring-red-500 outline-none" />
+      <div className="md:hidden bg-white/90 backdrop-blur-md sticky top-20 z-40 border-b border-zinc-200 shadow-sm">
+        <div className="p-4">
+          <input type="text" placeholder="Search menu..." value={search} onChange={(e) => setSearch(e.target.value)} className="w-full bg-zinc-100 border border-zinc-200 rounded-xl px-4 py-3 text-sm font-bold focus:ring-2 focus:ring-red-500 outline-none shadow-inner" />
         </div>
         {!search && (
-          <div className="flex overflow-x-auto px-2 pb-2 gap-2">
+          <div className="flex overflow-x-auto custom-scrollbar px-4 pb-4 gap-3">
             {CATEGORIES.map(cat => (
-              <button key={cat} onClick={() => scrollToCategory(cat)} className={`whitespace-nowrap px-4 py-2 rounded-full text-sm font-bold border ${activeCategory === cat ? 'bg-red-600 text-white border-red-600' : 'bg-white text-zinc-600 border-zinc-200'}`}>{cat}</button>
+              <button key={cat} onClick={() => scrollToCategory(cat)} className={`whitespace-nowrap px-5 py-2.5 rounded-full text-sm font-black transition-all shadow-sm ${activeCategory === cat ? 'bg-red-600 text-white border-transparent' : 'bg-white text-zinc-600 border border-zinc-200 hover:bg-zinc-50'}`}>{cat}</button>
             ))}
           </div>
         )}
       </div>
 
-      <div className="flex-1 p-4 md:p-8 bg-zinc-50">
+      <div className="flex-1 p-4 md:p-8 lg:p-12">
         {displayedCategories.map(cat => (
-          <div key={cat} ref={el => categoryRefs.current[cat] = el} className="mb-12 scroll-mt-24">
-            <h2 className="text-2xl font-black text-zinc-900 mb-6 uppercase tracking-tight flex items-center gap-3">{cat}<div className="h-px bg-zinc-200 flex-1"></div></h2>
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+          <div key={cat} ref={el => categoryRefs.current[cat] = el} className="mb-16 scroll-mt-32">
+            <h2 className="text-3xl font-black text-zinc-900 mb-8 uppercase tracking-tighter flex items-center gap-4 text-3d-title">
+              {cat}
+              <div className="h-1 bg-zinc-200 flex-1 rounded-full opacity-50"></div>
+            </h2>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
               {filteredItems.filter(item => item.category === cat).map(item => (
                 <MenuItemCard key={item.id} item={item} addToCart={addToCart} onZoomImage={onZoomImage} />
               ))}
@@ -802,12 +735,12 @@ function MenuItemCard({ item, addToCart, onZoomImage }) {
   const [selectedVariant, setSelectedVariant] = useState(item.variants ? item.variants[0] : null);
 
   return (
-    <div className="bg-white rounded-2xl border border-zinc-100 shadow-sm hover:shadow-xl transition-all flex flex-col h-full overflow-hidden group">
-      <div className="h-44 bg-zinc-100 w-full relative overflow-hidden">
+    <div className="card-3d-hover bg-white rounded-3xl border border-zinc-200 shadow-sm flex flex-col h-full overflow-hidden group">
+      <div className="h-48 bg-zinc-100 w-full relative overflow-hidden">
         <img 
           src={item.image} 
           alt={item.name} 
-          className="w-full h-full object-cover transform group-hover:scale-105 transition duration-500 cursor-zoom-in" 
+          className="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-700 ease-out cursor-zoom-in" 
           onClick={() => onZoomImage(item.image)} 
           loading="lazy" 
           onError={(e) => {
@@ -815,24 +748,27 @@ function MenuItemCard({ item, addToCart, onZoomImage }) {
             e.target.src = "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=600&q=80";
           }}
         />
-        <button onClick={() => onZoomImage(item.image)} className="absolute bottom-3 right-3 bg-zinc-950/70 hover:bg-red-600 text-white p-2 rounded-xl transition shadow flex items-center gap-1 text-[10px] font-bold"><ZoomIn size={12}/> View Large</button>
-        <span className="absolute top-3 left-3 bg-red-600 text-white font-bold text-[10px] uppercase px-2 py-1 rounded shadow">{item.category}</span>
+        <button onClick={() => onZoomImage(item.image)} className="absolute bottom-4 right-4 bg-zinc-950/80 backdrop-blur-md hover:bg-red-600 text-white p-2.5 rounded-xl transition-colors shadow-lg flex items-center gap-1.5 text-[10px] font-black tracking-wider uppercase"><ZoomIn size={14}/> Zoom</button>
+        <span className="absolute top-4 left-4 bg-red-600/90 backdrop-blur-sm text-white font-black text-[10px] uppercase tracking-widest px-3 py-1.5 rounded-lg shadow-lg border border-white/20">{item.category}</span>
       </div>
       
-      <div className="p-5 flex-1 flex flex-col justify-between">
+      <div className="p-6 flex-1 flex flex-col justify-between bg-white relative z-10">
         <div>
-          <h3 className="font-black text-lg text-zinc-800 leading-tight mb-1">{item.name}</h3>
-          {item.desc && <p className="text-xs text-zinc-500 leading-relaxed mb-3 line-clamp-3">{item.desc}</p>}
+          <h3 className="font-black text-xl text-zinc-900 leading-tight mb-2 tracking-tight group-hover:text-red-600 transition-colors">{item.name}</h3>
+          {item.desc && <p className="text-sm text-zinc-500 font-medium leading-relaxed mb-4 line-clamp-2">{item.desc}</p>}
         </div>
-        <div className="pt-4 flex flex-col gap-3">
+        <div className="pt-5 mt-auto border-t border-zinc-100 flex flex-col gap-4">
           {item.variants ? (
-            <select className="w-full bg-zinc-50 border border-zinc-200 text-zinc-700 text-sm rounded-lg px-3 py-2 outline-none font-bold" value={selectedVariant.name} onChange={(e) => setSelectedVariant(item.variants.find(v => v.name === e.target.value))}>
-              {item.variants.map((v, i) => <option key={i} value={v.name}>{v.name} - Rs. {v.price}</option>)}
-            </select>
+            <div className="relative">
+              <select className="w-full bg-zinc-50 border border-zinc-200 text-zinc-900 text-sm rounded-xl px-4 py-3 outline-none focus:ring-2 focus:ring-red-500 font-bold shadow-inner appearance-none cursor-pointer" value={selectedVariant.name} onChange={(e) => setSelectedVariant(item.variants.find(v => v.name === e.target.value))}>
+                {item.variants.map((v, i) => <option key={i} value={v.name}>{v.name} - Rs. {v.price}</option>)}
+              </select>
+              <ChevronDown size={16} className="absolute right-4 top-1/2 -translate-y-1/2 text-zinc-400 pointer-events-none"/>
+            </div>
           ) : (
-            <div className="text-xl font-black text-red-600">Rs. {item.price}</div>
+            <div className="text-2xl font-black text-red-600 tracking-tight">Rs. {item.price}</div>
           )}
-          <button onClick={() => addToCart(item, selectedVariant)} className="w-full bg-zinc-900 hover:bg-red-600 text-white font-bold py-3 rounded-xl transition flex justify-center items-center gap-2"><Plus size={18} /> Add to Cart</button>
+          <button onClick={() => addToCart(item, selectedVariant)} className="w-full bg-zinc-900 hover:bg-red-600 text-white font-black py-4 rounded-xl transition-colors flex justify-center items-center gap-2 shadow-lg hover:shadow-red-600/30 btn-3d"><Plus size={20} /> Add to Cart</button>
         </div>
       </div>
     </div>
@@ -849,46 +785,47 @@ function GalleryPage({ menuItems, addToCart, onZoomImage }) {
   }, [menuItems, selectedCategory]);
 
   return (
-    <div className="py-12 bg-zinc-50 animate-in fade-in">
-      <div className="container mx-auto px-4 max-w-6xl">
-        <div className="text-center mb-10">
-          <h1 className="text-4xl md:text-5xl font-black text-zinc-900 mb-4 uppercase tracking-tight">Interactive Food Gallery</h1>
-          <div className="w-20 h-1 bg-red-600 mx-auto rounded-full mb-4"></div>
-          <p className="text-zinc-600 font-medium">Click on any food image to preview it in high resolution, or click any category to filter!</p>
+    <div className="py-20 animate-in fade-in bg-zinc-50 min-h-screen">
+      <div className="container mx-auto px-4 max-w-7xl">
+        <div className="text-center mb-16">
+          <h1 className="text-5xl md:text-6xl font-black text-zinc-900 mb-6 uppercase tracking-tighter text-3d-title drop-shadow-md">Interactive Food Gallery</h1>
+          <div className="w-24 h-1.5 bg-red-600 mx-auto rounded-full mb-6"></div>
+          <p className="text-zinc-600 font-semibold text-lg max-w-2xl mx-auto">Feast your eyes on our premium culinary offerings. Click any image to view in high resolution!</p>
         </div>
 
-        <div className="flex flex-wrap justify-center gap-2 mb-10">
+        <div className="flex flex-wrap justify-center gap-3 mb-16">
           {galleryCategories.map((cat) => (
-            <button key={cat} onClick={() => setSelectedCategory(cat)} className={`px-5 py-2.5 rounded-full text-xs font-black uppercase border transition-all ${selectedCategory === cat ? 'bg-red-600 text-white border-red-600' : 'bg-white text-zinc-700 hover:bg-zinc-100'}`}>{cat}</button>
+            <button key={cat} onClick={() => setSelectedCategory(cat)} className={`px-6 py-3 rounded-full text-xs font-black uppercase tracking-widest border-2 transition-all duration-300 btn-3d ${selectedCategory === cat ? 'bg-red-600 text-white border-red-700 shadow-red-600/30' : 'bg-white text-zinc-700 border-zinc-200 hover:bg-zinc-100 hover:border-zinc-300 shadow-sm'}`}>{cat}</button>
           ))}
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
           {filteredItems.map(item => (
-            <div key={item.id} className="bg-white rounded-3xl overflow-hidden border border-zinc-100 shadow-sm hover:shadow-xl hover:-translate-y-1 transition duration-300 group flex flex-col h-full">
-              <div className="h-48 bg-zinc-100 relative overflow-hidden">
+            <div key={item.id} className="card-3d-hover bg-white rounded-[2rem] overflow-hidden border border-zinc-200 shadow-md flex flex-col h-full group relative">
+              <div className="h-64 bg-zinc-100 relative overflow-hidden">
                 <img 
                   src={item.image} 
                   alt={item.name} 
-                  className="w-full h-full object-cover transform group-hover:scale-105 transition duration-500 cursor-zoom-in" 
+                  className="w-full h-full object-cover transform group-hover:scale-110 group-hover:rotate-1 transition-all duration-700 ease-out cursor-zoom-in" 
                   onClick={() => onZoomImage(item.image)} 
                   onError={(e) => {
                     e.target.onerror = null;
                     e.target.src = "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=600&q=80";
                   }}
                 />
-                <button onClick={() => onZoomImage(item.image)} className="absolute bottom-4 right-4 bg-zinc-950/70 hover:bg-red-600 text-white p-2 rounded-xl transition shadow flex items-center gap-1 text-[10px] font-bold"><ZoomIn size={12}/> View Large</button>
-                <span className="absolute bottom-4 left-4 bg-red-600 text-white font-bold text-[10px] uppercase px-2 py-1 rounded shadow">{item.category}</span>
+                {/* 3D overlay gradient */}
+                <div className="absolute inset-0 bg-gradient-to-t from-zinc-950/80 via-transparent to-transparent opacity-60 group-hover:opacity-80 transition-opacity"></div>
+                
+                <button onClick={() => onZoomImage(item.image)} className="absolute inset-0 m-auto w-16 h-16 bg-white/20 backdrop-blur-md rounded-full flex items-center justify-center text-white opacity-0 group-hover:opacity-100 transition-all duration-300 scale-50 group-hover:scale-100 shadow-2xl border border-white/40"><ZoomIn size={28}/></button>
+                
+                <div className="absolute bottom-6 left-6 right-6">
+                  <span className="inline-block bg-red-600 text-white font-black text-[9px] uppercase tracking-widest px-3 py-1.5 rounded-lg shadow-lg mb-2">{item.category}</span>
+                  <h3 className="font-black text-2xl text-white leading-tight drop-shadow-md">{item.name}</h3>
+                </div>
               </div>
-              <div className="p-5 flex-1 flex flex-col justify-between">
-                <div>
-                  <h3 className="font-black text-lg text-zinc-800 leading-tight mb-2">{item.name}</h3>
-                  {item.desc && <p className="text-xs text-zinc-500 leading-relaxed">{item.desc}</p>}
-                </div>
-                <div className="pt-4 border-t border-zinc-100 flex items-center justify-between">
-                  <span className="font-black text-red-600 text-lg">{item.variants ? `Rs. ${item.variants[0].price}+` : `Rs. ${item.price}`}</span>
-                  <button onClick={() => addToCart(item, item.variants ? item.variants[0] : null)} className="bg-zinc-900 hover:bg-red-600 text-white font-bold px-4 py-2 rounded-xl text-xs transition flex items-center gap-1"><Plus size={14}/> Add To Cart</button>
-                </div>
+              <div className="p-6 bg-white flex items-center justify-between z-10">
+                <span className="font-black text-red-600 text-xl tracking-tight">{item.variants ? `Rs. ${item.variants[0].price}+` : `Rs. ${item.price}`}</span>
+                <button onClick={() => addToCart(item, item.variants ? item.variants[0] : null)} className="bg-zinc-100 hover:bg-zinc-900 text-zinc-900 hover:text-white font-black px-5 py-3 rounded-xl text-xs transition-colors flex items-center gap-2 shadow-sm"><Plus size={16}/> Add To Cart</button>
               </div>
             </div>
           ))}
@@ -900,65 +837,57 @@ function GalleryPage({ menuItems, addToCart, onZoomImage }) {
 
 function BranchesPage() {
   return (
-    <div className="py-16 bg-zinc-50 animate-in fade-in">
+    <div className="py-20 animate-in fade-in bg-zinc-50 min-h-[80vh]">
       <div className="container mx-auto px-4 max-w-6xl text-center">
-        <h1 className="text-4xl md:text-5xl font-black text-zinc-900 mb-4 uppercase tracking-tight">Our Outlets</h1>
-        <div className="w-20 h-1 bg-red-600 mx-auto rounded-full mb-10"></div>
+        <h1 className="text-4xl md:text-5xl font-black text-zinc-900 mb-6 uppercase tracking-tighter text-3d-title">Our Premium Outlets</h1>
+        <div className="w-24 h-1.5 bg-red-600 mx-auto rounded-full mb-12"></div>
         
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-10">
           {BRANCHES.map((b) => (
-            <div key={b.id} className="bg-white p-8 rounded-3xl border border-zinc-100 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between text-left">
-              <div>
-                <div className="flex items-center gap-3 mb-4">
-                  <div className="w-10 h-10 bg-red-50 text-red-600 rounded-full flex items-center justify-center">
-                    <MapPin size={22}/>
+            <div key={b.id} className="card-3d-hover bg-white p-10 rounded-[2.5rem] border border-zinc-200 shadow-lg flex flex-col justify-between text-left relative overflow-hidden group">
+              <div className="absolute top-0 right-0 w-32 h-32 bg-red-50 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2 group-hover:bg-red-100 transition-colors"></div>
+              
+              <div className="relative z-10">
+                <div className="flex items-center gap-4 mb-6">
+                  <div className="w-14 h-14 bg-red-600 text-white rounded-2xl flex items-center justify-center shadow-lg shadow-red-600/30 transform -rotate-6 group-hover:rotate-0 transition-transform">
+                    <MapPin size={28}/>
                   </div>
-                  <h3 className="font-black text-xl text-zinc-800">{b.name}</h3>
+                  <h3 className="font-black text-2xl text-zinc-900 tracking-tight">{b.name}</h3>
                 </div>
-                <p className="text-zinc-500 text-sm font-semibold pl-13 mb-6">{b.address}</p>
+                <p className="text-zinc-500 text-base font-semibold mb-8 pl-2 border-l-4 border-zinc-200">{b.address}</p>
                 
                 {b.contacts.length > 0 && (
-                  <div className="pl-13 space-y-3 mb-6">
-                    <span className="text-xs text-zinc-400 font-bold block uppercase tracking-wider">Helpline Contacts:</span>
+                  <div className="bg-zinc-50 p-6 rounded-3xl border border-zinc-100 mb-8 space-y-4">
+                    <span className="text-xs text-zinc-400 font-black block uppercase tracking-widest border-b border-zinc-200 pb-2">Helpline Contacts:</span>
                     {b.contacts.map((c, i) => (
-                      <a key={i} href={`tel:${c.raw}`} className="flex items-center gap-2 text-sm font-bold text-zinc-700 hover:text-red-600 transition">
-                        <Smartphone size={16} className="text-red-500"/>
-                        <span>{c.name}: <span className="text-red-600 font-black">{c.phone}</span></span>
+                      <a key={i} href={`tel:${c.raw}`} className="flex items-center justify-between text-sm font-bold text-zinc-700 hover:text-red-600 transition-colors p-2 hover:bg-white rounded-xl">
+                        <span className="flex items-center gap-2"><Smartphone size={18} className="text-zinc-400"/> {c.name}</span>
+                        <span className="text-red-600 font-black text-base">{c.phone}</span>
                       </a>
-                    ))}
-                  </div>
-                )}
-
-                {b.payments && (
-                  <div className="pl-13 space-y-2 mb-6 bg-red-50/50 p-4 rounded-2xl border border-red-100/50">
-                    <span className="text-xs text-red-800 font-black block uppercase tracking-wider mb-2">Online Payments (Karim Park):</span>
-                    {b.payments.map((p, i) => (
-                      <div key={i} className="flex justify-between items-center text-xs font-semibold text-zinc-600">
-                        <span>{p.provider} ({p.name}):</span>
-                        <span className="font-bold text-zinc-800 select-all">{p.number}</span>
-                      </div>
                     ))}
                   </div>
                 )}
               </div>
 
-              <div className="pt-6 border-t border-zinc-100 flex flex-col sm:flex-row gap-3">
+              <div className="pt-6 border-t-2 border-dashed border-zinc-200 flex flex-col sm:flex-row gap-4 relative z-10">
                 <a 
                   href={b.mapsLink} 
                   target="_blank" 
                   rel="noreferrer" 
-                  className="flex-1 bg-zinc-900 hover:bg-red-600 text-white font-bold py-3 px-4 rounded-xl text-xs text-center transition flex items-center justify-center gap-1.5"
+                  className="flex-1 bg-zinc-900 text-white font-black py-4 px-4 rounded-2xl text-sm text-center flex items-center justify-center gap-2 btn-3d hover:bg-zinc-800"
                 >
-                  <Navigation size={14}/> Get Directions on Maps
+                  <Navigation size={18}/> Maps Direction
                 </a>
-                <a 
-                  href={`https://wa.me/${GLOBAL_WHATSAPP_NUMBER}`} 
-                  target="_blank" 
-                  rel="noreferrer" 
-                  className="bg-green-50 text-green-700 hover:bg-green-100 font-bold py-3 px-6 rounded-xl text-xs text-center transition flex items-center justify-center gap-1.5"
-                >
-                  <MessageSquare size={14}/> WhatsApp Us
-                </a>
+                {b.rawWhatsapp && (
+                  <a 
+                    href={`https://wa.me/${b.rawWhatsapp}`} 
+                    target="_blank" 
+                    rel="noreferrer" 
+                    className="bg-[#25D366] text-white font-black py-4 px-6 rounded-2xl text-sm text-center flex items-center justify-center gap-2 btn-3d hover:bg-[#1da851]"
+                  >
+                    <MessageSquare size={18}/> WhatsApp
+                  </a>
+                )}
               </div>
             </div>
           ))}
@@ -973,43 +902,47 @@ function CartDrawer({ cart, close, updateQty, remove, total }) {
 
   return (
     <div className="fixed inset-0 z-[100] flex justify-end">
-      <div className="absolute inset-0 bg-zinc-900/60 backdrop-blur-sm" onClick={close}></div>
-      <div className="relative w-full max-w-md bg-white h-full shadow-2xl flex flex-col animate-in slide-in-from-right duration-300">
-        <div className="p-5 border-b border-zinc-100 flex justify-between items-center bg-zinc-50">
-          <div className="flex items-center gap-3">
-            <div className="w-10 h-10 bg-red-100 rounded-full flex items-center justify-center text-red-600"><ShoppingCart size={20} /></div>
-            <h2 className="font-black text-xl text-zinc-800">{isCheckout ? 'Checkout' : 'Your Order'}</h2>
+      <div className="absolute inset-0 bg-zinc-950/60 backdrop-blur-sm transition-opacity" onClick={close}></div>
+      <div className="relative w-full max-w-md bg-white h-full shadow-[inset_10px_0_20px_rgba(0,0,0,0.1)] flex flex-col animate-in slide-in-from-right duration-300">
+        <div className="p-6 border-b border-zinc-100 flex justify-between items-center bg-white shadow-sm z-10">
+          <div className="flex items-center gap-4">
+            <div className="w-12 h-12 bg-red-50 rounded-full flex items-center justify-center text-red-600 shadow-inner">
+              <ShoppingCart size={24} />
+            </div>
+            <h2 className="font-black text-2xl text-zinc-900 tracking-tight">{isCheckout ? 'Checkout' : 'Your Order'}</h2>
           </div>
-          <button onClick={close} className="p-2 text-zinc-400 hover:text-red-600"><X size={24} /></button>
+          <button onClick={close} className="p-2 text-zinc-400 hover:text-red-600 bg-zinc-50 rounded-full hover:bg-red-50 transition-colors"><X size={24} /></button>
         </div>
 
         {cart.length === 0 ? (
-          <div className="flex-1 flex flex-col items-center justify-center p-8 text-center text-zinc-500">
-            <ShoppingCart size={64} className="mb-4 text-zinc-200" />
-            <p className="text-lg font-bold text-zinc-700">Your cart is empty</p>
-            <button onClick={close} className="mt-6 px-6 py-3 bg-red-600 text-white rounded-full font-bold shadow-lg">Browse Menu</button>
+          <div className="flex-1 flex flex-col items-center justify-center p-8 text-center text-zinc-500 bg-zinc-50">
+            <div className="w-32 h-32 bg-white rounded-full flex items-center justify-center mb-6 shadow-xl shadow-zinc-200">
+              <ShoppingCart size={48} className="text-zinc-300" />
+            </div>
+            <p className="text-2xl font-black text-zinc-800 tracking-tight">Your cart is empty</p>
+            <button onClick={close} className="mt-8 px-8 py-4 bg-red-600 text-white rounded-2xl font-black shadow-lg shadow-red-600/20 hover:bg-red-700 btn-3d">Browse Menu</button>
           </div>
         ) : (
           <>
-            <div className="flex-1 overflow-y-auto bg-zinc-50 p-4">
+            <div className="flex-1 overflow-y-auto custom-scrollbar bg-zinc-50 p-6">
               {isCheckout ? <CheckoutForm cart={cart} total={total} close={close} /> : (
                 <div className="space-y-4">
                   {cart.map(item => (
-                    <div key={item.cartId} className="bg-white p-4 rounded-2xl shadow-sm border border-zinc-100 flex gap-4">
+                    <div key={item.cartId} className="bg-white p-5 rounded-3xl shadow-sm border border-zinc-100 flex gap-4 hover:shadow-md transition-shadow group">
                       <div className="flex-1">
                         <div className="flex justify-between items-start">
                           <div>
-                            <h4 className="font-bold text-zinc-800 leading-tight">{item.name}</h4>
-                            {item.variant && <p className="text-xs text-zinc-500 font-medium mt-1 uppercase bg-zinc-100 inline-block px-2 py-0.5 rounded">{item.variant.name}</p>}
+                            <h4 className="font-black text-lg text-zinc-900 leading-tight">{item.name}</h4>
+                            {item.variant && <p className="text-xs text-zinc-600 font-bold mt-1.5 uppercase bg-zinc-100 border border-zinc-200 inline-block px-2.5 py-1 rounded-md">{item.variant.name}</p>}
                           </div>
-                          <button onClick={() => remove(item.cartId)} className="text-zinc-400"><Trash2 size={16} /></button>
+                          <button onClick={() => remove(item.cartId)} className="text-zinc-300 hover:text-red-600 hover:bg-red-50 p-2 rounded-xl transition-colors"><Trash2 size={18} /></button>
                         </div>
-                        <div className="flex justify-between items-center mt-4">
-                          <div className="font-black text-red-600">Rs. {item.activePrice * item.qty}</div>
-                          <div className="flex items-center gap-3 bg-zinc-100 rounded-lg p-1">
-                            <button onClick={() => updateQty(item.cartId, -1)} className="w-7 h-7 bg-white rounded flex items-center justify-center shadow-sm text-zinc-600 hover:text-red-600"><Minus size={14}/></button>
-                            <span className="font-bold w-4 text-center text-sm">{item.qty}</span>
-                            <button onClick={() => updateQty(item.cartId, 1)} className="w-7 h-7 bg-white rounded flex items-center justify-center shadow-sm text-zinc-600 hover:text-green-600"><Plus size={14}/></button>
+                        <div className="flex justify-between items-center mt-6">
+                          <div className="font-black text-xl text-red-600">Rs. {item.activePrice * item.qty}</div>
+                          <div className="flex items-center gap-1 bg-zinc-100 rounded-xl p-1 shadow-inner border border-zinc-200">
+                            <button onClick={() => updateQty(item.cartId, -1)} className="w-8 h-8 bg-white rounded-lg flex items-center justify-center shadow-sm text-zinc-600 hover:text-red-600 font-black"><Minus size={16}/></button>
+                            <span className="font-black w-8 text-center text-sm">{item.qty}</span>
+                            <button onClick={() => updateQty(item.cartId, 1)} className="w-8 h-8 bg-white rounded-lg flex items-center justify-center shadow-sm text-zinc-600 hover:text-green-600 font-black"><Plus size={16}/></button>
                           </div>
                         </div>
                       </div>
@@ -1020,11 +953,11 @@ function CartDrawer({ cart, close, updateQty, remove, total }) {
             </div>
 
             {!isCheckout && (
-              <div className="p-6 bg-white border-t border-zinc-200">
-                <div className="flex justify-between mb-2 text-zinc-500 text-sm font-medium"><span>Subtotal</span><span>Rs. {total}</span></div>
-                <div className="flex justify-between mb-4 text-zinc-500 text-sm font-medium"><span>Delivery Charges</span><span>Calculated on WhatsApp</span></div>
-                <div className="flex justify-between mb-6 font-black text-xl text-zinc-800"><span>Total</span><span className="text-red-600">Rs. {total}</span></div>
-                <button onClick={() => setIsCheckout(true)} className="w-full bg-red-600 text-white font-bold py-4 rounded-xl text-lg hover:bg-red-700 flex items-center justify-center gap-2">Proceed to Checkout <ArrowRight size={20}/></button>
+              <div className="p-8 bg-white border-t border-zinc-200 shadow-[0_-10px_40px_-15px_rgba(0,0,0,0.1)] relative z-10">
+                <div className="flex justify-between mb-3 text-zinc-500 text-sm font-bold"><span>Subtotal</span><span>Rs. {total}</span></div>
+                <div className="flex justify-between mb-6 text-zinc-500 text-sm font-bold"><span>Delivery Charges</span><span>Calculated on WhatsApp</span></div>
+                <div className="flex justify-between mb-8 font-black text-3xl text-zinc-900 tracking-tight"><span>Total</span><span className="text-red-600">Rs. {total}</span></div>
+                <button onClick={() => setIsCheckout(true)} className="w-full bg-red-600 text-white font-black py-5 rounded-2xl text-lg hover:bg-red-700 shadow-xl shadow-red-600/20 flex items-center justify-center gap-3 btn-3d">Proceed to Checkout <ArrowRight size={22}/></button>
               </div>
             )}
           </>
@@ -1085,55 +1018,58 @@ function CheckoutForm({ cart, total, close }) {
   };
 
   return (
-    <form onSubmit={submitOrder} className="space-y-5 pb-6">
-      <div className="bg-red-50 border border-red-100 p-4 rounded-2xl">
-        <h4 className="font-black text-red-800 text-xs uppercase flex items-center gap-1.5 mb-2 text-left"><Wallet size={14}/> Online Money Transfer Details</h4>
-        <p className="text-[11px] text-zinc-600 mb-3 text-left">Transfer the total payment directly to these accounts:</p>
-        <div className="space-y-2">
+    <form onSubmit={submitOrder} className="space-y-6 pb-8">
+      <div className="bg-red-50 border-2 border-red-100 p-5 rounded-3xl relative overflow-hidden">
+        <div className="absolute top-0 right-0 w-20 h-20 bg-white rounded-full blur-xl opacity-50 -translate-y-1/2 translate-x-1/2"></div>
+        <h4 className="font-black text-red-800 text-sm uppercase flex items-center gap-2 mb-3"><Wallet size={18}/> Online Transfer Accounts</h4>
+        <div className="space-y-3 relative z-10">
           {BRANCHES[0].payments.map((p, idx) => (
-            <div key={idx} className="bg-white p-3 rounded-xl flex justify-between text-xs border border-red-50">
-              <span className="font-bold text-zinc-700">{p.provider} ({p.name}):</span>
-              <span className="font-black text-red-600 select-all">{p.number}</span>
+            <div key={idx} className="bg-white p-4 rounded-2xl flex justify-between items-center text-sm shadow-sm border border-red-50">
+              <div>
+                 <span className="font-black text-zinc-900 block">{p.provider}</span>
+                 <span className="text-[10px] font-bold text-zinc-500 uppercase">{p.name}</span>
+              </div>
+              <span className="font-black text-red-600 select-all tracking-wider text-base">{p.number}</span>
             </div>
           ))}
         </div>
       </div>
 
-      <div className="bg-white p-5 rounded-2xl border border-zinc-200 shadow-sm">
-        <h3 className="font-bold text-zinc-800 mb-4 flex items-center gap-2"><Phone size={18} className="text-red-500"/> Contact Details</h3>
-        <div className="space-y-3">
-          <input required name="name" value={form.name} onChange={handleChange} placeholder="Full Name *" className="w-full bg-zinc-50 border border-zinc-200 rounded-lg px-4 py-2.5 text-sm outline-none" />
-          <input required type="tel" name="phone" value={form.phone} onChange={handleChange} placeholder="Phone Number *" className="w-full bg-zinc-50 border border-zinc-200 rounded-lg px-4 py-2.5 text-sm outline-none" />
-          <input type="tel" name="whatsapp" value={form.whatsapp} onChange={handleChange} placeholder="WhatsApp Number (Optional)" className="w-full bg-zinc-50 border border-zinc-200 rounded-lg px-4 py-2.5 text-sm outline-none" />
+      <div className="bg-white p-6 rounded-3xl border border-zinc-200 shadow-sm">
+        <h3 className="font-black text-lg text-zinc-900 mb-5 flex items-center gap-2"><Phone size={20} className="text-red-500"/> Contact Info</h3>
+        <div className="space-y-4">
+          <input required name="name" value={form.name} onChange={handleChange} placeholder="Full Name *" className="w-full bg-zinc-50 border border-zinc-200 rounded-xl px-5 py-3.5 text-sm font-bold focus:ring-4 focus:ring-red-500/20 focus:border-red-500 outline-none transition-all shadow-inner" />
+          <input required type="tel" name="phone" value={form.phone} onChange={handleChange} placeholder="Phone Number *" className="w-full bg-zinc-50 border border-zinc-200 rounded-xl px-5 py-3.5 text-sm font-bold focus:ring-4 focus:ring-red-500/20 focus:border-red-500 outline-none transition-all shadow-inner" />
+          <input type="tel" name="whatsapp" value={form.whatsapp} onChange={handleChange} placeholder="WhatsApp Number (Optional)" className="w-full bg-zinc-50 border border-zinc-200 rounded-xl px-5 py-3.5 text-sm font-bold focus:ring-4 focus:ring-red-500/20 focus:border-red-500 outline-none transition-all shadow-inner" />
         </div>
       </div>
 
-      <div className="bg-white p-5 rounded-2xl border border-zinc-200 shadow-sm">
-        <div className="flex justify-between items-center mb-4">
-          <h3 className="font-bold text-zinc-800 flex items-center gap-2"><MapPin size={18} className="text-red-500"/> Delivery Address</h3>
-          <button type="button" onClick={getLocation} className="text-xs font-bold text-blue-600 bg-blue-50 px-3 py-1.5 rounded-full flex items-center gap-1">
-            {locating ? <span className="animate-pulse">Locating...</span> : <><Navigation size={12}/> Get GPS</>}
+      <div className="bg-white p-6 rounded-3xl border border-zinc-200 shadow-sm">
+        <div className="flex justify-between items-center mb-5">
+          <h3 className="font-black text-lg text-zinc-900 flex items-center gap-2"><MapPin size={20} className="text-red-500"/> Delivery Location</h3>
+          <button type="button" onClick={getLocation} className="text-xs font-black text-blue-700 bg-blue-50 px-4 py-2 rounded-xl flex items-center gap-1.5 hover:bg-blue-100 transition-colors btn-3d">
+            {locating ? <span className="animate-pulse">Locating...</span> : <><Navigation size={14}/> Get GPS</>}
           </button>
         </div>
-        <div className="space-y-3">
-          {form.locationLink && <div className="text-xs bg-green-50 text-green-700 p-2 rounded flex items-center gap-2 border border-green-200"><CheckCircle2 size={14}/> GPS Location Captured</div>}
-          <div className="grid grid-cols-2 gap-3">
-            <input name="house" value={form.house} onChange={handleChange} placeholder="House / Flat No." className="w-full bg-zinc-50 border border-zinc-200 rounded-lg px-4 py-2.5 text-sm outline-none" />
-            <input name="street" value={form.street} onChange={handleChange} placeholder="Street No." className="w-full bg-zinc-50 border border-zinc-200 rounded-lg px-4 py-2.5 text-sm outline-none" />
+        <div className="space-y-4">
+          {form.locationLink && <div className="text-xs font-bold bg-green-50 text-green-700 p-3 rounded-xl flex items-center gap-2 border border-green-200"><CheckCircle2 size={16}/> GPS Location Captured</div>}
+          <div className="grid grid-cols-2 gap-4">
+            <input name="house" value={form.house} onChange={handleChange} placeholder="House / Flat No." className="w-full bg-zinc-50 border border-zinc-200 rounded-xl px-5 py-3.5 text-sm font-bold focus:ring-4 focus:ring-red-500/20 focus:border-red-500 outline-none transition-all shadow-inner" />
+            <input name="street" value={form.street} onChange={handleChange} placeholder="Street No." className="w-full bg-zinc-50 border border-zinc-200 rounded-xl px-5 py-3.5 text-sm font-bold focus:ring-4 focus:ring-red-500/20 focus:border-red-500 outline-none transition-all shadow-inner" />
           </div>
-          <input required name="area" value={form.area} onChange={handleChange} placeholder="Area / Block / Sector *" className="w-full bg-zinc-50 border border-zinc-200 rounded-lg px-4 py-2.5 text-sm outline-none" />
-          <input required name="city" value={form.city} onChange={handleChange} placeholder="City *" className="w-full bg-zinc-50 border border-zinc-200 rounded-lg px-4 py-2.5 text-sm outline-none" readOnly />
-          <textarea name="address" value={form.address} onChange={handleChange} placeholder="Complete Address Details *" rows="2" className="w-full bg-zinc-50 border border-zinc-200 rounded-lg px-4 py-2.5 text-sm outline-none resize-none"></textarea>
+          <input required name="area" value={form.area} onChange={handleChange} placeholder="Area / Block / Sector *" className="w-full bg-zinc-50 border border-zinc-200 rounded-xl px-5 py-3.5 text-sm font-bold focus:ring-4 focus:ring-red-500/20 focus:border-red-500 outline-none transition-all shadow-inner" />
+          <input required name="city" value={form.city} onChange={handleChange} placeholder="City *" className="w-full bg-zinc-50 border border-zinc-200 rounded-xl px-5 py-3.5 text-sm font-bold focus:ring-4 focus:ring-red-500/20 focus:border-red-500 outline-none transition-all shadow-inner" readOnly />
+          <textarea name="address" value={form.address} onChange={handleChange} placeholder="Complete Address Details *" rows="3" className="w-full bg-zinc-50 border border-zinc-200 rounded-xl px-5 py-3.5 text-sm font-bold focus:ring-4 focus:ring-red-500/20 focus:border-red-500 outline-none transition-all shadow-inner resize-none"></textarea>
         </div>
       </div>
 
-      <div className="bg-white p-5 rounded-2xl border border-zinc-200 shadow-sm">
-         <h3 className="font-bold text-zinc-800 mb-4 flex items-center gap-2"><List size={18} className="text-red-500"/> Extra Notes</h3>
-         <textarea name="notes" value={form.notes} onChange={handleChange} placeholder="Any special instructions for the chef or rider?" rows="2" className="w-full bg-zinc-50 border border-zinc-200 rounded-lg px-4 py-2.5 text-sm outline-none resize-none"></textarea>
+      <div className="bg-white p-6 rounded-3xl border border-zinc-200 shadow-sm">
+         <h3 className="font-black text-lg text-zinc-900 mb-5 flex items-center gap-2"><List size={20} className="text-red-500"/> Extra Notes</h3>
+         <textarea name="notes" value={form.notes} onChange={handleChange} placeholder="Any special instructions for the chef or rider?" rows="3" className="w-full bg-zinc-50 border border-zinc-200 rounded-xl px-5 py-3.5 text-sm font-bold focus:ring-4 focus:ring-red-500/20 focus:border-red-500 outline-none transition-all shadow-inner resize-none"></textarea>
       </div>
 
-      <button type="submit" className="w-full bg-[#25D366] text-white font-bold py-4 rounded-xl text-lg hover:bg-[#20bd5a] shadow-xl flex items-center justify-center gap-2">
-        <MessageSquare size={22}/> Send Order via WhatsApp
+      <button type="submit" className="w-full bg-[#25D366] text-white font-black py-5 rounded-2xl text-lg hover:bg-[#1da851] shadow-xl shadow-[#25D366]/20 flex items-center justify-center gap-3 btn-3d mt-4">
+        <MessageSquare size={24}/> Send Order via WhatsApp
       </button>
     </form>
   );
