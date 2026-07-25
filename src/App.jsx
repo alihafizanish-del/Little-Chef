@@ -1355,24 +1355,120 @@ function CartDrawer({ cart, close, updateQty, remove, total }) {
 }
 
 function CheckoutForm({ cart, total, close }) {
-  const [form, setForm] = useState({ name: '', phone: '', whatsapp: '', area: '', address: '', notes: '' });
+  const [form, setForm] = useState({
+    name: '', phone: '', whatsapp: '', house: '', street: '', area: '', city: 'Lahore', address: '', locationLink: '', notes: ''
+  });
+  const [locating, setLocating] = useState(false);
+
+  const handleChange = (e) => setForm({ ...form, [e.target.name]: e.target.value });
+
+  const getLocation = () => {
+    setLocating(true);
+    if ("geolocation" in navigator) {
+      navigator.geolocation.getCurrentPosition(
+        (position) => {
+          const lat = position.coords.latitude;
+          const lng = position.coords.longitude;
+          const link = `https://maps.google.com/?q=${lat},${lng}`;
+          setForm(prev => ({ ...prev, locationLink: link }));
+          setLocating(false);
+        },
+        (error) => {
+          alert("Could not get location. Please ensure location permissions are granted.");
+          setLocating(false);
+        },
+        { enableHighAccuracy: true } // Fetches the most exact GPS coordinates
+      );
+    } else {
+      alert("Geolocation is not supported by your browser.");
+      setLocating(false);
+    }
+  };
 
   const submitOrder = (e) => {
     e.preventDefault();
-    let text = `🍔 *NEW ORDER - LITTLE CHEF*\n\nName: ${form.name}\nPhone: ${form.phone}\nArea: ${form.area}\nAddress: ${form.address}\n\n*Ordered Items:*\n`;
-    cart.forEach(item => { text += `• ${item.qty}x ${item.name} - Rs. ${item.activePrice * item.qty}\n`; });
-    text += `\n*Total:* PKR ${total}`;
-    window.open(`https://wa.me/${GLOBAL_WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`, '_blank');
+    
+    // Beautifully Formatted WhatsApp Message
+    let text = `🌟 *NEW ORDER ALERT* 🌟\n`;
+    text += `🍽️ *${BUSINESS_INFO.fullName.toUpperCase()}*\n`;
+    text += `--------------------------------\n\n`;
+    
+    text += `👤 *CUSTOMER DETAILS*\n`;
+    text += `🔹 *Name:* ${form.name}\n`;
+    text += `📞 *Phone:* ${form.phone}\n`;
+    if(form.whatsapp) text += `💬 *WhatsApp:* ${form.whatsapp}\n`;
+    
+    text += `\n🏠 *DELIVERY ADDRESS*\n`;
+    if(form.house) text += `▪️ *House/Flat:* ${form.house}\n`;
+    if(form.street) text += `▪️ *Street:* ${form.street}\n`;
+    text += `▪️ *Area:* ${form.area}\n`;
+    text += `▪️ *City:* ${form.city}\n`;
+    if(form.address) text += `▪️ *Details:* ${form.address}\n`;
+    if(form.locationLink) text += `📍 *Exact GPS Location:*\n${form.locationLink}\n`;
+    
+    text += `\n🛍️ *ORDER SUMMARY*\n`;
+    cart.forEach(item => {
+      const variantText = item.variant ? ` (${item.variant.name})` : '';
+      text += `👉 ${item.qty}x ${item.name}${variantText} - Rs. ${item.activePrice * item.qty}\n`;
+    });
+    
+    text += `--------------------------------\n`;
+    text += `💰 *TOTAL AMOUNT:* PKR ${total}\n`;
+    text += `--------------------------------\n`;
+    
+    if(form.notes) {
+      text += `\n📝 *Extra Notes:*\n_${form.notes}_\n`;
+    }
+
+    const encodedText = encodeURIComponent(text);
+    window.open(`https://wa.me/${BUSINESS_INFO.whatsapp.replace('+', '')}?text=${encodedText}`, '_blank');
     close();
   };
 
   return (
-    <form onSubmit={submitOrder} className="space-y-4">
-      <input required placeholder="Full Name *" value={form.name} onChange={e => setForm({...form, name: e.target.value})} className="w-full bg-zinc-800 border border-zinc-700 text-white p-3.5 rounded-xl font-bold text-sm outline-none" />
-      <input required type="tel" placeholder="Phone Number *" value={form.phone} onChange={e => setForm({...form, phone: e.target.value})} className="w-full bg-zinc-800 border border-zinc-700 text-white p-3.5 rounded-xl font-bold text-sm outline-none" />
-      <input required placeholder="Area / Sector *" value={form.area} onChange={e => setForm({...form, area: e.target.value})} className="w-full bg-zinc-800 border border-zinc-700 text-white p-3.5 rounded-xl font-bold text-sm outline-none" />
-      <textarea required placeholder="Complete Delivery Address *" rows="3" value={form.address} onChange={e => setForm({...form, address: e.target.value})} className="w-full bg-zinc-800 border border-zinc-700 text-white p-3.5 rounded-xl font-bold text-sm outline-none resize-none"></textarea>
-      <button type="submit" className="w-full bg-[#25D366] text-white font-black py-4 rounded-xl text-base btn-3d-green flex items-center justify-center gap-2"><MessageSquare size={20}/> Send via WhatsApp</button>
+    <form onSubmit={submitOrder} className="space-y-5 pb-6">
+      <div className="bg-white p-5 rounded-2xl border border-zinc-200 shadow-sm">
+        <h3 className="font-bold text-zinc-800 mb-4 flex items-center gap-2"><Phone size={18} className="text-red-500"/> Contact Details</h3>
+        <div className="space-y-3">
+          <input required name="name" value={form.name} onChange={handleChange} placeholder="Full Name *" className="w-full bg-zinc-50 border border-zinc-200 rounded-lg px-4 py-2.5 text-sm focus:ring-2 focus:ring-red-500 outline-none" />
+          <input required type="tel" name="phone" value={form.phone} onChange={handleChange} placeholder="Phone Number *" className="w-full bg-zinc-50 border border-zinc-200 rounded-lg px-4 py-2.5 text-sm focus:ring-2 focus:ring-red-500 outline-none" />
+          <input type="tel" name="whatsapp" value={form.whatsapp} onChange={handleChange} placeholder="WhatsApp Number (Optional)" className="w-full bg-zinc-50 border border-zinc-200 rounded-lg px-4 py-2.5 text-sm focus:ring-2 focus:ring-red-500 outline-none" />
+        </div>
+      </div>
+
+      <div className="bg-white p-5 rounded-2xl border border-zinc-200 shadow-sm">
+        <div className="flex justify-between items-center mb-4">
+          <h3 className="font-bold text-zinc-800 flex items-center gap-2"><MapPin size={18} className="text-red-500"/> Delivery Address</h3>
+          <button type="button" onClick={getLocation} className="text-xs font-bold text-blue-600 bg-blue-50 px-3 py-1.5 rounded-full flex items-center gap-1.5 hover:bg-blue-100 transition shadow-sm border border-blue-100">
+            {locating ? <span className="animate-pulse">Locating...</span> : <><MapPin size={14}/> Get Exact Location</>}
+          </button>
+        </div>
+        
+        <div className="space-y-3">
+          {form.locationLink && (
+            <div className="text-xs bg-green-50 text-green-700 p-2.5 rounded-lg flex items-center gap-2 border border-green-200 font-bold">
+               <CheckCircle2 size={16}/> Exact Location Captured Successfully
+            </div>
+          )}
+          <div className="grid grid-cols-2 gap-3">
+            <input name="house" value={form.house} onChange={handleChange} placeholder="House / Flat No." className="w-full bg-zinc-50 border border-zinc-200 rounded-lg px-4 py-2.5 text-sm focus:ring-2 focus:ring-red-500 outline-none" />
+            <input name="street" value={form.street} onChange={handleChange} placeholder="Street No." className="w-full bg-zinc-50 border border-zinc-200 rounded-lg px-4 py-2.5 text-sm focus:ring-2 focus:ring-red-500 outline-none" />
+          </div>
+          <input required name="area" value={form.area} onChange={handleChange} placeholder="Area / Block / Sector *" className="w-full bg-zinc-50 border border-zinc-200 rounded-lg px-4 py-2.5 text-sm focus:ring-2 focus:ring-red-500 outline-none" />
+          <input required name="city" value={form.city} onChange={handleChange} placeholder="City *" className="w-full bg-zinc-50 border border-zinc-200 rounded-lg px-4 py-2.5 text-sm focus:ring-2 focus:ring-red-500 outline-none" readOnly />
+          <textarea name="address" value={form.address} onChange={handleChange} placeholder="Complete Address Details *" rows="2" className="w-full bg-zinc-50 border border-zinc-200 rounded-lg px-4 py-2.5 text-sm focus:ring-2 focus:ring-red-500 outline-none resize-none"></textarea>
+        </div>
+      </div>
+
+      <div className="bg-white p-5 rounded-2xl border border-zinc-200 shadow-sm">
+         <h3 className="font-bold text-zinc-800 mb-4 flex items-center gap-2"><List size={18} className="text-red-500"/> Extra Notes</h3>
+         <textarea name="notes" value={form.notes} onChange={handleChange} placeholder="Any special instructions for the chef or rider?" rows="2" className="w-full bg-zinc-50 border border-zinc-200 rounded-lg px-4 py-2.5 text-sm focus:ring-2 focus:ring-red-500 outline-none resize-none"></textarea>
+      </div>
+
+      <button type="submit" className="w-full bg-[#25D366] text-white font-bold py-4 rounded-xl text-lg hover:bg-[#20bd5a] shadow-xl shadow-[#25D366]/20 transition-transform active:scale-95 flex items-center justify-center gap-2">
+        <MessageSquare size={22}/> Send Order via WhatsApp
+      </button>
+      <p className="text-xs text-center text-zinc-500 font-medium">You will be redirected to WhatsApp to confirm your order.</p>
     </form>
   );
 }
